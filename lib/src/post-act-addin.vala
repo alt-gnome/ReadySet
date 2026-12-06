@@ -28,12 +28,12 @@
  */
 public abstract class ReadySet.PostActAddin : Peas.ExtensionBase {
 
-    /**
+	/**
      * Performs the plugin's post-workflow action.
      *
      * @param context the completed ReadySet configuration context
      * @return status flags that control post-act handling
      * @throws GLib.Error when the action cannot be completed
      */
-    public abstract async PostActStatusFlags run (Context context) throws Error;
+	public abstract async PostActStatusFlags run (Context context) throws Error;
 }

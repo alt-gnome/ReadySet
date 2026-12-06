@@ -21,21 +21,21 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Language/ui/view-row.ui")]
 public sealed class Language.ViewRow : Gtk.Box {
 
-    LocaleData _locale_data;
-    public LocaleData locale_data {
-        get {
-            return _locale_data;
-        }
-        construct set {
-            _locale_data = value;
-            if (_locale_data != null) {
-                title = _locale_data.country_loc;
-                subtitle = _locale_data.country_cur;
-            }
-        }
-    }
+	LocaleData _locale_data;
+	public LocaleData locale_data {
+		get {
+			return _locale_data;
+		}
+		construct set {
+			_locale_data = value;
+			if (_locale_data != null) {
+				title = _locale_data.country_loc;
+				subtitle = _locale_data.country_cur;
+			}
+		}
+	}
 
-    public string title { get; set; }
+	public string title { get; set; }
 
-    public string subtitle { get; set; }
+	public string subtitle { get; set; }
 }

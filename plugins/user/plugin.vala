@@ -20,119 +20,119 @@
 
 public class User.Addin : ReadySet.StepAddin {
 
-    static Addin instance;
+	static Addin instance;
 
-    public override string plugin_name { get { return "user"; } }
+	public override string plugin_name { get { return "user"; } }
 
-    protected override string? resource_base_path {
-        get {
-            return "/org/altlinux/ReadySet/Plugin/User/";
-        }
-    }
+	protected override string? resource_base_path {
+		get {
+			return "/org/altlinux/ReadySet/Plugin/User/";
+		}
+	}
 
-    construct {
-        instance = this;
-    }
+	construct {
+		instance = this;
+	}
 
-    public async override ReadySet.BasePage[] build_pages () {
-        return {
-            new User.PageUsername (),
-            new User.PagePassword (),
-            new User.PageRootPassword ()
-        };
-    }
+	public async override ReadySet.BasePage[] build_pages () {
+		return {
+			new User.PageUsername (),
+			new User.PagePassword (),
+			new User.PageRootPassword ()
+		};
+	}
 
-    public async override void apply (ReadySet.InitialSetupProgressData progres_data) throws ReadySet.ApplyError {
-        try {
-            var user = yield Act.UserManager.get_default ().create_user_async (
-                context.get_string ("user.username"),
-                context.get_string ("user.fullname"),
-                Act.UserAccountType.ADMINISTRATOR,
-                null
-            );
+	public async override void apply (ReadySet.InitialSetupProgressData progres_data) throws ReadySet.ApplyError {
+		try {
+			var user = yield Act.UserManager.get_default ().create_user_async (
+				context.get_string ("user.username"),
+				context.get_string ("user.fullname"),
+				Act.UserAccountType.ADMINISTRATOR,
+				null
+			);
 
-            if (user.uses_homed ()) {
-                if (context.get_string ("user.password") == "" && context.get_string ("user.password-hash") != "") {
-                    warning ("Password hash set but plain version doesn't. It could leads to unexpected behaivor");
-                }
-                yield set_homed_password (context.get_string ("user.username"), context.get_string ("user.password"));
-            } else {
-                yield set_user_password (context.get_string ("user.password-hash"), (uint) user.get_uid ());
-            }
+			if (user.uses_homed ()) {
+				if (context.get_string ("user.password") == "" && context.get_string ("user.password-hash") != "") {
+					warning ("Password hash set but plain version doesn't. It could leads to unexpected behaivor");
+				}
+				yield set_homed_password (context.get_string ("user.username"), context.get_string ("user.password"));
+			} else {
+				yield set_user_password (context.get_string ("user.password-hash"), (uint) user.get_uid ());
+			}
 
-            user.set_language (ReadySet.get_current_lang ());
-            if (context.get_string ("user.avatar-file") != "") {
-                set_user_icon_file (user, context.get_string ("user.avatar-file"));
-            }
+			user.set_language (ReadySet.get_current_lang ());
+			if (context.get_string ("user.avatar-file") != "") {
+				set_user_icon_file (user, context.get_string ("user.avatar-file"));
+			}
 
-            if (context.get_boolean ("user.with-root")) {
-                if (context.get_string ("user.root-password-hash") != "") {
-                    yield set_user_password (context.get_string ("user.root-password-hash"), 0);
-                } else {
-                    yield set_user_password (context.get_string ("user.password-hash"), 0);
-                }
-            }
+			if (context.get_boolean ("user.with-root")) {
+				if (context.get_string ("user.root-password-hash") != "") {
+					yield set_user_password (context.get_string ("user.root-password-hash"), 0);
+				} else {
+					yield set_user_password (context.get_string ("user.password-hash"), 0);
+				}
+			}
 
-        } catch (Error e) {
-            throw ReadySet.ApplyError.build_error (_("Error when creating a user"), e.message);
-        }
-    }
+		} catch (Error e) {
+			throw ReadySet.ApplyError.build_error (_("Error when creating a user"), e.message);
+		}
+	}
 
-    public override void init_context () {
-        context.data_changed.connect (on_data_changed);
-    }
+	public override void init_context () {
+		context.data_changed.connect (on_data_changed);
+	}
 
-    void on_data_changed (Object obj, string key) {
-        var context = (ReadySet.Context) obj;
-        string pas;
+	void on_data_changed (Object obj, string key) {
+		var context = (ReadySet.Context) obj;
+		string pas;
 
-        switch (key) {
-            case "user.password":
-                pas = context.get_string ("user.password");
-                break;
-            case "user.root-password":
-                pas = context.get_string ("user.root-password");
-                break;
-            default:
-                return;
-        }
+		switch (key) {
+			case "user.password":
+				pas = context.get_string ("user.password");
+				break;
+			case "user.root-password":
+				pas = context.get_string ("user.root-password");
+				break;
+			default:
+				return;
+		}
 
-        context.set_string (
-            key + "-hash",
-            pas != "" ? UserC.hash_password (pas) : ""
-        );
-    }
+		context.set_string (
+			key + "-hash",
+			pas != "" ? UserC.hash_password (pas) : ""
+		);
+	}
 
-    public override HashTable<string, ReadySet.ContextVarInfo> get_context_vars () {
-        var vars = base.get_context_vars ();
+	public override HashTable<string, ReadySet.ContextVarInfo> get_context_vars () {
+		var vars = base.get_context_vars ();
 
-        //  Settings
-        vars["with-root"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN) { setting = true };
-        vars["enforce-password-quality"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN) {
-            setting = true
-        };
-        vars["passwd-conf-path"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING) { setting = true };
-        vars["avatar-directories"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRV) { setting = true };
+		//  Settings
+		vars["with-root"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN) { setting = true };
+		vars["enforce-password-quality"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN) {
+			setting = true
+		};
+		vars["passwd-conf-path"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING) { setting = true };
+		vars["avatar-directories"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRV) { setting = true };
 
-        //  Storage
-        vars["username"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
-        vars["fullname"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
-        vars["avatar-file"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
+		//  Storage
+		vars["username"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
+		vars["fullname"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
+		vars["avatar-file"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
 
-        vars["password"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
-        vars["password-hash"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
-        vars["root-password"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
-        vars["root-password-hash"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
+		vars["password"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
+		vars["password-hash"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
+		vars["root-password"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
+		vars["root-password-hash"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
 
-        return vars;
-    }
+		return vars;
+	}
 
-    internal static Addin get_instance () {
-        return instance;
-    }
+	internal static Addin get_instance () {
+		return instance;
+	}
 }
 
 public void peas_register_types (TypeModule module) {
-    var obj = (Peas.ObjectModule) module;
-    obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (User.Addin));
+	var obj = (Peas.ObjectModule) module;
+	obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (User.Addin));
 }

@@ -20,30 +20,30 @@
 
 public class Privacy.Addin : ReadySet.StepAddin, ReadySet.ExistingUser {
 
-    static Addin instance;
+	static Addin instance;
 
-    protected override string? resource_base_path {
-        get {
-            return "/org/altlinux/ReadySet/Plugin/Privacy/";
-        }
-    }
+	protected override string? resource_base_path {
+		get {
+			return "/org/altlinux/ReadySet/Plugin/Privacy/";
+		}
+	}
 
-    construct {
-        instance = this;
-    }
+	construct {
+		instance = this;
+	}
 
-    public async override ReadySet.BasePage[] build_pages () {
-        return {
-            new Privacy.Page (),
-        };
-    }
+	public async override ReadySet.BasePage[] build_pages () {
+		return {
+			new Privacy.Page (),
+		};
+	}
 
-    internal static Addin get_instance () {
-        return instance;
-    }
+	internal static Addin get_instance () {
+		return instance;
+	}
 }
 
 public void peas_register_types (TypeModule module) {
-    var obj = (Peas.ObjectModule) module;
-    obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (Privacy.Addin));
+	var obj = (Peas.ObjectModule) module;
+	obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (Privacy.Addin));
 }

@@ -25,7 +25,7 @@
  */
 public partial abstract class ReadySet.ExtensionBase : Peas.ExtensionBase {
 
-    /**
+	/**
      * Base path of this extension's compiled resources.
      *
      * Override this property when the extension ships a gresource bundle.
@@ -34,44 +34,44 @@ public partial abstract class ReadySet.ExtensionBase : Peas.ExtensionBase {
      * to the icon theme before building pages. The default value is `null`, which
      * means that the extension does not provide a resource base path.
      */
-    public virtual string? resource_base_path {
-        get {
-            return null;
-        }
-    }
+	public virtual string? resource_base_path {
+		get {
+			return null;
+		}
+	}
 
-    Context _context;
-    /**
+	Context _context;
+	/**
      * A way of communicating between plugins or an application.
      *
      * @see ReadySet.StepAddin
      * @see ReadySet.Context
      */
-    public Context context {
-        get {
-            assert (_context != null);
-            return _context;
-        }
-        internal set {
-            _context = value;
-        }
-    }
+	public Context context {
+		get {
+			assert (_context != null);
+			return _context;
+		}
+		internal set {
+			_context = value;
+		}
+	}
 
-    /**
+	/**
      * Initializes the extension after {@link ExtensionBase.context} is set.
      *
      * This hook is called before values from configuration and command-line
      * options are applied to the context.
      */
-    public virtual void init_context () {}
+	public virtual void init_context () {}
 
-    /**
+	/**
      * Initializes the extension after initial configuration and command-line
      * option values have been applied to the context.
      */
-    public virtual void init () {}
+	public virtual void init () {}
 
-    /**
+	/**
      * Returns the context variables provided by this extension.
      *
      * Override this method and add entries to the table returned by the base
@@ -87,8 +87,8 @@ public partial abstract class ReadySet.ExtensionBase : Peas.ExtensionBase {
      *
      * @return a newly allocated table of variable names and their metadata
      */
-    public virtual HashTable<string, ContextVarInfo> get_context_vars () {
-        var vars = new HashTable<string, ContextVarInfo> (str_hash, str_equal);
-        return vars;
-    }
+	public virtual HashTable<string, ContextVarInfo> get_context_vars () {
+		var vars = new HashTable<string, ContextVarInfo> (str_hash, str_equal);
+		return vars;
+	}
 }

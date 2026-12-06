@@ -21,109 +21,109 @@
 [DBus (name = "org.altlinux.ReadySet.SoftwareSources")]
 public interface Software.Service : Object {
 
-    public async abstract void add_flatpak_repo (
-        string remote_name,
-        string flatpakrepo_url,
-        string repo_url
-    ) throws Error;
+	public async abstract void add_flatpak_repo (
+		string remote_name,
+		string flatpakrepo_url,
+		string repo_url
+	) throws Error;
 
-    public async abstract void remove_flatpak_repo (string repo_url) throws Error;
+	public async abstract void remove_flatpak_repo (string repo_url) throws Error;
 
-    public async abstract void add_stplr_repo (string remote_name, string url) throws Error;
+	public async abstract void add_stplr_repo (string remote_name, string url) throws Error;
 
-    public async abstract void remove_stplr_repo (string remote_name) throws Error;
+	public async abstract void remove_stplr_repo (string remote_name) throws Error;
 
-    public async abstract void add_alt_repos (string[] repos) throws Error;
+	public async abstract void add_alt_repos (string[] repos) throws Error;
 
-    public async abstract void remove_alt_repos (string[] repos) throws Error;
+	public async abstract void remove_alt_repos (string[] repos) throws Error;
 
-    public async abstract void exec_custom (string cmd) throws Error;
+	public async abstract void exec_custom (string cmd) throws Error;
 }
 
 public sealed class Software.StplrRepo : Deser.DataObject {
 
-    public string name { get; set; }
+	public string name { get; set; }
 
-    public string url { get; set; }
+	public string url { get; set; }
 }
 
 public sealed class Software.ApmRepo : Deser.DataObject {
 
-    public string entry { get; set; }
+	public string entry { get; set; }
 }
 
 public sealed class Software.ApmRepoData : Deser.DataObject {
-    public GLib.GenericArray<ApmRepo> repositories { get; set; }
+	public GLib.GenericArray<ApmRepo> repositories { get; set; }
 
-    public override Deser.ValueCodec get_property_codec (GLib.ParamSpec property)
-        throws Deser.Error {
-        if (property.name == "repositories")
-            return Deser.create_codec_for_array<ApmRepo> ();
-        return base.get_property_codec (property);
-    }
+	public override Deser.ValueCodec get_property_codec (GLib.ParamSpec property)
+		throws Deser.Error {
+		if (property.name == "repositories")
+			return Deser.create_codec_for_array<ApmRepo> ();
+		return base.get_property_codec (property);
+	}
 }
 
 public sealed class Software.ApmRepoResponse : Deser.DataObject {
-    public ApmRepoData data { get; set; }
+	public ApmRepoData data { get; set; }
 }
 
 namespace Software {
 
-    public async Software.Service get_proxy () throws Error {
-        var con = yield Bus.get (BusType.SYSTEM);
+	public async Software.Service get_proxy () throws Error {
+		var con = yield Bus.get (BusType.SYSTEM);
 
-        if (con == null) {
-            error ("Failed to connect to bus");
-        }
+		if (con == null) {
+			error ("Failed to connect to bus");
+		}
 
-        return con.get_proxy_sync<Software.Service> (
-            "org.altlinux.ReadySet",
-            "/org/altlinux/ReadySet/SoftwareSources",
-            DBusProxyFlags.NONE
-        );
-    }
+		return con.get_proxy_sync<Software.Service> (
+			"org.altlinux.ReadySet",
+			"/org/altlinux/ReadySet/SoftwareSources",
+			DBusProxyFlags.NONE
+		);
+	}
 
-    Sources sources;
+	Sources sources;
 
-    public Sources get_sources (string? sources_dir = null) {
-        if (sources == null) {
-            assert (sources_dir != null);
+	public Sources get_sources (string? sources_dir = null) {
+		if (sources == null) {
+			assert (sources_dir != null);
 
-            var sources_data = new SourcesData ();
+			var sources_data = new SourcesData ();
 
-            Dir dir;
-            try {
-                dir = Dir.open (sources_dir);
-            } catch (Error e) {
-                error ("Failed to read %s dir: %s", sources_dir, e.message);
-            }
-            string name;
-            while ((name = dir.read_name ()) != null) {
-                if (name.has_suffix (".yml") || name.has_suffix (".yaml")) {
-                    var file = Path.build_filename (sources_dir, name);
-                    try {
-                        string content;
-                        FileUtils.get_contents (file, out content);
+			Dir dir;
+			try {
+				dir = Dir.open (sources_dir);
+			} catch (Error e) {
+				error ("Failed to read %s dir: %s", sources_dir, e.message);
+			}
+			string name;
+			while ((name = dir.read_name ()) != null) {
+				if (name.has_suffix (".yml") || name.has_suffix (".yaml")) {
+					var file = Path.build_filename (sources_dir, name);
+					try {
+						string content;
+						FileUtils.get_contents (file, out content);
 
-                        var tsources_data = new Deser.YamlWorker (content).deserialize_object<SourcesData> ();
-                        foreach (var group in tsources_data.groups)
-                            sources_data.groups.add (group);
-                        foreach (var source in tsources_data.sources)
-                            sources_data.sources.add (source);
+						var tsources_data = new Deser.YamlWorker (content).deserialize_object<SourcesData> ();
+						foreach (var group in tsources_data.groups)
+							sources_data.groups.add (group);
+						foreach (var source in tsources_data.sources)
+							sources_data.sources.add (source);
 
-                    } catch (Error e) {
-                        warning (
-                            "Failed to read software sources config %s: %s",
-                            file,
-                            e.message
-                        );
-                    }
-                }
-            }
+					} catch (Error e) {
+						warning (
+							"Failed to read software sources config %s: %s",
+							file,
+							e.message
+						);
+					}
+				}
+			}
 
-            sources = new Sources (sources_data);
-        }
+			sources = new Sources (sources_data);
+		}
 
-        return sources;
-    }
+		return sources;
+	}
 }

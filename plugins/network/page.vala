@@ -20,120 +20,120 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Network/ui/page.ui")]
 public sealed class Network.Page : ReadySet.BasePage {
 
-    [GtkChild]
-    unowned Adw.EntryRow hostname_entry;
-    [GtkChild]
-    unowned Gtk.Stack networking;
+	[GtkChild]
+	unowned Adw.EntryRow hostname_entry;
+	[GtkChild]
+	unowned Gtk.Stack networking;
 
-    [GtkChild]
-    unowned Adw.PreferencesGroup simcard_group;
+	[GtkChild]
+	unowned Adw.PreferencesGroup simcard_group;
 
-    [GtkChild]
-    unowned Adw.PreferencesGroup ethernet_group;
+	[GtkChild]
+	unowned Adw.PreferencesGroup ethernet_group;
 
-    [GtkChild]
-    unowned Adw.PreferencesGroup wifi_group;
-    [GtkChild]
-    unowned ModeledStack wifi_adapters;
+	[GtkChild]
+	unowned Adw.PreferencesGroup wifi_group;
+	[GtkChild]
+	unowned ModeledStack wifi_adapters;
 
-    string _hostname = Addin.get_instance ().default_hostname;
-    public string hostname {
-        get {
-            return _hostname;
-        }
-        set {
-            _hostname = value;
-            update_is_ready ();
-        }
-    }
+	string _hostname = Addin.get_instance ().default_hostname;
+	public string hostname {
+		get {
+			return _hostname;
+		}
+		set {
+			_hostname = value;
+			update_is_ready ();
+		}
+	}
 
-    public bool good_hostname { get; private set; }
+	public bool good_hostname { get; private set; }
 
-    public string? hostname_error { get; private set; default = null; }
+	public string? hostname_error { get; private set; default = null; }
 
-    construct {
-        var addin = Addin.get_instance ();
+	construct {
+		var addin = Addin.get_instance ();
 
-        addin.context.bind_property_to_context (this, "hostname",
-            "network.hostname",
-            SYNC_CREATE
-        );
+		addin.context.bind_property_to_context (this, "hostname",
+			"network.hostname",
+			SYNC_CREATE
+		);
 
-        addin.client.notify["nm-running"].connect (set_networking_page);
-        addin.client.notify["startup"].connect (set_networking_page);
-        set_networking_page ();
+		addin.client.notify["nm-running"].connect (set_networking_page);
+		addin.client.notify["startup"].connect (set_networking_page);
+		set_networking_page ();
 
 #if 0
-        addin.modems.bind_property ("n-items",
-            simcard_group, "visible",
-            SYNC_CREATE,
-            set_visibility
-        );
+		addin.modems.bind_property ("n-items",
+			simcard_group, "visible",
+			SYNC_CREATE,
+			set_visibility
+		);
 #else
-        simcard_group.visible = false;
+		simcard_group.visible = false;
 #endif
 
-        ethernet_group.bind_model (addin.ethers, create_ethernet_adapter);
-        addin.ethers.bind_property ("n-items",
-            ethernet_group, "visible",
-            SYNC_CREATE,
-            set_visibility
-        );
+		ethernet_group.bind_model (addin.ethers, create_ethernet_adapter);
+		addin.ethers.bind_property ("n-items",
+			ethernet_group, "visible",
+			SYNC_CREATE,
+			set_visibility
+		);
 
-        wifi_adapters.bind_model (addin.wlans,
-            create_wifi_adapter,
-            null,
-            wifi_adapter_title
-        );
-        addin.wlans.bind_property ("n-items",
-            wifi_group, "visible",
-            SYNC_CREATE,
-            set_visibility
-        );
+		wifi_adapters.bind_model (addin.wlans,
+			create_wifi_adapter,
+			null,
+			wifi_adapter_title
+		);
+		addin.wlans.bind_property ("n-items",
+			wifi_group, "visible",
+			SYNC_CREATE,
+			set_visibility
+		);
 
-        NetworkMonitor.get_default ().notify["network-available"].connect (update_is_ready);
-        update_is_ready ();
-    }
+		NetworkMonitor.get_default ().notify["network-available"].connect (update_is_ready);
+		update_is_ready ();
+	}
 
-    void update_is_ready () {
-        try {
-            good_hostname = validate_hostname (_hostname);
-            hostname_error = null;
-            hostname_entry.remove_css_class ("error");
-        } catch (HostnameError e) {
-            good_hostname = false;
-            hostname_error = e.message;
-            hostname_entry.add_css_class ("error");
-        }
+	void update_is_ready () {
+		try {
+			good_hostname = validate_hostname (_hostname);
+			hostname_error = null;
+			hostname_entry.remove_css_class ("error");
+		} catch (HostnameError e) {
+			good_hostname = false;
+			hostname_error = e.message;
+			hostname_entry.add_css_class ("error");
+		}
 
-        is_ready = good_hostname && validate_network ();
-    }
+		is_ready = good_hostname && validate_network ();
+	}
 
-    void set_networking_page () {
-        NM.Client nmc = Addin.get_instance ().client;
-        if (nmc.nm_running) {
-            networking.visible_child_name = "running";
-        } else if (nmc.startup) {
-            networking.visible_child_name = "waiting";
-        } else {
-            networking.visible_child_name = "fail";
-        }
-    }
+	void set_networking_page () {
+		NM.Client nmc = Addin.get_instance ().client;
+		if (nmc.nm_running) {
+			networking.visible_child_name = "running";
+		} else if (nmc.startup) {
+			networking.visible_child_name = "waiting";
+		} else {
+			networking.visible_child_name = "fail";
+		}
+	}
 
-    static Gtk.Widget create_ethernet_adapter (Object ether) {
-        return new EthernetAdapterRow ((NM.DeviceEthernet) ether);
-    }
+	static Gtk.Widget create_ethernet_adapter (Object ether) {
+		return new EthernetAdapterRow ((NM.DeviceEthernet) ether);
+	}
 
-    static Gtk.Widget create_wifi_adapter (Object wlan) {
-        return new WiFiAdapterBox ((NM.DeviceWifi) wlan);
-    }
+	static Gtk.Widget create_wifi_adapter (Object wlan) {
+		return new WiFiAdapterBox ((NM.DeviceWifi) wlan);
+	}
 
-    static string wifi_adapter_title (Object wlan) {
-        return ((NM.DeviceWifi) wlan).get_description ();
-    }
+	static string wifi_adapter_title (Object wlan) {
+		return ((NM.DeviceWifi) wlan).get_description ();
+	}
 
-    static bool set_visibility (Binding bind, Value n_items, ref Value visible) {
-        visible.set_boolean (n_items.get_uint () > 0);
-        return true;
-    }
+	static bool set_visibility (Binding bind, Value n_items, ref Value visible) {
+		visible.set_boolean (n_items.get_uint () > 0);
+		return true;
+	}
 }

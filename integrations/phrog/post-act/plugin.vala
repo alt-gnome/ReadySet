@@ -20,22 +20,22 @@
 
 public sealed class PhrogFirstRun.Addin : ReadySet.PostActAddin {
 
-    public override async ReadySet.PostActStatusFlags run (ReadySet.Context context) throws Error {
-        if (context.mode != INITIAL_SETUP) {
-            return 0;
-        }
+	public override async ReadySet.PostActStatusFlags run (ReadySet.Context context) throws Error {
+		if (context.mode != INITIAL_SETUP) {
+			return 0;
+		}
 
-        var phrog_schema = SettingsSchemaSource.get_default ().lookup ("mobi.phosh.phrog", false);
-        if (phrog_schema != null) {
-            var phrog_settings = new Settings (phrog_schema.get_id ());
-            phrog_settings.set_string ("first-run", "");
-        }
+		var phrog_schema = SettingsSchemaSource.get_default ().lookup ("mobi.phosh.phrog", false);
+		if (phrog_schema != null) {
+			var phrog_settings = new Settings (phrog_schema.get_id ());
+			phrog_settings.set_string ("first-run", "");
+		}
 
-        return 0;
-    }
+		return 0;
+	}
 }
 
 public void peas_register_types (TypeModule module) {
-    var obj = (Peas.ObjectModule) module;
-    obj.register_extension_type (typeof (ReadySet.PostActAddin), typeof (PhrogFirstRun.Addin));
+	var obj = (Peas.ObjectModule) module;
+	obj.register_extension_type (typeof (ReadySet.PostActAddin), typeof (PhrogFirstRun.Addin));
 }

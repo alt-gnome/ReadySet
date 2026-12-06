@@ -20,60 +20,60 @@
 
 namespace Keyboard {
 
-    public enum AdditionalLayoutSwitch {
-        NONE,
-        ALT_SHIFT,
-        CTRL_SHIFT,
-        CAPS;
+	public enum AdditionalLayoutSwitch {
+		NONE,
+		ALT_SHIFT,
+		CTRL_SHIFT,
+		CAPS;
 
-        public static AdditionalLayoutSwitch from_string (string ls) {
-            switch (ls) {
-                case "grp:alt_shift_toggle":
-                    return ALT_SHIFT;
-                case "grp:ctrl_shift_toggle":
-                    return CTRL_SHIFT;
-                case "grp:caps_toggle":
-                    return CAPS;
-                default:
-                    return NONE;
-            }
-        }
+		public static AdditionalLayoutSwitch from_string (string ls) {
+			switch (ls) {
+				case "grp:alt_shift_toggle":
+					return ALT_SHIFT;
+				case "grp:ctrl_shift_toggle":
+					return CTRL_SHIFT;
+				case "grp:caps_toggle":
+					return CAPS;
+				default:
+					return NONE;
+			}
+		}
 
-        public string to_string () {
-            switch (this) {
-                case NONE:
-                    return "";
-                case ALT_SHIFT:
-                    return "grp:alt_shift_toggle";
-                case CTRL_SHIFT:
-                    return "grp:ctrl_shift_toggle";
-                case CAPS:
-                    return "grp:caps_toggle";
-                default:
-                    assert_not_reached ();
-            }
-        }
+		public string to_string () {
+			switch (this) {
+				case NONE:
+					return "";
+				case ALT_SHIFT:
+					return "grp:alt_shift_toggle";
+				case CTRL_SHIFT:
+					return "grp:ctrl_shift_toggle";
+				case CAPS:
+					return "grp:caps_toggle";
+				default:
+					assert_not_reached ();
+			}
+		}
 
-        public string[] to_buttons () {
-            switch (this) {
-                case NONE:
-                    return {};
-                case ALT_SHIFT:
-                    return { "Alt", "Shift" };
-                case CTRL_SHIFT:
-                    return { "Ctrl", "Shift" };
-                case CAPS:
-                    return { "Caps Lock" };
-                default:
-                    assert_not_reached ();
-            }
-        }
+		public string[] to_buttons () {
+			switch (this) {
+				case NONE:
+					return {};
+				case ALT_SHIFT:
+					return { "Alt", "Shift" };
+				case CTRL_SHIFT:
+					return { "Ctrl", "Shift" };
+				case CAPS:
+					return { "Caps Lock" };
+				default:
+					assert_not_reached ();
+			}
+		}
 
-        public string get_description () {
-            if (this == NONE) {
-                return _("None");
-            }
-            return get_xkb_info ().description_for_option ("grp", to_string ());
-        }
-    }
+		public string get_description () {
+			if (this == NONE) {
+				return _("None");
+			}
+			return get_xkb_info ().description_for_option ("grp", to_string ());
+		}
+	}
 }

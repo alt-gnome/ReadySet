@@ -19,13 +19,13 @@
  */
 
 public sealed class TestInstaller.DisksStep : ReadySet.InstallerStep {
-    public override string? name {
-        get {
-            return "Show nothing. And this is cool";
-        }
-    }
+	public override string? name {
+		get {
+			return "Show nothing. And this is cool";
+		}
+	}
 
-    public override ReadySet.BasePage build_page () {
-        return new DisksPage ();
-    }
+	public override ReadySet.BasePage build_page () {
+		return new DisksPage ();
+	}
 }

@@ -20,65 +20,65 @@
 
 public class Software.Addin : ReadySet.StepAddin, ReadySet.ApplyAfter {
 
-    static Addin instance;
+	static Addin instance;
 
-    protected override string? resource_base_path {
-        get {
-            return "/org/altlinux/ReadySet/Plugin/Software/";
-        }
-    }
+	protected override string? resource_base_path {
+		get {
+			return "/org/altlinux/ReadySet/Plugin/Software/";
+		}
+	}
 
-    construct {
-        instance = this;
-    }
+	construct {
+		instance = this;
+	}
 
-    public async override ReadySet.BasePage[] build_pages () {
-        return {
-            new Software.Page (context.get_boolean ("software.single-button")),
-        };
-    }
+	public async override ReadySet.BasePage[] build_pages () {
+		return {
+			new Software.Page (context.get_boolean ("software.single-button")),
+		};
+	}
 
-    internal static Addin get_instance () {
-        return instance;
-    }
+	internal static Addin get_instance () {
+		return instance;
+	}
 
-    public string[] get_apply_after () {
-        return { "user" };
-    }
+	public string[] get_apply_after () {
+		return { "user" };
+	}
 
-    public override void init_context () {
-        var sources_dir = Path.build_filename (
-            Config.READYSET_DATADIR,
-            Addin.get_instance ().plugin_info.module_name,
-            "sources.d"
-        );
-        enabled = get_sources (sources_dir).size > 0;
-    }
+	public override void init_context () {
+		var sources_dir = Path.build_filename (
+			Config.READYSET_DATADIR,
+			Addin.get_instance ().plugin_info.module_name,
+			"sources.d"
+		);
+		enabled = get_sources (sources_dir).size > 0;
+	}
 
-    public override HashTable<string, ReadySet.ContextVarInfo> get_context_vars () {
-        var vars = base.get_context_vars ();
-        vars["enabled-sources"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRV);
-        vars["single-button"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN, false) { setting = true };
-        return vars;
-    }
+	public override HashTable<string, ReadySet.ContextVarInfo> get_context_vars () {
+		var vars = base.get_context_vars ();
+		vars["enabled-sources"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRV);
+		vars["single-button"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN, false) { setting = true };
+		return vars;
+	}
 
-    public async override void apply (ReadySet.InitialSetupProgressData progres_data) throws ReadySet.ApplyError {
-        foreach (var s in get_sources ()) {
-            if (s.id in context.get_strv ("software.enabled-sources")) {
-                try {
-                    yield s.apply ();
-                } catch (Error e) {
-                    warning (
-                        _("Failed to add a software source"),
-                        e.message
-                    );
-                }
-            }
-        }
-    }
+	public async override void apply (ReadySet.InitialSetupProgressData progres_data) throws ReadySet.ApplyError {
+		foreach (var s in get_sources ()) {
+			if (s.id in context.get_strv ("software.enabled-sources")) {
+				try {
+					yield s.apply ();
+				} catch (Error e) {
+					warning (
+						_("Failed to add a software source"),
+						e.message
+					);
+				}
+			}
+		}
+	}
 }
 
 public void peas_register_types (TypeModule module) {
-    var obj = (Peas.ObjectModule) module;
-    obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (Software.Addin));
+	var obj = (Peas.ObjectModule) module;
+	obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (Software.Addin));
 }

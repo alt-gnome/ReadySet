@@ -21,48 +21,48 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/ui/welcome-page.ui")]
 public sealed class ReadySet.WelcomePage : ReadySet.BasePage {
 
-    [GtkChild]
-    unowned ReadySet.StatusPage status_page;
+	[GtkChild]
+	unowned ReadySet.StatusPage status_page;
 
-    public Mode mode { get; construct; }
+	public Mode mode { get; construct; }
 
-    public WelcomePage (Mode mode) {
-        Object (mode: mode);
-    }
+	public WelcomePage (Mode mode) {
+		Object (mode: mode);
+	}
 
-    construct {
-        switch (mode) {
-            case EXISTING_USER:
-                status_page.title = _("Welcome to %s!").printf (Environment.get_os_info (OsInfoKey.PRETTY_NAME));
-                status_page.description = "%s %s".printf (
-                    _("The system requires completion of the setup."),
-                    _("We will guide you through the necessary steps.")
-                );
-                break;
-            case INITIAL_SETUP:
-                status_page.title = _("Welcome to %s!").printf (Environment.get_os_info (OsInfoKey.PRETTY_NAME));
-                status_page.description = "%s %s".printf (
-                    _("The setup will guide you from creating an account to enabling some features."),
-                    _("We will help you prepare everything in a moment.")
-                );
-                break;
-            //  Bad practive to show text before langauge, so it kind of fallback
-            case INSTALLER:
-                status_page.title = _("This is %s installer").printf (Environment.get_os_info (OsInfoKey.PRETTY_NAME));
-                status_page.description = "%s".printf (
-                    _("After some choices, the system will be installed on Your device.")
-                );
-                break;
-        }
+	construct {
+		switch (mode) {
+			case EXISTING_USER:
+				status_page.title = _("Welcome to %s!").printf (Environment.get_os_info (OsInfoKey.PRETTY_NAME));
+				status_page.description = "%s %s".printf (
+					_("The system requires completion of the setup."),
+					_("We will guide you through the necessary steps.")
+				);
+				break;
+			case INITIAL_SETUP:
+				status_page.title = _("Welcome to %s!").printf (Environment.get_os_info (OsInfoKey.PRETTY_NAME));
+				status_page.description = "%s %s".printf (
+					_("The setup will guide you from creating an account to enabling some features."),
+					_("We will help you prepare everything in a moment.")
+				);
+				break;
+			//  Bad practive to show text before langauge, so it kind of fallback
+			case INSTALLER:
+				status_page.title = _("This is %s installer").printf (Environment.get_os_info (OsInfoKey.PRETTY_NAME));
+				status_page.description = "%s".printf (
+					_("After some choices, the system will be installed on Your device.")
+				);
+				break;
+		}
 
-        title_icon_name = Config.APP_ID_DYN + "-symbolic";
+		title_icon_name = Config.APP_ID_DYN + "-symbolic";
 
-        var logo = Environment.get_os_info ("LOGO");
+		var logo = Environment.get_os_info ("LOGO");
 
-        if (logo != null) {
-            status_page.icon_name = logo;
-        } else {
-            status_page.icon_name = Config.APP_ID_DYN;
-        }
-    }
+		if (logo != null) {
+			status_page.icon_name = logo;
+		} else {
+			status_page.icon_name = Config.APP_ID_DYN;
+		}
+	}
 }

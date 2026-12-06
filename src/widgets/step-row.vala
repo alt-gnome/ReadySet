@@ -21,11 +21,11 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/ui/step-row.ui")]
 public sealed class ReadySet.StepRow : Gtk.ListBoxRow {
 
-    public string icon_name { get; set; }
+	public string icon_name { get; set; }
 
-    public string title { get; set; }
+	public string title { get; set; }
 
-    public StepRow (string title, string icon_name) {
-        Object (title: title, icon_name: icon_name);
-    }
+	public StepRow (string title, string icon_name) {
+		Object (title: title, icon_name: icon_name);
+	}
 }

@@ -20,23 +20,23 @@
 
 public partial abstract class ReadySet.ExtensionBase {
 
-    internal void load_resources_for_display (Gdk.Display display) {
-        load_icons (Gtk.IconTheme.get_for_display (display));
+	internal void load_resources_for_display (Gdk.Display display) {
+		load_icons (Gtk.IconTheme.get_for_display (display));
 
-        var provider = new Gtk.CssProvider ();
-        if (resource_base_path != null) {
-            try {
-                var bytes = resources_lookup_data (
-                    Path.build_filename (resource_base_path, "style.css"),
-                    ResourceLookupFlags.NONE
-                );
+		var provider = new Gtk.CssProvider ();
+		if (resource_base_path != null) {
+			try {
+				var bytes = resources_lookup_data (
+					Path.build_filename (resource_base_path, "style.css"),
+					ResourceLookupFlags.NONE
+				);
 
-                provider = new Gtk.CssProvider ();
-                provider.load_from_bytes (bytes);
-                Gtk.StyleContext.add_provider_for_display (display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
-            } catch (Error e) {
-                debug ("style.css doesn't provides by resources");
-            }
-        }
-    }
+				provider = new Gtk.CssProvider ();
+				provider.load_from_bytes (bytes);
+				Gtk.StyleContext.add_provider_for_display (display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+			} catch (Error e) {
+				debug ("style.css doesn't provides by resources");
+			}
+		}
+	}
 }

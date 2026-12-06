@@ -20,7 +20,7 @@
 
 namespace Program {
 
-    public bool exists (string program) {
-        return Environment.find_program_in_path (program) != null;
-    }
+	public bool exists (string program) {
+		return Environment.find_program_in_path (program) != null;
+	}
 }

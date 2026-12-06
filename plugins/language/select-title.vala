@@ -20,95 +20,95 @@
 
 public class Language.SelectTitle : Adw.Bin {
 
-    Gtk.Stack stack;
-    uint timeout_id;
+	Gtk.Stack stack;
+	uint timeout_id;
 
-    construct {
-        stack = new Gtk.Stack () {
-            transition_type = Gtk.StackTransitionType.SLIDE_LEFT
-        };
-        child = stack;
+	construct {
+		stack = new Gtk.Stack () {
+			transition_type = Gtk.StackTransitionType.SLIDE_LEFT
+		};
+		child = stack;
 
-        var cur_locale = Addin.get_instance ().current_locale;
+		var cur_locale = Addin.get_instance ().current_locale;
 
-        append ();
+		append ();
 
-        foreach (var lang in get_supported_languages ()) {
-            var locale = fix_locale (lang);
-            if (cur_locale != locale) {
-                Intl.setlocale (LocaleCategory.MESSAGES, locale);
-                append ();
-            }
-        }
+		foreach (var lang in get_supported_languages ()) {
+			var locale = fix_locale (lang);
+			if (cur_locale != locale) {
+				Intl.setlocale (LocaleCategory.MESSAGES, locale);
+				append ();
+			}
+		}
 
-        Intl.setlocale (LocaleCategory.MESSAGES, cur_locale);
+		Intl.setlocale (LocaleCategory.MESSAGES, cur_locale);
 
-        map.connect (start_animation);
-        unmap.connect (stop_animation);
-    }
+		map.connect (start_animation);
+		unmap.connect (stop_animation);
+	}
 
-    void start_animation () {
-        timeout_id = Timeout.add_seconds (5, next_func);
-    }
+	void start_animation () {
+		timeout_id = Timeout.add_seconds (5, next_func);
+	}
 
-    void stop_animation () {
-        if (timeout_id != 0) {
-            Source.remove (timeout_id);
-            timeout_id = 0;
-        }
-    }
+	void stop_animation () {
+		if (timeout_id != 0) {
+			Source.remove (timeout_id);
+			timeout_id = 0;
+		}
+	}
 
-    bool next_func () {
-        next ();
+	bool next_func () {
+		next ();
 
-        return true;
-    }
+		return true;
+	}
 
-    void append () {
-        int num;
-        var widget = stack.get_last_child ();
+	void append () {
+		int num;
+		var widget = stack.get_last_child ();
 
-        if (widget == null) {
-            num = 0;
-        } else {
-            num = widget.get_data<int> ("num") + 1;
-        }
+		if (widget == null) {
+			num = 0;
+		} else {
+			num = widget.get_data<int> ("num") + 1;
+		}
 
-        var desc = new ReadySet.StatusPage () {
-            title = _("Hello!"),
-            description = _("Let's start by choosing the language for the application and for your system."),
-            hexpand = true
-        };
+		var desc = new ReadySet.StatusPage () {
+			title = _("Hello!"),
+			description = _("Let's start by choosing the language for the application and for your system."),
+			hexpand = true
+		};
 
-        bind_property ("css-classes", desc, "css-classes", SYNC_CREATE);
+		bind_property ("css-classes", desc, "css-classes", SYNC_CREATE);
 
-        desc.set_data<int> ("num", num);
+		desc.set_data<int> ("num", num);
 
-        stack.add_named (
-            desc,
-            num.to_string ()
-        );
-    }
+		stack.add_named (
+			desc,
+			num.to_string ()
+		);
+	}
 
-    void next () {
-        var last_widget = stack.get_last_child ();
+	void next () {
+		var last_widget = stack.get_last_child ();
 
-        if (last_widget == null) {
-            return;
-        }
+		if (last_widget == null) {
+			return;
+		}
 
-        Gtk.Widget cur_widget = stack.visible_child;
+		Gtk.Widget cur_widget = stack.visible_child;
 
-        var last_num = last_widget.get_data<int> ("num");
-        var cur_num = cur_widget.get_data<int> ("num");
-        int next_num;
+		var last_num = last_widget.get_data<int> ("num");
+		var cur_num = cur_widget.get_data<int> ("num");
+		int next_num;
 
-        if (last_num == cur_num) {
-            next_num = 0;
-        } else {
-            next_num = cur_num + 1;
-        }
+		if (last_num == cur_num) {
+			next_num = 0;
+		} else {
+			next_num = cur_num + 1;
+		}
 
-        stack.set_visible_child_name (next_num.to_string ());
-    }
+		stack.set_visible_child_name (next_num.to_string ());
+	}
 }

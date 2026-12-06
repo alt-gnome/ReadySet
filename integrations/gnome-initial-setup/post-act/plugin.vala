@@ -20,128 +20,128 @@
 
 public sealed class GDMENter.Addin : ReadySet.PostActAddin {
 
-    ReadySet.Context context;
+	ReadySet.Context context;
 
-    const string SERVICE_NAME = "gdm-password";
+	const string SERVICE_NAME = "gdm-password";
 
-    Gdm.Client client;
-    Gdm.Greeter greeter;
-    Gdm.UserVerifier user_verifier;
+	Gdm.Client client;
+	Gdm.Greeter greeter;
+	Gdm.UserVerifier user_verifier;
 
-    bool password_sent = false;
+	bool password_sent = false;
 
-    public override async ReadySet.PostActStatusFlags run (ReadySet.Context context) throws Error {
-        if (context.mode != INITIAL_SETUP) {
-            return 0;
-        }
+	public override async ReadySet.PostActStatusFlags run (ReadySet.Context context) throws Error {
+		if (context.mode != INITIAL_SETUP) {
+			return 0;
+		}
 
-        this.context = context;
+		this.context = context;
 
-        try {
-            client = new Gdm.Client ();
-            greeter = yield client.get_greeter (null);
-            user_verifier = yield client.get_user_verifier (null);
-            debug ("Connected to GDM");
-        } catch (Error e) {
-            warning ("Failed to connect to GDM: %s", e.message);
-            client = null;
-            greeter = null;
-            user_verifier = null;
-        }
+		try {
+			client = new Gdm.Client ();
+			greeter = yield client.get_greeter (null);
+			user_verifier = yield client.get_user_verifier (null);
+			debug ("Connected to GDM");
+		} catch (Error e) {
+			warning ("Failed to connect to GDM: %s", e.message);
+			client = null;
+			greeter = null;
+			user_verifier = null;
+		}
 
-        if (client == null) {
-            debug ("No GDM connection");
-        } else {
-            yield log_user_in ();
-            return ReadySet.PostActStatusFlags.STAY_OPEN;
-        }
+		if (client == null) {
+			debug ("No GDM connection");
+		} else {
+			yield log_user_in ();
+			return ReadySet.PostActStatusFlags.STAY_OPEN;
+		}
 
-        return 0;
-    }
+		return 0;
+	}
 
-    void request_info_query (Gdm.UserVerifier user_verifier, string question, bool is_secret) {
-        /* TODO: pop up modal dialog */
-        debug (
-            "user verifier asks%s question: %s",
-            is_secret ? " secret" : "",
-            question
-        );
-    }
+	void request_info_query (Gdm.UserVerifier user_verifier, string question, bool is_secret) {
+		/* TODO: pop up modal dialog */
+		debug (
+			"user verifier asks%s question: %s",
+			is_secret ? " secret" : "",
+			question
+		);
+	}
 
-    void on_info (Gdm.UserVerifier user_verifier, string service_name, string info) {
-        debug ("PAM module info: %s", info);
-    }
+	void on_info (Gdm.UserVerifier user_verifier, string service_name, string info) {
+		debug ("PAM module info: %s", info);
+	}
 
-    void on_problem (Gdm.UserVerifier user_verifier, string service_name, string problem) {
-        warning ("PAM module error: %s", problem);
-    }
+	void on_problem (Gdm.UserVerifier user_verifier, string service_name, string problem) {
+		warning ("PAM module error: %s", problem);
+	}
 
-    void on_info_query (Gdm.UserVerifier user_verifier, string service_name, string question) {
-        request_info_query (user_verifier, question, false);
-    }
+	void on_info_query (Gdm.UserVerifier user_verifier, string service_name, string question) {
+		request_info_query (user_verifier, question, false);
+	}
 
-    void on_secret_info_query (Gdm.UserVerifier user_verifier, string service_name, string question) {
-        debug ("PAM module secret info query %s", question);
-        if (context.has_key ("user.password") && !password_sent) {
-            debug ("sending password\n");
-            user_verifier.call_answer_query.begin (service_name, context.get_string ("user.password"), null);
-            password_sent = true;
-        } else {
-            request_info_query (user_verifier, question, true);
-        }
-    }
+	void on_secret_info_query (Gdm.UserVerifier user_verifier, string service_name, string question) {
+		debug ("PAM module secret info query %s", question);
+		if (context.has_key ("user.password") && !password_sent) {
+			debug ("sending password\n");
+			user_verifier.call_answer_query.begin (service_name, context.get_string ("user.password"), null);
+			password_sent = true;
+		} else {
+			request_info_query (user_verifier, question, true);
+		}
+	}
 
-    void on_session_opened (Gdm.Greeter greeter, string service_name, string session_id) {
-        try {
-            debug ("Starting session");
-            greeter.call_start_session_when_ready_sync (service_name, true, null);
-        } catch (Error e) {
-            warning ("Failed to open session: %s", e.message);
-        }
-    }
+	void on_session_opened (Gdm.Greeter greeter, string service_name, string session_id) {
+		try {
+			debug ("Starting session");
+			greeter.call_start_session_when_ready_sync (service_name, true, null);
+		} catch (Error e) {
+			warning ("Failed to open session: %s", e.message);
+		}
+	}
 
-    // void add_uid_file (int64 uid) {
-    //     var gis_uid_path = Path.build_filename (Environment.get_home_dir (), "gnome-initial-setup-uid");
-    //     var uid_str = uid.to_string ();
+	// void add_uid_file (int64 uid) {
+	//     var gis_uid_path = Path.build_filename (Environment.get_home_dir (), "gnome-initial-setup-uid");
+	//     var uid_str = uid.to_string ();
 
-    //     try {
-    //         FileUtils.set_contents (gis_uid_path, uid_str);
-    //     } catch (Error e) {
-    //         warning ("Unable to create %s: %s", gis_uid_path, e.message);
-    //     }
-    // }
+	//     try {
+	//         FileUtils.set_contents (gis_uid_path, uid_str);
+	//     } catch (Error e) {
+	//         warning ("Unable to create %s: %s", gis_uid_path, e.message);
+	//     }
+	// }
 
-    async void log_user_in () {
-        if (client == null) {
-            warning ("No GDM connection; not initiating login");
-            Application.get_default ().quit ();
-            return;
-        }
+	async void log_user_in () {
+		if (client == null) {
+			warning ("No GDM connection; not initiating login");
+			Application.get_default ().quit ();
+			return;
+		}
 
-        user_verifier.info.connect (on_info);
-        user_verifier.problem.connect (on_problem);
-        user_verifier.info_query.connect (on_info_query);
-        user_verifier.secret_info_query.connect (on_secret_info_query);
-        debug ("Connected callbacks to user-verifier");
+		user_verifier.info.connect (on_info);
+		user_verifier.problem.connect (on_problem);
+		user_verifier.info_query.connect (on_info_query);
+		user_verifier.secret_info_query.connect (on_secret_info_query);
+		debug ("Connected callbacks to user-verifier");
 
-        greeter.session_opened.connect (on_session_opened);
-        debug ("Connected callbacks to greeter");
+		greeter.session_opened.connect (on_session_opened);
+		debug ("Connected callbacks to greeter");
 
-        try {
-            debug ("Begin verification for user");
-            yield user_verifier.call_begin_verification_for_user (
-                SERVICE_NAME,
-                context.get_string ("user.username"),
-                null
-            );
-            debug ("Verification for user succeed");
-        } catch (Error e) {
-            warning ("Could not begin verification: %s", e.message);
-        }
-    }
+		try {
+			debug ("Begin verification for user");
+			yield user_verifier.call_begin_verification_for_user (
+				SERVICE_NAME,
+				context.get_string ("user.username"),
+				null
+			);
+			debug ("Verification for user succeed");
+		} catch (Error e) {
+			warning ("Could not begin verification: %s", e.message);
+		}
+	}
 }
 
 public void peas_register_types (TypeModule module) {
-    var obj = (Peas.ObjectModule) module;
-    obj.register_extension_type (typeof (ReadySet.PostActAddin), typeof (GDMENter.Addin));
+	var obj = (Peas.ObjectModule) module;
+	obj.register_extension_type (typeof (ReadySet.PostActAddin), typeof (GDMENter.Addin));
 }

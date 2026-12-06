@@ -20,91 +20,91 @@
 
 public sealed class Software.SourceRow : Adw.ActionRow {
 
-    public Source source { get; construct; }
+	public Source source { get; construct; }
 
-    public bool single_button { get; construct; }
+	public bool single_button { get; construct; }
 
-    internal Gtk.CheckButton check;
+	internal Gtk.CheckButton check;
 
-    public bool active {
-        get {
-            return check.active;
-        }
-        set {
-            check.active = value;
-        }
-    }
+	public bool active {
+		get {
+			return check.active;
+		}
+		set {
+			check.active = value;
+		}
+	}
 
-    public SourceRow group {
-        set {
-            check.group = value.check;
-        }
-    }
+	public SourceRow group {
+		set {
+			check.group = value.check;
+		}
+	}
 
-    static bool nonfree_shown = false;
+	static bool nonfree_shown = false;
 
-    public SourceRow (Source source, bool single_button = false) {
-        Object (source: source, single_button: single_button);
-    }
+	public SourceRow (Source source, bool single_button = false) {
+		Object (source: source, single_button: single_button);
+	}
 
-    construct {
-        check = new Gtk.CheckButton () {
-            valign = Gtk.Align.CENTER,
-            can_focus = false,
-            css_classes = { "selection-mode" }
-        };
+	construct {
+		check = new Gtk.CheckButton () {
+			valign = Gtk.Align.CENTER,
+			can_focus = false,
+			css_classes = { "selection-mode" }
+		};
 
-        activatable = true;
-        activatable_widget = check;
+		activatable = true;
+		activatable_widget = check;
 
-        check.toggled.connect (on_check_toggled);
+		check.toggled.connect (on_check_toggled);
 
-        update_state (Gtk.AccessibleState.CHECKED, check.active, -1);
+		update_state (Gtk.AccessibleState.CHECKED, check.active, -1);
 
-        title = dgettext (source.gettext_domain, source.name);
-        subtitle = dgettext (source.gettext_domain, source.description);
+		title = dgettext (source.gettext_domain, source.name);
+		subtitle = dgettext (source.gettext_domain, source.description);
 
-        if (source.nonfree) {
-            add_css_class ("warning");
-        }
+		if (source.nonfree) {
+			add_css_class ("warning");
+		}
 
-        add_prefix (check);
-        Addin.get_instance ().context.data_changed.connect (data_changed);
-    }
+		add_prefix (check);
+		Addin.get_instance ().context.data_changed.connect (data_changed);
+	}
 
-    void data_changed (string key) {
-        var enabled = new Gee.ArrayList<string>.wrap (
-            Addin.get_instance ().context.get_strv ("software.enabled-sources")
-        );
+	void data_changed (string key) {
+		var enabled = new Gee.ArrayList<string>.wrap (
+			Addin.get_instance ().context.get_strv ("software.enabled-sources")
+		);
 
-        check.active = source.id in enabled;
-    }
+		check.active = source.id in enabled;
+	}
 
-    void show_nonfree_dialog () {
-        if (nonfree_shown) {
-            return;
-        }
+	void show_nonfree_dialog () {
+		if (nonfree_shown) {
+			return;
+		}
 
-        var dialog = new Adw.AlertDialog (_("Non-Free Repository"), _("This repository contains software with a non-free license. Pay attention to the software license restrictions before usage."));  // vala-lint=line-length
+		var dialog = new Adw.AlertDialog (_("Non-Free Repository"), _("This repository contains software with a non-free license. Pay attention to the software license restrictions before usage."));  // vala-lint=line-length
 
-        dialog.add_response ("ok", _("Ok"));
-        dialog.set_close_response ("ok");
+		dialog.add_response ("ok", _("Ok"));
+		dialog.set_close_response ("ok");
 
-        dialog.present (this);
+		dialog.present (this);
 
-        nonfree_shown = true;
-    }
+		nonfree_shown = true;
+	}
 
-    void on_check_toggled () {
-        update_state (Gtk.AccessibleState.CHECKED, check.active, -1);
+	void on_check_toggled () {
+		update_state (Gtk.AccessibleState.CHECKED, check.active, -1);
 
-        if (check.active) {
-            if (source.nonfree && !single_button) {
-                show_nonfree_dialog ();
-            }
-        }
+		if (check.active) {
+			if (source.nonfree && !single_button) {
+				show_nonfree_dialog ();
+			}
+		}
 
-        switch_source (source.id, check.active);
-        notify_property ("active");
-    }
+		switch_source (source.id, check.active);
+		notify_property ("active");
+	}
 }

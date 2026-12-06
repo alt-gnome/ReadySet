@@ -20,23 +20,23 @@
 
 namespace Software {
 
-    public void switch_source (string id, bool enabled) {
-        var all_enabled = Addin.get_instance ().context.get_strv ("software.enabled-sources");
+	public void switch_source (string id, bool enabled) {
+		var all_enabled = Addin.get_instance ().context.get_strv ("software.enabled-sources");
 
-        if (enabled) {
-            if (!(id in all_enabled)) {
-                all_enabled += id;
-            }
-        } else {
-            string[] new_enabled = {};
-            foreach (string s in all_enabled) {
-                if (s != id) {
-                    new_enabled += s;
-                }
-            }
-            all_enabled = new_enabled;
-        }
+		if (enabled) {
+			if (!(id in all_enabled)) {
+				all_enabled += id;
+			}
+		} else {
+			string[] new_enabled = {};
+			foreach (string s in all_enabled) {
+				if (s != id) {
+					new_enabled += s;
+				}
+			}
+			all_enabled = new_enabled;
+		}
 
-        Addin.get_instance ().context.set_strv ("software.enabled-sources", all_enabled);
-    }
+		Addin.get_instance ().context.set_strv ("software.enabled-sources", all_enabled);
+	}
 }

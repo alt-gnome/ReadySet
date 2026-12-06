@@ -21,17 +21,17 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/ui/existing-user-end-page.ui")]
 public sealed class ReadySet.ExistingUserEndPage : EndPage {
 
-    public override async void start_action () {
-        if (!sandbox) {
-            try {
-                yield finalizer.run (new ProgressData ());
-            } catch (ApplyError e) {
-                //  Fake error
-            }
-        }
-    }
+	public override async void start_action () {
+		if (!sandbox) {
+			try {
+				yield finalizer.run (new ProgressData ());
+			} catch (ApplyError e) {
+				//  Fake error
+			}
+		}
+	}
 
-    public override bool can_go_prev () {
-        return true;
-    }
+	public override bool can_go_prev () {
+		return true;
+	}
 }

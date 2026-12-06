@@ -19,237 +19,237 @@
  */
 
 namespace LicenseAgreement {
-    public string html_to_pango (string start_text) {
-        var text = start_text.replace ("\n", " ");
+	public string html_to_pango (string start_text) {
+		var text = start_text.replace ("\n", " ");
 
-        var tags = new Gee.ArrayList<TagReplacement?> ();
+		var tags = new Gee.ArrayList<TagReplacement?> ();
 
-        TagReplacement[] plain_tags = {
-            { "<\\s*head[^>]*>.*</\\s*head\\s*>", "" },
-            { "<\\s*/?(body|html)[^>]*>", "" },
-            { "<\\s*(b|strong)\\s*>", "<b>" },
-            { "<\\s*/\\s*(b|strong)\\s*>", "</b>" },
-            { "<\\s*(i|em)\\s*>", "<i>" },
-            { "<\\s*/\\s*(i|em)\\s*>", "</i>" },
-            { "<\\s*u\\s*>", "<u>" },
-            { "<\\s*/\\s*u\\s*>", "</u>" },
-            { "<\\s*p[^>]*>", "\n" },
-            { "<\\s*/\\s*p\\s*>", "\n" },
-            { "<li[^>]*>", "• " },
-            { "</li>", "\n" },
-            { "<ul[^>]*>", "\n" },
-            { "</ul>", "\n" },
-            { "<\\s*/?br[^>]*/?>", "\n" },
-            { "<\\s*a\\s+[^>]*href\\s*=\\s*\"([^\"]+)\"[^>]*>", "<a href=\"\\1\">"},
-        };
+		TagReplacement[] plain_tags = {
+			{ "<\\s*head[^>]*>.*</\\s*head\\s*>", "" },
+			{ "<\\s*/?(body|html)[^>]*>", "" },
+			{ "<\\s*(b|strong)\\s*>", "<b>" },
+			{ "<\\s*/\\s*(b|strong)\\s*>", "</b>" },
+			{ "<\\s*(i|em)\\s*>", "<i>" },
+			{ "<\\s*/\\s*(i|em)\\s*>", "</i>" },
+			{ "<\\s*u\\s*>", "<u>" },
+			{ "<\\s*/\\s*u\\s*>", "</u>" },
+			{ "<\\s*p[^>]*>", "\n" },
+			{ "<\\s*/\\s*p\\s*>", "\n" },
+			{ "<li[^>]*>", "• " },
+			{ "</li>", "\n" },
+			{ "<ul[^>]*>", "\n" },
+			{ "</ul>", "\n" },
+			{ "<\\s*/?br[^>]*/?>", "\n" },
+			{ "<\\s*a\\s+[^>]*href\\s*=\\s*\"([^\"]+)\"[^>]*>", "<a href=\"\\1\">"},
+		};
 
-        foreach (var item in plain_tags) {
-            tags.add (item);
-        }
+		foreach (var item in plain_tags) {
+			tags.add (item);
+		}
 
-        for (int i = 1; i <= 6; i++) {
-            tags.add (TagReplacement () {
-                pattern = @"<\\s*h$(i.to_string())[^>]*>",
-                replacement = @"\n<span size=\"$(((TextSize) i).get_size())\">",
-            });
+		for (int i = 1; i <= 6; i++) {
+			tags.add (TagReplacement () {
+				pattern = @"<\\s*h$(i.to_string())[^>]*>",
+				replacement = @"\n<span size=\"$(((TextSize) i).get_size())\">",
+			});
 
-            tags.add (TagReplacement () {
-                pattern = @"<\\s*/h$(i.to_string())[^>]*>",
-                replacement = "</span>\n",
-            });
-        }
+			tags.add (TagReplacement () {
+				pattern = @"<\\s*/h$(i.to_string())[^>]*>",
+				replacement = "</span>\n",
+			});
+		}
 
-        foreach (var tag in tags) {
-            try {
-                var regex = new Regex (tag.pattern, RegexCompileFlags.MULTILINE | RegexCompileFlags.DOTALL);
-                text = regex.replace (text, text.length, 0, tag.replacement);
-            } catch (Error error) {
-                message (error.message);
-            }
-        }
+		foreach (var tag in tags) {
+			try {
+				var regex = new Regex (tag.pattern, RegexCompileFlags.MULTILINE | RegexCompileFlags.DOTALL);
+				text = regex.replace (text, text.length, 0, tag.replacement);
+			} catch (Error error) {
+				message (error.message);
+			}
+		}
 
-        text = text.replace ("&mdash;", "—");
-        text = text.replace ("&laquo;", "«");
-        text = text.replace ("&raquo;", "»");
-        text = text.replace ("&nbsp;", " ");
+		text = text.replace ("&mdash;", "—");
+		text = text.replace ("&laquo;", "«");
+		text = text.replace ("&raquo;", "»");
+		text = text.replace ("&nbsp;", " ");
 
-        try {
-            // \n\n
-            var newlines = new Regex ("\\n{3}+", RegexCompileFlags.MULTILINE | RegexCompileFlags.DOTALL);
-            text = newlines.replace (text, text.length, 0, "\n\n");
-        } catch (Error error) {
-            message (error.message);
-        }
+		try {
+			// \n\n
+			var newlines = new Regex ("\\n{3}+", RegexCompileFlags.MULTILINE | RegexCompileFlags.DOTALL);
+			text = newlines.replace (text, text.length, 0, "\n\n");
+		} catch (Error error) {
+			message (error.message);
+		}
 
-        try {
-            // `  `
-            var spaces = new Regex (" {2}+", RegexCompileFlags.MULTILINE | RegexCompileFlags.DOTALL);
-            text = spaces.replace (text, text.length, 0, " ");
-        } catch (Error error) {
-            message (error.message);
-        }
+		try {
+			// `  `
+			var spaces = new Regex (" {2}+", RegexCompileFlags.MULTILINE | RegexCompileFlags.DOTALL);
+			text = spaces.replace (text, text.length, 0, " ");
+		} catch (Error error) {
+			message (error.message);
+		}
 
-        try {
-            // ` \n `
-            var newlines_with_spaces = new Regex (" *\n *", RegexCompileFlags.MULTILINE | RegexCompileFlags.DOTALL);
-            text = newlines_with_spaces.replace (text, text.length, 0, "\n");
-        } catch (Error error) {
-            message (error.message);
-        }
+		try {
+			// ` \n `
+			var newlines_with_spaces = new Regex (" *\n *", RegexCompileFlags.MULTILINE | RegexCompileFlags.DOTALL);
+			text = newlines_with_spaces.replace (text, text.length, 0, "\n");
+		} catch (Error error) {
+			message (error.message);
+		}
 
-        text = text.strip ();
+		text = text.strip ();
 
-        return text;
-    }
+		return text;
+	}
 
-    public string get_fallback_language () {
-        string language = "C";
+	public string get_fallback_language () {
+		string language = "C";
 
-        var context = Addin.get_instance ().context;
-        var fallback = context.get_string ("license-agreement.language-fallback");
-        if (fallback != "") {
-            return fallback;
-        }
+		var context = Addin.get_instance ().context;
+		var fallback = context.get_string ("license-agreement.language-fallback");
+		if (fallback != "") {
+			return fallback;
+		}
 
-        return language;
-    }
+		return language;
+	}
 
-    public Gee.ArrayList<string> get_language_variants (string language) {
-        var variant_regex = /^([^_]+)(_[^\.]+)?(\.[^@]+)?(@.+)?$/; // vala-lint=space-before-paren
+	public Gee.ArrayList<string> get_language_variants (string language) {
+		var variant_regex = /^([^_]+)(_[^\.]+)?(\.[^@]+)?(@.+)?$/; // vala-lint=space-before-paren
 
-        MatchInfo match;
-        if (!variant_regex.match (language, 0, out match)) {
-            var variants = new Gee.ArrayList<string> ();
-            variants.add (language);
-            variants.add (get_fallback_language ());
-            return variants;
-        }
+		MatchInfo match;
+		if (!variant_regex.match (language, 0, out match)) {
+			var variants = new Gee.ArrayList<string> ();
+			variants.add (language);
+			variants.add (get_fallback_language ());
+			return variants;
+		}
 
-        string lang = match.fetch (1);
-        string territory = match.fetch (2);
-        string? encoding = match.fetch (3);
-        string? modifier = match.fetch (4);
+		string lang = match.fetch (1);
+		string territory = match.fetch (2);
+		string? encoding = match.fetch (3);
+		string? modifier = match.fetch (4);
 
-        var variants_set = new Gee.HashSet<string> ();
+		var variants_set = new Gee.HashSet<string> ();
 
-        bool[] ter = { false, true };
-        bool[] enc = { false, true };
-        bool[] mod = { false, true };
+		bool[] ter = { false, true };
+		bool[] enc = { false, true };
+		bool[] mod = { false, true };
 
-        variants_set.add (lang);
+		variants_set.add (lang);
 
-        foreach (bool incl_ter in ter) {
-            foreach (bool incl_enc in enc) {
-                foreach (bool incl_mod in mod) {
-                    if (incl_ter && encoding == null) {
-                        continue;
-                    }
-                    if (incl_enc && encoding == null) {
-                        continue;
-                    }
-                    if (incl_mod && modifier == null) {
-                        continue;
-                    }
+		foreach (bool incl_ter in ter) {
+			foreach (bool incl_enc in enc) {
+				foreach (bool incl_mod in mod) {
+					if (incl_ter && encoding == null) {
+						continue;
+					}
+					if (incl_enc && encoding == null) {
+						continue;
+					}
+					if (incl_mod && modifier == null) {
+						continue;
+					}
 
-                    string variant = lang;
-                    if (incl_ter) {
-                        variant += territory;
-                    }
-                    if (incl_enc) {
-                        variant += encoding;
-                    }
-                    if (incl_mod) {
-                        variant += modifier;
-                    }
-                    variants_set.add (variant);
-                }
-            }
-        }
+					string variant = lang;
+					if (incl_ter) {
+						variant += territory;
+					}
+					if (incl_enc) {
+						variant += encoding;
+					}
+					if (incl_mod) {
+						variant += modifier;
+					}
+					variants_set.add (variant);
+				}
+			}
+		}
 
-        var variants = new Gee.ArrayList<string> ();
-        variants.add_all (variants_set);
-        variants.add (get_fallback_language ());
-        return variants;
-    }
+		var variants = new Gee.ArrayList<string> ();
+		variants.add_all (variants_set);
+		variants.add (get_fallback_language ());
+		return variants;
+	}
 
-    enum TextSize {
-        XX_LARGE,
-        X_LARGE,
-        LARGE,
-        MEDIUM,
-        SMALL,
-        X_SMALL,
-        XX_SMALL;
+	enum TextSize {
+		XX_LARGE,
+		X_LARGE,
+		LARGE,
+		MEDIUM,
+		SMALL,
+		X_SMALL,
+		XX_SMALL;
 
-        public string get_size () {
-            switch (this) {
-                case XX_LARGE:
-                    return "xx-large";
-                case X_LARGE:
-                    return "x-large";
-                case LARGE:
-                    return "large";
-                case MEDIUM:
-                    return "medium";
-                case SMALL:
-                    return "small";
-                case X_SMALL:
-                    return "x-small";
-                case XX_SMALL:
-                    return "xx-small";
-                default:
-                    return "";
-            }
-        }
-    }
+		public string get_size () {
+			switch (this) {
+				case XX_LARGE:
+					return "xx-large";
+				case X_LARGE:
+					return "x-large";
+				case LARGE:
+					return "large";
+				case MEDIUM:
+					return "medium";
+				case SMALL:
+					return "small";
+				case X_SMALL:
+					return "x-small";
+				case XX_SMALL:
+					return "xx-small";
+				default:
+					return "";
+			}
+		}
+	}
 
-    struct TagReplacement {
-        string pattern;
-        string replacement;
-    }
+	struct TagReplacement {
+		string pattern;
+		string replacement;
+	}
 
-    string? get_raw_license_text (string? path_pattern, bool fallback_only) {
-        if (path_pattern == "" || path_pattern == null) {
-            return null;
-        }
+	string? get_raw_license_text (string? path_pattern, bool fallback_only) {
+		if (path_pattern == "" || path_pattern == null) {
+			return null;
+		}
 
-        string path = "";
-        if (fallback_only) {
-            path = path_pattern.replace ("LANG", get_fallback_language ());
+		string path = "";
+		if (fallback_only) {
+			path = path_pattern.replace ("LANG", get_fallback_language ());
 
-            if (!FileUtils.test (path, EXISTS | IS_REGULAR )) {
-                return null;
-            }
-        } else {
-            var found = false;
-            var variants = get_language_variants (ReadySet.get_current_lang ());
+			if (!FileUtils.test (path, EXISTS | IS_REGULAR )) {
+				return null;
+			}
+		} else {
+			var found = false;
+			var variants = get_language_variants (ReadySet.get_current_lang ());
 
-            foreach (var variant in variants) {
-                path = path_pattern.replace ("LANG", variant);
+			foreach (var variant in variants) {
+				path = path_pattern.replace ("LANG", variant);
 
-                if (FileUtils.test (path, EXISTS | IS_REGULAR )) {
-                    found = true;
-                    break;
-                }
-            }
+				if (FileUtils.test (path, EXISTS | IS_REGULAR )) {
+					found = true;
+					break;
+				}
+			}
 
-            if (!found) {
-                return null;
-            }
-        }
+			if (!found) {
+				return null;
+			}
+		}
 
-        var file = File.new_for_path (path);
+		var file = File.new_for_path (path);
 
-        string text;
+		string text;
 
-        try {
-            uint8[] data;
-            file.load_contents (null, out data, null);
-            text = ((string) data);
-        } catch (Error error) {
-            return null;
-        }
+		try {
+			uint8[] data;
+			file.load_contents (null, out data, null);
+			text = ((string) data);
+		} catch (Error error) {
+			return null;
+		}
 
-        return text;
-    }
+		return text;
+	}
 }

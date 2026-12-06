@@ -26,18 +26,18 @@
  */
 public abstract class ReadySet.ContextObject : Object {
 
-    /**
+	/**
      * Serialized string representation of this object.
      *
      * The getter must serialize the current state. The setter must parse the
      * supplied representation and update the object.
      */
-    public abstract string string_format { owned get; set; }
+	public abstract string string_format { owned get; set; }
 
-    /**
+	/**
      * Creates an independent copy of this object.
      *
      * @return a copy with the same value
      */
-    public abstract ContextObject copy ();
+	public abstract ContextObject copy ();
 }

@@ -19,28 +19,28 @@
  */
 
 namespace ReadySet {
-    public Adw.AboutDialog build_about () {
-        var about = new Adw.AboutDialog () {
-            application_name = _("Ready Set"),
-            application_icon = Config.APP_ID_DYN,
-            developer_name = "ALT Linux Team",
-            version = Config.VERSION,
-            designers = {
-                "Viktoria Zubacheva <gingercat@alt-gnome.ru>",
-            },
-            artists = {
-                "Nina Petrova <1704.nina.petrova@gmail.com>",
-            },
-            developers = {
-                "Vladimir Romanov <rirusha@altlinux.org>"
-            },
-            // Translators: NAME <EMAIL.COM>
-            translator_credits = _("translator-credits"),
-            license_type = Gtk.License.GPL_3_0,
-            copyright = "© 2024-2025 ALT Linux Team",
-            release_notes_version = Config.VERSION
-        };
+	public Adw.AboutDialog build_about () {
+		var about = new Adw.AboutDialog () {
+			application_name = _("Ready Set"),
+			application_icon = Config.APP_ID_DYN,
+			developer_name = "ALT Linux Team",
+			version = Config.VERSION,
+			designers = {
+				"Viktoria Zubacheva <gingercat@alt-gnome.ru>",
+			},
+			artists = {
+				"Nina Petrova <1704.nina.petrova@gmail.com>",
+			},
+			developers = {
+				"Vladimir Romanov <rirusha@altlinux.org>"
+			},
+			// Translators: NAME <EMAIL.COM>
+			translator_credits = _("translator-credits"),
+			license_type = Gtk.License.GPL_3_0,
+			copyright = "© 2024-2025 ALT Linux Team",
+			release_notes_version = Config.VERSION
+		};
 
-        return about;
-    }
+		return about;
+	}
 }

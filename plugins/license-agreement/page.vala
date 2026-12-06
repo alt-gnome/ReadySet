@@ -21,50 +21,50 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/LicenseAgreement/ui/page.ui")]
 public sealed class LicenseAgreement.Page : ReadySet.BasePage {
 
-    [GtkChild]
-    unowned Gtk.CheckButton check_button;
-    [GtkChild]
-    unowned ReadySet.StatusPage status_page;
+	[GtkChild]
+	unowned Gtk.CheckButton check_button;
+	[GtkChild]
+	unowned ReadySet.StatusPage status_page;
 
-    public string license_agreement_file_path { get; set; }
-    public string license_text { get; set; default = ""; }
+	public string license_agreement_file_path { get; set; }
+	public string license_text { get; set; default = ""; }
 
-    construct {
-        var file_path = Addin.get_instance ().context.get_string ("license-agreement.file-path");
-        var raw_text = get_raw_license_text (file_path, false);
+	construct {
+		var file_path = Addin.get_instance ().context.get_string ("license-agreement.file-path");
+		var raw_text = get_raw_license_text (file_path, false);
 
-        if (raw_text == "" || raw_text == null) {
-            license_text = "";
-            accessible = false;
-            return;
-        }
+		if (raw_text == "" || raw_text == null) {
+			license_text = "";
+			accessible = false;
+			return;
+		}
 
-        if (file_path.has_suffix (".html")) {
-            license_text = html_to_pango (raw_text);
-        } else {
-            license_text = Markup.escape_text (raw_text);
-        }
-        accessible = true;
+		if (file_path.has_suffix (".html")) {
+			license_text = html_to_pango (raw_text);
+		} else {
+			license_text = Markup.escape_text (raw_text);
+		}
+		accessible = true;
 
-        if (Addin.get_instance ().context.mode == EXISTING_USER) {
-            var eu = Addin.get_instance ().get_existing_user ();
-            if (eu == ReadySet.ExistingUserStatus.YES) {
-                status_page.description = _(
-                    "We have updated our License Agreement. Please accept the new terms to continue."
-                );
-            }
-        }
-    }
+		if (Addin.get_instance ().context.mode == EXISTING_USER) {
+			var eu = Addin.get_instance ().get_existing_user ();
+			if (eu == ReadySet.ExistingUserStatus.YES) {
+				status_page.description = _(
+					"We have updated our License Agreement. Please accept the new terms to continue."
+				);
+			}
+		}
+	}
 
-    [GtkCallback]
-    void on_checkbutton_toggled () {
-        Settings la_settings = new Settings ("org.altlinux.ReadySet.license-agreement");
+	[GtkCallback]
+	void on_checkbutton_toggled () {
+		Settings la_settings = new Settings ("org.altlinux.ReadySet.license-agreement");
 
-        if (!Addin.get_instance ().context.sandbox) {
-            la_settings.set_string (
-                "passed-license-hash",
-                check_button.active ? Addin.get_instance ().new_hash : Addin.get_instance ().passed_hash
-            );
-        }
-    }
+		if (!Addin.get_instance ().context.sandbox) {
+			la_settings.set_string (
+				"passed-license-hash",
+				check_button.active ? Addin.get_instance ().new_hash : Addin.get_instance ().passed_hash
+			);
+		}
+	}
 }

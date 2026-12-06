@@ -20,46 +20,46 @@
 
 public class Test.Addin : ReadySet.StepAddin, ReadySet.ExistingUser {
 
-    static Addin instance;
+	static Addin instance;
 
-    protected override string? resource_base_path {
-        get {
-            return "/org/altlinux/ReadySet/Plugin/Test/";
-        }
-    }
+	protected override string? resource_base_path {
+		get {
+			return "/org/altlinux/ReadySet/Plugin/Test/";
+		}
+	}
 
-    construct {
-        instance = this;
-    }
+	construct {
+		instance = this;
+	}
 
-    public async override ReadySet.BasePage[] build_pages () {
-        return {
-            new Test.Page (),
-            new Test.ErrorPage (),
-            new Test.AllowPage ()
-        };
-    }
+	public async override ReadySet.BasePage[] build_pages () {
+		return {
+			new Test.Page (),
+			new Test.ErrorPage (),
+			new Test.AllowPage ()
+		};
+	}
 
-    internal static Addin get_instance () {
-        return instance;
-    }
+	internal static Addin get_instance () {
+		return instance;
+	}
 
-    public async override void apply (ReadySet.InitialSetupProgressData progress_data) throws ReadySet.ApplyError {
-        if (context.get_boolean ("tests.throw-error")) {
-            throw ReadySet.ApplyError.build_error ("Test error", "Test error has been thrown");
-        }
-        message ("Tests DONE");
-    }
+	public async override void apply (ReadySet.InitialSetupProgressData progress_data) throws ReadySet.ApplyError {
+		if (context.get_boolean ("tests.throw-error")) {
+			throw ReadySet.ApplyError.build_error ("Test error", "Test error has been thrown");
+		}
+		message ("Tests DONE");
+	}
 
-    public override HashTable<string, ReadySet.ContextVarInfo> get_context_vars () {
-        var vars = base.get_context_vars ();
-        vars["accessible"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN);
-        vars["throw-error"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN);
-        return vars;
-    }
+	public override HashTable<string, ReadySet.ContextVarInfo> get_context_vars () {
+		var vars = base.get_context_vars ();
+		vars["accessible"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN);
+		vars["throw-error"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN);
+		return vars;
+	}
 }
 
 public void peas_register_types (TypeModule module) {
-    var obj = (Peas.ObjectModule) module;
-    obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (Test.Addin));
+	var obj = (Peas.ObjectModule) module;
+	obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (Test.Addin));
 }

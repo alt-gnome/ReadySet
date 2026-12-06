@@ -20,14 +20,14 @@
 
 public partial abstract class ReadySet.ExtensionBase {
 
-    internal void load_icons (Gtk.IconTheme theme) {
-        if (resource_base_path == null) {
-            return;
-        }
+	internal void load_icons (Gtk.IconTheme theme) {
+		if (resource_base_path == null) {
+			return;
+		}
 
-        var icon_path = Path.build_filename (resource_base_path, "icons");
-        if (!(icon_path in theme.get_resource_path ())) {
-            theme.add_resource_path (icon_path);
-        }
-    }
+		var icon_path = Path.build_filename (resource_base_path, "icons");
+		if (!(icon_path in theme.get_resource_path ())) {
+			theme.add_resource_path (icon_path);
+		}
+	}
 }

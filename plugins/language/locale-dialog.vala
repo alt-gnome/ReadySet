@@ -21,102 +21,102 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Language/ui/locale-dialog.ui")]
 public sealed class Language.LocaleDialog : Adw.Dialog {
 
-    [GtkChild]
-    unowned Gtk.ListView view;
-    [GtkChild]
-    unowned Gtk.SearchEntry search_entry;
+	[GtkChild]
+	unowned Gtk.ListView view;
+	[GtkChild]
+	unowned Gtk.SearchEntry search_entry;
 
-    Gtk.NoSelection model;
+	Gtk.NoSelection model;
 
-    construct {
-        var filter = new Gtk.EveryFilter ();
-        filter.append (new Gtk.CustomFilter (current_match_func));
-        filter.append (build_search_filter ());
+	construct {
+		var filter = new Gtk.EveryFilter ();
+		filter.append (new Gtk.CustomFilter (current_match_func));
+		filter.append (build_search_filter ());
 
-        var search_model = new Gtk.FilterListModel (
-            build_model_from (Gnome.Languages.get_all_locales ()),
-            filter
-        );
+		var search_model = new Gtk.FilterListModel (
+			build_model_from (Gnome.Languages.get_all_locales ()),
+			filter
+		);
 
-        var sort_model = new Gtk.SortListModel (search_model, build_sorter ());
-        view.model = model = new Gtk.NoSelection (sort_model);
+		var sort_model = new Gtk.SortListModel (search_model, build_sorter ());
+		view.model = model = new Gtk.NoSelection (sort_model);
 
-        map.connect (set_search_focus);
-    }
+		map.connect (set_search_focus);
+	}
 
-    void set_search_focus () {
-        search_entry.grab_focus ();
-    }
+	void set_search_focus () {
+		search_entry.grab_focus ();
+	}
 
-    static bool current_match_func (Object el) {
-        var locale_data = (LocaleData) el;
+	static bool current_match_func (Object el) {
+		var locale_data = (LocaleData) el;
 
-        return locale_data.locale != Addin.get_instance ().current_locale;
-    }
+		return locale_data.locale != Addin.get_instance ().current_locale;
+	}
 
-    Gtk.Sorter build_sorter () {
-        var multisorter = new Gtk.MultiSorter ();
+	Gtk.Sorter build_sorter () {
+		var multisorter = new Gtk.MultiSorter ();
 
-        var current_sorter = new Gtk.StringSorter (new Gtk.PropertyExpression (
-            typeof (LocaleData),
-            null,
-            "country-loc"
-        ));
+		var current_sorter = new Gtk.StringSorter (new Gtk.PropertyExpression (
+			typeof (LocaleData),
+			null,
+			"country-loc"
+		));
 
-        var local_sorter = new Gtk.StringSorter (new Gtk.PropertyExpression (
-            typeof (LocaleData),
-            null,
-            "country-cur"
-        ));
+		var local_sorter = new Gtk.StringSorter (new Gtk.PropertyExpression (
+			typeof (LocaleData),
+			null,
+			"country-cur"
+		));
 
-        multisorter.append (current_sorter);
-        multisorter.append (local_sorter);
+		multisorter.append (current_sorter);
+		multisorter.append (local_sorter);
 
-        return multisorter;
-    }
+		return multisorter;
+	}
 
-    Gtk.Filter build_search_filter () {
-        var filter = new Gtk.AnyFilter ();
+	Gtk.Filter build_search_filter () {
+		var filter = new Gtk.AnyFilter ();
 
-        var country_current_filter = new Gtk.StringFilter (new Gtk.PropertyExpression (
-            typeof (LocaleData),
-            null,
-            "country-cur"
-        ));
-        search_entry.bind_property (
-            "text",
-            country_current_filter,
-            "search",
-            GLib.BindingFlags.SYNC_CREATE
-        );
+		var country_current_filter = new Gtk.StringFilter (new Gtk.PropertyExpression (
+			typeof (LocaleData),
+			null,
+			"country-cur"
+		));
+		search_entry.bind_property (
+			"text",
+			country_current_filter,
+			"search",
+			GLib.BindingFlags.SYNC_CREATE
+		);
 
-        var country_local_filter = new Gtk.StringFilter (new Gtk.PropertyExpression (
-            typeof (LocaleData),
-            null,
-            "country-loc"
-        ));
-        search_entry.bind_property (
-            "text",
-            country_local_filter,
-            "search",
-            GLib.BindingFlags.SYNC_CREATE
-        );
+		var country_local_filter = new Gtk.StringFilter (new Gtk.PropertyExpression (
+			typeof (LocaleData),
+			null,
+			"country-loc"
+		));
+		search_entry.bind_property (
+			"text",
+			country_local_filter,
+			"search",
+			GLib.BindingFlags.SYNC_CREATE
+		);
 
-        filter.append (country_current_filter);
-        filter.append (country_local_filter);
+		filter.append (country_current_filter);
+		filter.append (country_local_filter);
 
-        return filter;
-    }
+		return filter;
+	}
 
-    [GtkCallback]
-    void on_listview_activate (uint position) {
-        var locale_data = (LocaleData?) model.get_object (position);
+	[GtkCallback]
+	void on_listview_activate (uint position) {
+		var locale_data = (LocaleData?) model.get_object (position);
 
-        if (locale_data == null) {
-            return;
-        }
+		if (locale_data == null) {
+			return;
+		}
 
-        Addin.get_instance ().current_locale = locale_data.locale;
-        close ();
-    }
+		Addin.get_instance ().current_locale = locale_data.locale;
+		close ();
+	}
 }

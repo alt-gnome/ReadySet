@@ -21,28 +21,28 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Test/ui/allow-page.ui")]
 public sealed class Test.AllowPage : ReadySet.BasePage {
 
-    bool _accessible = true;
-    public override bool accessible {
-        get {
-            return _accessible;
-        }
-        protected set {
-            _accessible = value;
-        }
-    }
+	bool _accessible = true;
+	public override bool accessible {
+		get {
+			return _accessible;
+		}
+		protected set {
+			_accessible = value;
+		}
+	}
 
-    construct {
-        Addin.get_instance ().context.data_changed.connect (context_data_changed);
-        update_acessible ();
-    }
+	construct {
+		Addin.get_instance ().context.data_changed.connect (context_data_changed);
+		update_acessible ();
+	}
 
-    void context_data_changed (string key) {
-        if (key == "tests.accessible") {
-            update_acessible ();
-        }
-    }
+	void context_data_changed (string key) {
+		if (key == "tests.accessible") {
+			update_acessible ();
+		}
+	}
 
-    inline void update_acessible () {
-        accessible = Addin.get_instance ().context.get_boolean ("tests.accessible");
-    }
+	inline void update_acessible () {
+		accessible = Addin.get_instance ().context.get_boolean ("tests.accessible");
+	}
 }

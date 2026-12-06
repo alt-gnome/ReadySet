@@ -20,9 +20,9 @@
 
 public sealed class Language.CurrentRow : Adw.ActionRow {
 
-    construct {
-        add_css_class ("property");
-        title = _("Current language");
-        subtitle = new LocaleData (Addin.get_instance ().current_locale).country_cur;
-    }
+	construct {
+		add_css_class ("property");
+		title = _("Current language");
+		subtitle = new LocaleData (Addin.get_instance ().current_locale).country_cur;
+	}
 }

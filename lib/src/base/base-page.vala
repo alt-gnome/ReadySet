@@ -27,97 +27,97 @@
  */
 public class ReadySet.BasePage : Adw.BreakpointBin {
 
-    /**
+	/**
      * Requests navigation to the next page.
      *
      * A page can emit this signal when an action inside its content should
      * behave like the application's continue button.
      */
-    public signal void next ();
+	public signal void next ();
 
-    /**
+	/**
      * Widget that will be located on top in the vertical layout and in the
      * sidebar in the horizontal one.
      *
      * You shouldn't place any actionable widgets for better UX.
      */
-    public Gtk.Widget? info { get; set; default = null; }
+	public Gtk.Widget? info { get; set; default = null; }
 
-    /**
+	/**
      * Widget that will be shown at top of the page in any layout.
      */
-    public Gtk.Widget top_widget { get; set; }
+	public Gtk.Widget top_widget { get; set; }
 
-    /**
+	/**
      * Widget that will be shown at bottom of the page in any layout.
      */
-    public Gtk.Widget bottom_widget { get; set; }
+	public Gtk.Widget bottom_widget { get; set; }
 
-    /**
+	/**
      * Icon that will be shown at header or steps sidebar.
      */
-    public string title_icon_name { get; set; default = "dialog-error-symbolic"; }
+	public string title_icon_name { get; set; default = "dialog-error-symbolic"; }
 
-    /**
+	/**
      * Title that will be shown at header or steps sidebar.
      */
-    public string title_header { get; set; default = _("Unknown"); }
+	public string title_header { get; set; default = _("Unknown"); }
 
-    /**
+	/**
      * If `true`, user can go to next page, and he doesn't otherwise.
      * Better to show message with information, why user can't go next.
      */
-    public bool is_ready { get; set; default = false; }
+	public bool is_ready { get; set; default = false; }
 
-    /**
+	/**
      * Show page or not.
      *
      * @see ReadySet.StepAddin
      */
-    public virtual bool accessible { get; set; default = true; }
+	public virtual bool accessible { get; set; default = true; }
 
-    /**
+	/**
      * Current layout mode of page. Page can perform various tricks based
      * on the current layout.
      */
-    public LayoutMode layout_mode { get; internal set; }
+	public LayoutMode layout_mode { get; internal set; }
 
-    /**
+	/**
      * Main content widget. It is main active zone for user.
      */
-    public Gtk.Widget content {
-        get {
-            return child;
-        }
-        set {
-            child = value;
-        }
-    }
+	public Gtk.Widget content {
+		get {
+			return child;
+		}
+		set {
+			child = value;
+		}
+	}
 
-    internal ReadySet.BasePage.unknown () {
-        Object (
-            info: new StatusPage () {
-                icon_name = "dialog-error-symbolic",
-                title = _("Unknown page")
-            },
-            content: new StatusPage () {
-                description = _("This page says that your distribution has made a mistake.")
-            }
-        );
-    }
+	internal ReadySet.BasePage.unknown () {
+		Object (
+			info: new StatusPage () {
+				icon_name = "dialog-error-symbolic",
+				title = _("Unknown page")
+			},
+			content: new StatusPage () {
+				description = _("This page says that your distribution has made a mistake.")
+			}
+		);
+	}
 
-    construct {
-        valign = CENTER;
-    }
+	construct {
+		valign = CENTER;
+	}
 
-    /**
+	/**
      * Handles an attempt to continue from this page.
      *
      * Override this method to validate or save the page state before
      * navigation. It is called when the application's continue button is
      * activated. If need to go next, emit {@link ReadySet.BasePage.next} signal.
      */
-    public virtual void try_continue () {
-        next ();
-    }
+	public virtual void try_continue () {
+		next ();
+	}
 }

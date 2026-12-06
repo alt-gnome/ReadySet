@@ -27,18 +27,18 @@
  */
 public abstract class ReadySet.InstallerStep : Object {
 
-    /**
+	/**
      * Human-readable name of the step shown by command-line interfaces.
      *
      * The default value is `null`.
      */
-    public virtual string? name {
-        get {
-            return null;
-        }
-    }
+	public virtual string? name {
+		get {
+			return null;
+		}
+	}
 
-    /**
+	/**
      * Builds the page for this installer step.
      *
      * The application adds the returned page when this step is selected by
@@ -46,5 +46,5 @@ public abstract class ReadySet.InstallerStep : Object {
      *
      * @return a newly constructed installer page
      */
-    public abstract BasePage build_page ();
+	public abstract BasePage build_page ();
 }

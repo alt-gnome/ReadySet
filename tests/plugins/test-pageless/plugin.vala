@@ -20,12 +20,12 @@
 
 public class TestPageless.Addin : ReadySet.StepAddin {
 
-    public async override void apply (ReadySet.InitialSetupProgressData progress_data) throws ReadySet.ApplyError {
-        message ("Pageless test DONE");
-    }
+	public async override void apply (ReadySet.InitialSetupProgressData progress_data) throws ReadySet.ApplyError {
+		message ("Pageless test DONE");
+	}
 }
 
 public void peas_register_types (TypeModule module) {
-    var obj = (Peas.ObjectModule) module;
-    obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (TestPageless.Addin));
+	var obj = (Peas.ObjectModule) module;
+	obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (TestPageless.Addin));
 }

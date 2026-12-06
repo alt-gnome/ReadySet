@@ -20,97 +20,97 @@
 
 public class ReadySetSoftware.SourceBinding : Tuner.Binding {
 
-    public Software.Source source { get; construct; }
+	public Software.Source source { get; construct; }
 
-    public weak Gtk.Widget? dialog_parent { get; set; }
+	public weak Gtk.Widget? dialog_parent { get; set; }
 
-    bool _active = false;
-    bool _busy = false;
+	bool _active = false;
+	bool _busy = false;
 
-    public SourceBinding (Software.Source source) {
-        Object (source: source);
-    }
+	public SourceBinding (Software.Source source) {
+		Object (source: source);
+	}
 
-    construct {
-        set_state (source.check ());
-    }
+	construct {
+		set_state (source.check ());
+	}
 
-    public override GLib.Type expected_type {
-        get {
-            return typeof (bool);
-        }
-    }
+	public override GLib.Type expected_type {
+		get {
+			return typeof (bool);
+		}
+	}
 
-    public override bool get_value (ref GLib.Value value) {
-        value.set_boolean (_active);
-        return true;
-    }
+	public override bool get_value (ref GLib.Value value) {
+		value.set_boolean (_active);
+		return true;
+	}
 
-    public override void set_value (GLib.Value value) {
-        if (!value.holds (typeof (bool))) {
-            return;
-        }
+	public override void set_value (GLib.Value value) {
+		if (!value.holds (typeof (bool))) {
+			return;
+		}
 
-        bool new_active = value.get_boolean ();
-        if (new_active == _active) {
-            return;
-        }
+		bool new_active = value.get_boolean ();
+		if (new_active == _active) {
+			return;
+		}
 
-        if (_busy) {
-            return;
-        }
+		if (_busy) {
+			return;
+		}
 
-        bool old_active = _active;
-        _active = new_active;
-        _busy = true;
+		bool old_active = _active;
+		_active = new_active;
+		_busy = true;
 
-        process.begin (new_active, old_active);
-    }
+		process.begin (new_active, old_active);
+	}
 
-    public void set_state (bool active) {
-        _active = active;
-        emit_changed ();
-    }
+	public void set_state (bool active) {
+		_active = active;
+		emit_changed ();
+	}
 
-    async void process (bool target_active, bool old_active) {
-        try {
-            if (target_active) {
-                if (source.nonfree && dialog_parent != null) {
-                    bool confirmed = yield confirm_nonfree_dialog ();
-                    if (!confirmed) {
-                        _active = old_active;
-                        return;
-                    }
-                }
+	async void process (bool target_active, bool old_active) {
+		try {
+			if (target_active) {
+				if (source.nonfree && dialog_parent != null) {
+					bool confirmed = yield confirm_nonfree_dialog ();
+					if (!confirmed) {
+						_active = old_active;
+						return;
+					}
+				}
 
-                yield source.apply ();
-            } else {
-                yield source.undo ();
-            }
-        } catch (Software.SourceError e) {
-            if (e.code != Software.SourceError.CANCELLED) {
-                Tuner.toast (e.message);
-            }
-            _active = old_active;
-        } catch (Error e) {
-            Tuner.toast (e.message);
-            _active = old_active;
-        }
+				yield source.apply ();
+			} else {
+				yield source.undo ();
+			}
+		} catch (Software.SourceError e) {
+			if (e.code != Software.SourceError.CANCELLED) {
+				Tuner.toast (e.message);
+			}
+			_active = old_active;
+		} catch (Error e) {
+			Tuner.toast (e.message);
+			_active = old_active;
+		}
 
-        _active = source.check ();
-        _busy = false;
-        emit_changed ();
-    }
+		_active = source.check ();
+		_busy = false;
+		emit_changed ();
+	}
 
-    async bool confirm_nonfree_dialog () {
-        var dialog = new Adw.AlertDialog (_("Non-Free Repository"), _("This repository contains software with a non-free license. Pay attention to the software license restrictions before usage."));  // vala-lint=line-length
+	async bool confirm_nonfree_dialog () {
+		var dialog = new Adw.AlertDialog (_("Non-Free Repository"), _("This repository contains software with a non-free license. Pay attention to the software license restrictions before usage."));  // vala-lint=line-length
 
-        dialog.add_response ("cancel", _("Cancel"));
-        dialog.add_response ("ok", _("Ok"));
-        dialog.set_default_response ("ok");
-        dialog.set_close_response ("cancel");
+		dialog.add_response ("cancel", _("Cancel"));
+		dialog.add_response ("ok", _("Ok"));
+		dialog.set_default_response ("ok");
+		dialog.set_close_response ("cancel");
 
-        string response = yield dialog.choose (dialog_parent, null);
-        return response == "ok";
-    }
+		string response = yield dialog.choose (dialog_parent, null);
+		return response == "ok";
+	}
 }

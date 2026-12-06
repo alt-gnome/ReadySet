@@ -21,50 +21,50 @@
 [DBus (name = "org.altlinux.ReadySet")]
 public sealed class ReadySet.Service : Object {
 
-    public string[] get_all_hooks (string type_, string target, BusName sender) throws Error {
-        check_type_target (type_, target);
-        ReadySet.polkit_check (sender, "org.altlinux.ReadySet.GetAllHooks");
+	public string[] get_all_hooks (string type_, string target, BusName sender) throws Error {
+		check_type_target (type_, target);
+		ReadySet.polkit_check (sender, "org.altlinux.ReadySet.GetAllHooks");
 
-        return get_all_hooks_from_dir (get_system_hooks_dir (type_, target));
-    }
+		return get_all_hooks_from_dir (get_system_hooks_dir (type_, target));
+	}
 
-    /**
+	/**
      * type_ - "pre" or "post"
      * target - "initial-setup" or "installer"
      * name - hook name
      */
-    public bool exec_hook (string type_, string target, string name, string[] env, BusName sender) throws Error {
-        check_type_target (type_, target);
-        ReadySet.polkit_check (sender, "org.altlinux.ReadySet.ExecHook");
+	public bool exec_hook (string type_, string target, string name, string[] env, BusName sender) throws Error {
+		check_type_target (type_, target);
+		ReadySet.polkit_check (sender, "org.altlinux.ReadySet.ExecHook");
 
-        return real_exec_hook (type_, target, name, env);
-    }
+		return real_exec_hook (type_, target, name, env);
+	}
 
-    public void copy_to_user (string src, string dest, string username, BusName sender) throws Error {
-        ReadySet.polkit_check (sender, "org.altlinux.ReadySet.CopyToUser");
+	public void copy_to_user (string src, string dest, string username, BusName sender) throws Error {
+		ReadySet.polkit_check (sender, "org.altlinux.ReadySet.CopyToUser");
 
-        var sender_uid = get_sender_uid (sender);
+		var sender_uid = get_sender_uid (sender);
 
-        //  Don't let the caller copy files it can't read itself
-        ReadySet.copy_to_user (src, dest, username, sender_uid == 0 ? -1 : sender_uid);
-    }
+		//  Don't let the caller copy files it can't read itself
+		ReadySet.copy_to_user (src, dest, username, sender_uid == 0 ? -1 : sender_uid);
+	}
 
-    uint32 get_sender_uid (BusName sender) throws Error {
-        var conn = Bus.get_sync (BusType.SYSTEM);
-        var reply = conn.call_sync (
-            "org.freedesktop.DBus",
-            "/org/freedesktop/DBus",
-            "org.freedesktop.DBus",
-            "GetConnectionUnixUser",
-            new Variant ("(s)", sender),
-            new VariantType ("(u)"),
-            DBusCallFlags.NONE,
-            -1
-        );
+	uint32 get_sender_uid (BusName sender) throws Error {
+		var conn = Bus.get_sync (BusType.SYSTEM);
+		var reply = conn.call_sync (
+			"org.freedesktop.DBus",
+			"/org/freedesktop/DBus",
+			"org.freedesktop.DBus",
+			"GetConnectionUnixUser",
+			new Variant ("(s)", sender),
+			new VariantType ("(u)"),
+			DBusCallFlags.NONE,
+			-1
+		);
 
-        uint32 uid;
-        reply.get ("(u)", out uid);
+		uint32 uid;
+		reply.get ("(u)", out uid);
 
-        return uid;
-    }
+		return uid;
+	}
 }

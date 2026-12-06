@@ -74,24 +74,24 @@
  */
 public abstract class ReadySet.StepAddin : ExtensionBase {
 
-    /**
+	/**
      * Module name used as the namespace for context variable registration.
      *
      * Override this when plugins expose similar context variables under
      * different module names, for example `user-passwdqc` and
      * `user-pwquality`.
      */
-    public virtual string plugin_name { get { return plugin_info.module_name; } }
+	public virtual string plugin_name { get { return plugin_info.module_name; } }
 
-    /**
+	/**
      * Whether this step is enabled.
      *
      * Disabled steps and their pages are excluded from the workflow.
      * Also plugin will not be applyed at the end.
      */
-    public virtual bool enabled { get; set; default = true; }
+	public virtual bool enabled { get; set; default = true; }
 
-    /**
+	/**
      * Applies this step asynchronously during initial setup.
      *
      * The default implementation completes without making changes. Override
@@ -101,16 +101,16 @@ public abstract class ReadySet.StepAddin : ExtensionBase {
      * @param progress_data mutable progress information for the operation
      * @throws ReadySet.ApplyError when the step cannot be applied
      */
-    public async virtual void apply (ReadySet.InitialSetupProgressData progress_data) throws ReadySet.ApplyError {}
+	public async virtual void apply (ReadySet.InitialSetupProgressData progress_data) throws ReadySet.ApplyError {}
 
-    /**
+	/**
      * Builds the pages contributed by this step.
      *
      * The default implementation returns an empty array.
      *
      * @return the pages to add to the application workflow
      */
-    public async virtual BasePage[] build_pages () {
-        return {};
-    }
+	public async virtual BasePage[] build_pages () {
+		return {};
+	}
 }

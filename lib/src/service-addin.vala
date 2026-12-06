@@ -26,20 +26,20 @@
  */
 public abstract class ReadySet.ServiceAddin : Peas.ExtensionBase {
 
-    construct {
-        var object_path = get_object_path ();
-        assert (object_path.has_prefix ("/"));
-        debug ("Path `/org/altlinux/ReadySet%s` will be used", object_path);
-    }
+	construct {
+		var object_path = get_object_path ();
+		assert (object_path.has_prefix ("/"));
+		debug ("Path `/org/altlinux/ReadySet%s` will be used", object_path);
+	}
 
-    /**
+	/**
      * Object path. Prefix `/org/altlinux/ReadySet` will be added.
      * Must be started from `/`.
      */
-    public abstract string get_object_path ();
+	public abstract string get_object_path ();
 
-    /**
+	/**
      * Must be a valid DBus class.
      */
-    public abstract void register_service (DBusConnection conn, string path) throws GLib.IOError;
+	public abstract void register_service (DBusConnection conn, string path) throws GLib.IOError;
 }

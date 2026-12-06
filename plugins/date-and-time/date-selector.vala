@@ -20,74 +20,74 @@
 
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/DateAndTime/ui/date-selector.ui")]
 public class DateAndTime.DateSelector : Adw.PreferencesDialog {
-    [GtkChild]
-    unowned DateAndTime.CarouselSelector selector;
+	[GtkChild]
+	unowned DateAndTime.CarouselSelector selector;
 
-    public int day { get; set; }
-    public int month { get; set; }
-    public int year { get; set; }
+	public int day { get; set; }
+	public int month { get; set; }
+	public int year { get; set; }
 
-    public Gee.ArrayList<Gtk.Adjustment> adjustments {
-        get; set;
-        default = new Gee.ArrayList<Gtk.Adjustment> ();
-    }
+	public Gee.ArrayList<Gtk.Adjustment> adjustments {
+		get; set;
+		default = new Gee.ArrayList<Gtk.Adjustment> ();
+	}
 
-    public int day_limit { get; set; }
+	public int day_limit { get; set; }
 
-    public signal void apply ();
+	public signal void apply ();
 
-    construct {
-        var _date = Addin.get_instance ().context.get_int ("date-and-time.datetime");
-        DateTime date;
-        if (_date == 0) {
-            date = get_initial_datetime ();
-        } else {
-            date = new DateTime.from_unix_local (_date);
-        }
-        day = date.get_day_of_month ();
-        month = date.get_month ();
-        year = date.get_year ();
+	construct {
+		var _date = Addin.get_instance ().context.get_int ("date-and-time.datetime");
+		DateTime date;
+		if (_date == 0) {
+			date = get_initial_datetime ();
+		} else {
+			date = new DateTime.from_unix_local (_date);
+		}
+		day = date.get_day_of_month ();
+		month = date.get_month ();
+		year = date.get_year ();
 
-        update_day ();
+		update_day ();
 
-        var day_adjustment = new Gtk.Adjustment (0, 1, 31, 0, 0, 0);
-        bind_property ("day", day_adjustment, "value", BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL);
-        bind_property ("day-limit", day_adjustment, "upper", BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL);
-        adjustments.add (day_adjustment);
+		var day_adjustment = new Gtk.Adjustment (0, 1, 31, 0, 0, 0);
+		bind_property ("day", day_adjustment, "value", BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL);
+		bind_property ("day-limit", day_adjustment, "upper", BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL);
+		adjustments.add (day_adjustment);
 
-        var month_adjustment = new Gtk.Adjustment (0, 1, 12, 0, 0, 0);
-        bind_property ("month", month_adjustment, "value", BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL);
-        adjustments.add (month_adjustment);
+		var month_adjustment = new Gtk.Adjustment (0, 1, 12, 0, 0, 0);
+		bind_property ("month", month_adjustment, "value", BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL);
+		adjustments.add (month_adjustment);
 
-        var year_adjustment = new Gtk.Adjustment (0, 1, 9999, 0, 0, 0);
-        bind_property ("year", year_adjustment, "value", BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL);
-        adjustments.add (year_adjustment);
+		var year_adjustment = new Gtk.Adjustment (0, 1, 9999, 0, 0, 0);
+		bind_property ("year", year_adjustment, "value", BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL);
+		adjustments.add (year_adjustment);
 
-        selector.adjustments = adjustments;
-        selector.refill_models ();
-    }
+		selector.adjustments = adjustments;
+		selector.refill_models ();
+	}
 
-    [GtkCallback]
-    void update_day () {
-        var first_of_month = new DateTime.local (year, month, 1, 0, 0, 0);
-        var next_month = first_of_month.add_months (1);
-        var last_day = next_month.add_days (-1);
-        day_limit = last_day.get_day_of_month ();
+	[GtkCallback]
+	void update_day () {
+		var first_of_month = new DateTime.local (year, month, 1, 0, 0, 0);
+		var next_month = first_of_month.add_months (1);
+		var last_day = next_month.add_days (-1);
+		day_limit = last_day.get_day_of_month ();
 
-        if (day > day_limit) {
-            day = day_limit;
-        }
-        selector.refill_models ();
-    }
+		if (day > day_limit) {
+			day = day_limit;
+		}
+		selector.refill_models ();
+	}
 
-    [GtkCallback]
-    public void on_close_button_clicked () {
-        close ();
-    }
+	[GtkCallback]
+	public void on_close_button_clicked () {
+		close ();
+	}
 
-    [GtkCallback]
-    public void on_apply_button_clicked () {
-        close ();
-        apply ();
-    }
+	[GtkCallback]
+	public void on_apply_button_clicked () {
+		close ();
+		apply ();
+	}
 }

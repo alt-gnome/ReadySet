@@ -26,12 +26,12 @@
  */
 public interface ReadySet.ApplyAfter : StepAddin {
 
-    /**
+	/**
      * Returns module identifiers that must be applied before this step.
      *
      * Identifiers that do not refer to loaded step modules are ignored.
      *
      * @return the module identifiers this step depends on
      */
-    public abstract string[] get_apply_after ();
+	public abstract string[] get_apply_after ();
 }

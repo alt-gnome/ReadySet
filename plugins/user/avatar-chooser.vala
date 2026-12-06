@@ -21,106 +21,106 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/User/ui/avatar-chooser.ui")]
 public sealed class User.AvatarChooser : Adw.Dialog {
 
-    [GtkChild]
-    unowned Gtk.FlowBox flowbox;
+	[GtkChild]
+	unowned Gtk.FlowBox flowbox;
 
-    ListStore faces;
+	ListStore faces;
 
-    public string? avatar_filename { get; private set; default = null; }
+	public string? avatar_filename { get; private set; default = null; }
 
-    construct {
-        faces = new ListStore (typeof (File));
-        flowbox.bind_model (faces, create_face_widget);
+	construct {
+		faces = new ListStore (typeof (File));
+		flowbox.bind_model (faces, create_face_widget);
 
-        flowbox.child_activated.connect (face_widget_activated);
+		flowbox.child_activated.connect (face_widget_activated);
 
-        var facesdirs = get_context_facesdirs ();
-        var added_faces = add_faces_from_dirs (faces, facesdirs, true);
+		var facesdirs = get_context_facesdirs ();
+		var added_faces = add_faces_from_dirs (faces, facesdirs, true);
 
-        if (!added_faces) {
-            facesdirs = get_settings_facesdirs ();
-            added_faces = add_faces_from_dirs (faces, facesdirs, true);
+		if (!added_faces) {
+			facesdirs = get_settings_facesdirs ();
+			added_faces = add_faces_from_dirs (faces, facesdirs, true);
 
-            if (!added_faces) {
-                facesdirs = get_system_facesdirs ();
-                added_faces = add_faces_from_dirs (faces, facesdirs, false);
-            }
-        }
-    }
+			if (!added_faces) {
+				facesdirs = get_system_facesdirs ();
+				added_faces = add_faces_from_dirs (faces, facesdirs, false);
+			}
+		}
+	}
 
-    bool add_faces_from_dirs (ListStore faces, string[] facesdirs, bool add_all) {
-        bool added_faces = false;
+	bool add_faces_from_dirs (ListStore faces, string[] facesdirs, bool add_all) {
+		bool added_faces = false;
 
-        foreach (var facesdir in facesdirs) {
-            try {
-                var dir = File.new_for_path (facesdir);
-                var enumerator = dir.enumerate_children (
-                    "%s,%s,%s,%s".printf (
-                        FileAttribute.STANDARD_NAME,
-                        FileAttribute.STANDARD_TYPE,
-                        FileAttribute.STANDARD_IS_SYMLINK,
-                        FileAttribute.STANDARD_SYMLINK_TARGET
-                    ),
-                    NONE
-                );
+		foreach (var facesdir in facesdirs) {
+			try {
+				var dir = File.new_for_path (facesdir);
+				var enumerator = dir.enumerate_children (
+					"%s,%s,%s,%s".printf (
+						FileAttribute.STANDARD_NAME,
+						FileAttribute.STANDARD_TYPE,
+						FileAttribute.STANDARD_IS_SYMLINK,
+						FileAttribute.STANDARD_SYMLINK_TARGET
+					),
+					NONE
+				);
 
-                if (enumerator == null) {
-                    continue;
-                }
+				if (enumerator == null) {
+					continue;
+				}
 
-                FileInfo? info;
-                while ((info = enumerator.next_file ()) != null) {
-                    var type_ = info.get_file_type ();
-                    if (type_ != FileType.REGULAR && type_ != FileType.SYMBOLIC_LINK) {
-                        continue;
-                    }
+				FileInfo? info;
+				while ((info = enumerator.next_file ()) != null) {
+					var type_ = info.get_file_type ();
+					if (type_ != FileType.REGULAR && type_ != FileType.SYMBOLIC_LINK) {
+						continue;
+					}
 
-                    var target = info.get_attribute_byte_string (FileAttribute.STANDARD_SYMLINK_TARGET);
-                    if (target != null && target.has_prefix ("legacy/")) {
-                        continue;
-                    }
+					var target = info.get_attribute_byte_string (FileAttribute.STANDARD_SYMLINK_TARGET);
+					if (target != null && target.has_prefix ("legacy/")) {
+						continue;
+					}
 
-                    var face_file = dir.get_child (info.get_name ());
-                    faces.append (face_file);
-                    added_faces = true;
-                }
+					var face_file = dir.get_child (info.get_name ());
+					faces.append (face_file);
+					added_faces = true;
+				}
 
-                enumerator.close ();
+				enumerator.close ();
 
-                if (added_faces && !add_all) {
-                    break;
-                }
-            } catch (Error e) {
-                continue;
-            }
-        }
+				if (added_faces && !add_all) {
+					break;
+				}
+			} catch (Error e) {
+				continue;
+			}
+		}
 
-        return added_faces;
-    }
+		return added_faces;
+	}
 
-    static Gtk.Widget create_face_widget (Object item) {
-        var file = (File) item;
-        var path = file.get_path ();
+	static Gtk.Widget create_face_widget (Object item) {
+		var file = (File) item;
+		var path = file.get_path ();
 
-        var image = new Adw.Avatar (72, null, true);
+		var image = new Adw.Avatar (72, null, true);
 
-        try {
-            image.set_custom_image (Gdk.Texture.from_file (file));
-        } catch (Error e) {
-            warning (e.message);
-            image.set_icon_name ("system-users-symbolic");
-        }
+		try {
+			image.set_custom_image (Gdk.Texture.from_file (file));
+		} catch (Error e) {
+			warning (e.message);
+			image.set_icon_name ("system-users-symbolic");
+		}
 
-        image.text = path;
+		image.text = path;
 
-        return image;
-    }
+		return image;
+	}
 
-    void face_widget_activated (Gtk.FlowBoxChild child) {
-        var image = (Adw.Avatar) child.get_child ();
+	void face_widget_activated (Gtk.FlowBoxChild child) {
+		var image = (Adw.Avatar) child.get_child ();
 
-        avatar_filename = image.text;
+		avatar_filename = image.text;
 
-        close ();
-    }
+		close ();
+	}
 }

@@ -20,42 +20,42 @@
 
 public abstract class User.PagePasswordCommon : ReadySet.BasePage {
 
-    protected bool force_true = false;
+	protected bool force_true = false;
 
-    protected abstract string get_password ();
+	protected abstract string get_password ();
 
-    protected abstract void update_is_ready ();
+	protected abstract void update_is_ready ();
 
-    public override void try_continue () {
-        var password_good = password_is_correct (get_password ());
+	public override void try_continue () {
+		var password_good = password_is_correct (get_password ());
 
-        if (password_good) {
-            next ();
-            return;
-        }
+		if (password_good) {
+			next ();
+			return;
+		}
 
-        if (force_true) {
-            next ();
-            return;
-        }
+		if (force_true) {
+			next ();
+			return;
+		}
 
-        var dialog = new Adw.AlertDialog (
-            _("Weak password"),
-            _("The entered password is not secure. Do you really want to use it?")
-        );
-        dialog.add_response ("no", _("_No"));
-        dialog.add_response ("ok", _("_Yes"));
-        dialog.set_response_appearance ("no", Adw.ResponseAppearance.SUGGESTED);
-        dialog.set_default_response ("no");
+		var dialog = new Adw.AlertDialog (
+			_("Weak password"),
+			_("The entered password is not secure. Do you really want to use it?")
+		);
+		dialog.add_response ("no", _("_No"));
+		dialog.add_response ("ok", _("_Yes"));
+		dialog.set_response_appearance ("no", Adw.ResponseAppearance.SUGGESTED);
+		dialog.set_default_response ("no");
 
-        dialog.response.connect (on_bad_passwd_dialog_response);
-        dialog.present (this);
-    }
+		dialog.response.connect (on_bad_passwd_dialog_response);
+		dialog.present (this);
+	}
 
-    void on_bad_passwd_dialog_response (string response) {
-        if (response == "ok") {
-            force_true = true;
-            next ();
-        }
-    }
+	void on_bad_passwd_dialog_response (string response) {
+		if (response == "ok") {
+			force_true = true;
+			next ();
+		}
+	}
 }

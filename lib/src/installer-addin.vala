@@ -38,28 +38,28 @@
  */
 public partial abstract class ReadySet.InstallerAddin : ExtensionBase {
 
-    /**
+	/**
      * Installer steps provided by this plugin, indexed by step identifier.
      *
      * The application uses each {@link ReadySet.InstallerStep} to build a
      * page when that identifier is selected. The default implementation
      * returns a new empty table.
      */
-    public virtual HashTable<string, InstallerStep> steps {
-        owned get {
-            return new HashTable<string, InstallerStep> (str_hash, str_equal);
-        }
-    }
+	public virtual HashTable<string, InstallerStep> steps {
+		owned get {
+			return new HashTable<string, InstallerStep> (str_hash, str_equal);
+		}
+	}
 
-    /**
+	/**
      * Returnes stages of current installer. They can be marked as `passed` via
      * {@link ReadySet.InstallerProgressData.pass_stage} at {@link install} running.
      *
      * This method calls once when installation process begin. But before {@link install}.
      */
-    public async abstract InstallerStage[] get_stages ();
+	public async abstract InstallerStage[] get_stages ();
 
-    /**
+	/**
      * Performs the installation asynchronously.
      *
      * The application calls this method from its finish page. Update
@@ -93,5 +93,5 @@ public partial abstract class ReadySet.InstallerAddin : ExtensionBase {
      *  }
      * }}}
      */
-    public async abstract void install (ReadySet.InstallerProgressData progress_data) throws ReadySet.ApplyError;
+	public async abstract void install (ReadySet.InstallerProgressData progress_data) throws ReadySet.ApplyError;
 }

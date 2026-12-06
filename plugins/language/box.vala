@@ -21,71 +21,71 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Language/ui/box.ui")]
 public sealed class Language.Box : Adw.Bin {
 
-    [GtkChild]
-    unowned Gtk.ListBox languages_listbox;
-    [GtkChild]
-    unowned Gtk.Stack languages_stack;
+	[GtkChild]
+	unowned Gtk.ListBox languages_listbox;
+	[GtkChild]
+	unowned Gtk.Stack languages_stack;
 
-    public LocaleData current_locale { get; set; default = new LocaleData (Addin.get_instance ().current_locale); }
+	public LocaleData current_locale { get; set; default = new LocaleData (Addin.get_instance ().current_locale); }
 
-    static construct {
-        typeof (CurrentRow).ensure ();
-        typeof (Row).ensure ();
-        typeof (ViewRow).ensure ();
-    }
+	static construct {
+		typeof (CurrentRow).ensure ();
+		typeof (Row).ensure ();
+		typeof (ViewRow).ensure ();
+	}
 
-    construct {
-        set_supported_languages ();
-    }
+	construct {
+		set_supported_languages ();
+	}
 
-    void set_supported_languages () {
-        set_languages ({
-            "ru_RU.UTF-8",
-            "en_US.UTF-8",
-            "fr_FR.UTF-8",
-            "es_ES.UTF-8",
-            "zh_CN.UTF-8",
-            "ja_JP.UTF-8",
-        });
-    }
+	void set_supported_languages () {
+		set_languages ({
+			"ru_RU.UTF-8",
+			"en_US.UTF-8",
+			"fr_FR.UTF-8",
+			"es_ES.UTF-8",
+			"zh_CN.UTF-8",
+			"ja_JP.UTF-8",
+		});
+	}
 
-    void set_languages (string[] language_locales) {
-        var model = build_model_from (language_locales);
+	void set_languages (string[] language_locales) {
+		var model = build_model_from (language_locales);
 
-        var filter_current_model = new Gtk.FilterListModel (model, get_current_filter (current_locale));
+		var filter_current_model = new Gtk.FilterListModel (model, get_current_filter (current_locale));
 
-        filter_current_model.notify["n-items"].connect (model_n_items_changed);
-        model_n_items_changed (filter_current_model, filter_current_model.get_class ().find_property ("n-items"));
+		filter_current_model.notify["n-items"].connect (model_n_items_changed);
+		model_n_items_changed (filter_current_model, filter_current_model.get_class ().find_property ("n-items"));
 
-        languages_listbox.bind_model (filter_current_model, create_row_func);
-    }
+		languages_listbox.bind_model (filter_current_model, create_row_func);
+	}
 
-    static Gtk.Widget create_row_func (Object item) {
-        return new Row ((LocaleData) item);
-    }
+	static Gtk.Widget create_row_func (Object item) {
+		return new Row ((LocaleData) item);
+	}
 
-    void model_n_items_changed (Object obj, ParamSpec param) {
-        if (((ListModel) obj).get_n_items () > 0) {
-            languages_stack.visible_child_name = "languages";
-        } else {
-            languages_stack.visible_child_name = "nothing-found";
-        }
-    }
+	void model_n_items_changed (Object obj, ParamSpec param) {
+		if (((ListModel) obj).get_n_items () > 0) {
+			languages_stack.visible_child_name = "languages";
+		} else {
+			languages_stack.visible_child_name = "nothing-found";
+		}
+	}
 
-    static Gtk.Filter get_current_filter (LocaleData current_locale) {
-        return new Gtk.CustomFilter ((item) => {
-            return ((LocaleData) item).locale != current_locale.locale;
-        });
-    }
+	static Gtk.Filter get_current_filter (LocaleData current_locale) {
+		return new Gtk.CustomFilter ((item) => {
+			return ((LocaleData) item).locale != current_locale.locale;
+		});
+	}
 
-    [GtkCallback]
-    void show_more_clicked () {
-        new LocaleDialog ().present (this);
-    }
+	[GtkCallback]
+	void show_more_clicked () {
+		new LocaleDialog ().present (this);
+	}
 
-    [GtkCallback]
-    void on_listbox_row_activated (Gtk.ListBoxRow row) {
-        var locale_row = (Row) row;
-        Addin.get_instance ().current_locale = locale_row.locale_data.locale;
-    }
+	[GtkCallback]
+	void on_listbox_row_activated (Gtk.ListBoxRow row) {
+		var locale_row = (Row) row;
+		Addin.get_instance ().current_locale = locale_row.locale_data.locale;
+	}
 }

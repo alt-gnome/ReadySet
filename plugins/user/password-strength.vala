@@ -21,54 +21,54 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/User/ui/password-strength.ui")]
 public sealed class User.PasswordStrength : Gtk.Box {
 
-    [GtkChild]
-    unowned Gtk.ProgressBar progress_bar;
+	[GtkChild]
+	unowned Gtk.ProgressBar progress_bar;
 
-    string _text;
-    public string text {
-        get {
-            return _text;
-        }
-        set {
-            _text = value;
+	string _text;
+	public string text {
+		get {
+			return _text;
+		}
+		set {
+			_text = value;
 
-            update_css ();
-        }
-    }
+			update_css ();
+		}
+	}
 
-    public string label { get; set; }
+	public string label { get; set; }
 
-    public bool progress_bar_visible { get; set; }
+	public bool progress_bar_visible { get; set; }
 
-    double _strength;
-    public double strength {
-        get {
-            return _strength;
-        }
-        set {
-            _strength = value;
+	double _strength;
+	public double strength {
+		get {
+			return _strength;
+		}
+		set {
+			_strength = value;
 
-            progress_bar.fraction = _strength;
-        }
-    }
+			progress_bar.fraction = _strength;
+		}
+	}
 
-    StrengthLevel _strength_level;
-    public StrengthLevel strength_level {
-        get {
-            return _strength_level;
-        }
-        set {
-            _strength_level = value;
+	StrengthLevel _strength_level;
+	public StrengthLevel strength_level {
+		get {
+			return _strength_level;
+		}
+		set {
+			_strength_level = value;
 
-            update_css ();
-        }
-    }
+			update_css ();
+		}
+	}
 
-    void update_css () {
-        update_css_by_strength (
-            this,
-            text.length == 0 ? StrengthLevel.FATALBAD : _strength_level,
-            Addin.get_instance ().context.get_boolean ("user.enforce-password-quality")
-        );
-    }
+	void update_css () {
+		update_css_by_strength (
+			this,
+			text.length == 0 ? StrengthLevel.FATALBAD : _strength_level,
+			Addin.get_instance ().context.get_boolean ("user.enforce-password-quality")
+		);
+	}
 }

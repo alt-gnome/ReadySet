@@ -20,69 +20,69 @@
 
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/DateAndTime/ui/infinity-carousel.ui")]
 public class DateAndTime.InfinityCarousel : Gtk.Box {
-    [GtkChild]
-    unowned Case.InfinityCarousel carousel;
+	[GtkChild]
+	unowned Case.InfinityCarousel carousel;
 
-    public new uint spacing {
-        get { return carousel.spacing; }
-        set { carousel.spacing = value; }
-    }
+	public new uint spacing {
+		get { return carousel.spacing; }
+		set { carousel.spacing = value; }
+	}
 
-    public bool infinite {
-        get { return carousel.infinite; }
-        set { carousel.infinite = value; }
-    }
+	public bool infinite {
+		get { return carousel.infinite; }
+		set { carousel.infinite = value; }
+	}
 
-    public bool full_page {
-        get { return carousel.full_page; }
-        set { carousel.full_page = value; }
-    }
+	public bool full_page {
+		get { return carousel.full_page; }
+		set { carousel.full_page = value; }
+	}
 
-    public Gtk.SingleSelection? model {
-        get { return carousel.model; }
-        set { carousel.model = value; }
-    }
+	public Gtk.SingleSelection? model {
+		get { return carousel.model; }
+		set { carousel.model = value; }
+	}
 
-    public signal Gtk.Widget create (Object item);
-    public signal void page_changed (uint index);
-    public signal void item_pressed ();
+	public signal Gtk.Widget create (Object item);
+	public signal void page_changed (uint index);
+	public signal void item_pressed ();
 
-    construct {
-        carousel.create.connect ((item) => {
-            return create (item);
-        });
-        carousel.page_changed.connect ((index) => {
-            page_changed (index);
-        });
-    }
+	construct {
+		carousel.create.connect ((item) => {
+			return create (item);
+		});
+		carousel.page_changed.connect ((index) => {
+			page_changed (index);
+		});
+	}
 
-    [GtkCallback]
-    public void on_previous_button_clicked () {
-        carousel.scroll_to_prev ();
-    }
+	[GtkCallback]
+	public void on_previous_button_clicked () {
+		carousel.scroll_to_prev ();
+	}
 
-    [GtkCallback]
-    public void on_next_button_clicked () {
-        carousel.scroll_to_next ();
-    }
+	[GtkCallback]
+	public void on_next_button_clicked () {
+		carousel.scroll_to_next ();
+	}
 
-    [GtkCallback]
-    public void on_items_pressed (int n_press, double x, double y) {
-        if (y < 0 || y > carousel.get_height () || x < 0 || x > carousel.get_width ()) {
-            return;
-        }
-        item_pressed ();
-    }
+	[GtkCallback]
+	public void on_items_pressed (int n_press, double x, double y) {
+		if (y < 0 || y > carousel.get_height () || x < 0 || x > carousel.get_width ()) {
+			return;
+		}
+		item_pressed ();
+	}
 
-    public void scroll_to (uint index, bool animate = true) {
-        carousel.scroll_to (index, animate);
-    }
+	public void scroll_to (uint index, bool animate = true) {
+		carousel.scroll_to (index, animate);
+	}
 
-    public Gtk.Widget? get_nth_page (uint index) {
-        return carousel.get_nth_page (index);
-    }
+	public Gtk.Widget? get_nth_page (uint index) {
+		return carousel.get_nth_page (index);
+	}
 
-    public uint get_n_pages () {
-        return carousel.get_n_pages ();
-    }
+	public uint get_n_pages () {
+		return carousel.get_n_pages ();
+	}
 }

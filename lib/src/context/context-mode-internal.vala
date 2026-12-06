@@ -20,11 +20,11 @@
 
 public partial class ReadySet.Context {
 
-    bool _mode_inited = false;
-    internal void init_mode (Mode mode) {
-        assert (!_mode_inited);
+	bool _mode_inited = false;
+	internal void init_mode (Mode mode) {
+		assert (!_mode_inited);
 
-        this.mode = mode;
-        _mode_inited = true;
-    }
+		this.mode = mode;
+		_mode_inited = true;
+	}
 }

@@ -20,34 +20,34 @@
 
 namespace ReadySet {
 
-    [DBus (name = "sm.puri.OSK0")]
-    public interface Osk : Object {
+	[DBus (name = "sm.puri.OSK0")]
+	public interface Osk : Object {
 
-        public abstract bool visible { get; }
+		public abstract bool visible { get; }
 
-        public abstract async void set_visible (bool visible) throws Error;
-    }
+		public abstract async void set_visible (bool visible) throws Error;
+	}
 
-    Osk osk_proxy;
+	Osk osk_proxy;
 
-    public async Osk get_osk_proxy () throws Error {
-        if (osk_proxy == null) {
-            var con = yield Bus.get (BusType.SESSION);
+	public async Osk get_osk_proxy () throws Error {
+		if (osk_proxy == null) {
+			var con = yield Bus.get (BusType.SESSION);
 
-            if (con == null) {
-                error ("Failed to connect to bus");
-            }
+			if (con == null) {
+				error ("Failed to connect to bus");
+			}
 
-            osk_proxy = con.get_proxy_sync<Osk> (
-                "sm.puri.OSK0",
-                "/sm/puri/OSK0",
-                DBusProxyFlags.NONE
-            );
+			osk_proxy = con.get_proxy_sync<Osk> (
+				"sm.puri.OSK0",
+				"/sm/puri/OSK0",
+				DBusProxyFlags.NONE
+			);
 
-            //  Ensure
-            yield osk_proxy.set_visible (osk_proxy.visible);
-        }
+			//  Ensure
+			yield osk_proxy.set_visible (osk_proxy.visible);
+		}
 
-        return osk_proxy;
-    }
+		return osk_proxy;
+	}
 }

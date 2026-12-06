@@ -21,33 +21,33 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/User/ui/context-row.ui")]
 public sealed class User.ContextRow : Gtk.Box {
 
-    [GtkChild]
-    unowned Gtk.ListBox list_box;
+	[GtkChild]
+	unowned Gtk.ListBox list_box;
 
-    public Gtk.Widget context { get; set; }
+	public Gtk.Widget context { get; set; }
 
-    Gtk.ListBoxRow _row;
-    public Gtk.ListBoxRow row {
-        get {
-            return _row;
-        }
-        set {
-            if (_row != null) {
-                list_box.remove (_row);
-            }
+	Gtk.ListBoxRow _row;
+	public Gtk.ListBoxRow row {
+		get {
+			return _row;
+		}
+		set {
+			if (_row != null) {
+				list_box.remove (_row);
+			}
 
-            list_box.append (value);
+			list_box.append (value);
 
-            _row = value;
-        }
-    }
+			_row = value;
+		}
+	}
 
-    public bool reveal_context { get; set; default = false; }
+	public bool reveal_context { get; set; default = false; }
 
-    public string description { get; set; }
+	public string description { get; set; }
 
-    [GtkCallback]
-    bool string_is_not_empty (string? str) {
-        return str != null && str != "";
-    }
+	[GtkCallback]
+	bool string_is_not_empty (string? str) {
+		return str != null && str != "";
+	}
 }

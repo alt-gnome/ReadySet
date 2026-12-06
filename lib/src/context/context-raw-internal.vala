@@ -20,21 +20,21 @@
 
 public partial class ReadySet.Context {
 
-    internal void set_raw (string key, string value, bool with_lock = false) {
-        if (!has_key (key)) {
-            return;
-        }
+	internal void set_raw (string key, string value, bool with_lock = false) {
+		if (!has_key (key)) {
+			return;
+		}
 
-        var temp_kf = new KeyFile ();
-        temp_kf.set_list_separator (',');
+		var temp_kf = new KeyFile ();
+		temp_kf.set_list_separator (',');
 
-        const string INTERNAL_GROUP = "raw-group";
+		const string INTERNAL_GROUP = "raw-group";
 
-        temp_kf.set_value (INTERNAL_GROUP, key, value);
-        try {
-            load_from_keyfile (temp_kf, INTERNAL_GROUP, with_lock);
-        } catch (Error e) {
-            warning ("Error setting row value for key %s: %s", key, e.message);
-        }
-    }
+		temp_kf.set_value (INTERNAL_GROUP, key, value);
+		try {
+			load_from_keyfile (temp_kf, INTERNAL_GROUP, with_lock);
+		} catch (Error e) {
+			warning ("Error setting row value for key %s: %s", key, e.message);
+		}
+	}
 }

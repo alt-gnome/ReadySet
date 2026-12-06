@@ -20,54 +20,54 @@
 
 public sealed class ReadySet.FinalizerFactory : Object {
 
-    public Context context { get; construct; }
+	public Context context { get; construct; }
 
-    public PagesModel model { get; set; }
+	public PagesModel model { get; set; }
 
-    public InstallerAddin? installer_plugin { get; construct; default = null; }
+	public InstallerAddin? installer_plugin { get; construct; default = null; }
 
-    public FinalizerFactory (
-        Context context,
-        InstallerAddin? installer_plugin
-    ) {
-        Object (
-            context: context,
-            installer_plugin: installer_plugin
-        );
-    }
+	public FinalizerFactory (
+		Context context,
+		InstallerAddin? installer_plugin
+	) {
+		Object (
+			context: context,
+			installer_plugin: installer_plugin
+		);
+	}
 
-    public Finalizer build () {
-        Finalizer finalizer;
+	public Finalizer build () {
+		Finalizer finalizer;
 
-        switch (context.mode) {
-            case EXISTING_USER:
-                finalizer = new ExistingUserFinalizer ();
-                break;
-            case INITIAL_SETUP:
-                finalizer = new InitialSetupFinalizer ();
-                break;
-            case INSTALLER:
-                finalizer = new InstallerFinalizer ();
-                break;
-            default:
-                assert_not_reached ();
-        }
+		switch (context.mode) {
+			case EXISTING_USER:
+				finalizer = new ExistingUserFinalizer ();
+				break;
+			case INITIAL_SETUP:
+				finalizer = new InitialSetupFinalizer ();
+				break;
+			case INSTALLER:
+				finalizer = new InstallerFinalizer ();
+				break;
+			default:
+				assert_not_reached ();
+		}
 
-        finalizer.context = context;
-        finalizer.model = model;
-        finalizer.installer_plugin = installer_plugin;
+		finalizer.context = context;
+		finalizer.model = model;
+		finalizer.installer_plugin = installer_plugin;
 
-        return finalizer;
-    }
+		return finalizer;
+	}
 }
 
 public abstract class ReadySet.Finalizer : Object {
 
-    public Context context { get; set; }
+	public Context context { get; set; }
 
-    public PagesModel model { get; set; }
+	public PagesModel model { get; set; }
 
-    public InstallerAddin? installer_plugin { get; set; }
+	public InstallerAddin? installer_plugin { get; set; }
 
-    public abstract async void run (ProgressData progress_data) throws ApplyError;
+	public abstract async void run (ProgressData progress_data) throws ApplyError;
 }

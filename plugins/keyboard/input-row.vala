@@ -21,26 +21,26 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Keyboard/ui/input-row.ui")]
 public sealed class Keyboard.InputRow : Gtk.Box {
 
-    InputInfo _input_info;
-    public InputInfo input_info {
-        get {
-            return _input_info;
-        }
-        construct set {
-            _input_info = value;
-            if (_input_info != null) {
-                title = Addin.get_instance ().is_manager.get_humanity_name (_input_info);
-            }
-        }
-    }
+	InputInfo _input_info;
+	public InputInfo input_info {
+		get {
+			return _input_info;
+		}
+		construct set {
+			_input_info = value;
+			if (_input_info != null) {
+				title = Addin.get_instance ().is_manager.get_humanity_name (_input_info);
+			}
+		}
+	}
 
-    public string title { get; set; }
+	public string title { get; set; }
 
-    [GtkCallback]
-    void on_preview_clicked () {
-        var dialog = new PreviewDialog (input_info) {
-            title = title
-        };
-        dialog.present (this);
-    }
+	[GtkCallback]
+	void on_preview_clicked () {
+		var dialog = new PreviewDialog (input_info) {
+			title = title
+		};
+		dialog.present (this);
+	}
 }

@@ -20,37 +20,37 @@
 
 public sealed class ReadySet.InstallerFinalizer : Finalizer {
 
-    public override async void run (ProgressData progress_data) throws ApplyError {
-        assert (progress_data is InstallerProgressData);
+	public override async void run (ProgressData progress_data) throws ApplyError {
+		assert (progress_data is InstallerProgressData);
 
-        var i_progress_data = (InstallerProgressData) progress_data;
+		var i_progress_data = (InstallerProgressData) progress_data;
 
-        i_progress_data.fill_stages (yield installer_plugin.get_stages ());
+		i_progress_data.fill_stages (yield installer_plugin.get_stages ());
 
-        yield installer_plugin.install (i_progress_data);
+		yield installer_plugin.install (i_progress_data);
 
-        try {
-            var raw_context = context.get_raw_string ();
-            var env = new Gee.ArrayList<string> ();
+		try {
+			var raw_context = context.get_raw_string ();
+			var env = new Gee.ArrayList<string> ();
 
-            foreach (var key in raw_context.get_keys ()) {
-                env.add ("%s=%s".printf (context_key_to_env_key (key), raw_context[key]));
-            }
+			foreach (var key in raw_context.get_keys ()) {
+				env.add ("%s=%s".printf (context_key_to_env_key (key), raw_context[key]));
+			}
 
-            string hooks_type = "post";
-            string hooks_target = "installer";
+			string hooks_type = "post";
+			string hooks_target = "installer";
 
-            foreach (var name in yield get_ready_set_proxy ().get_all_hooks (hooks_type, hooks_target)) {
-                try {
-                    yield get_ready_set_proxy ().exec_hook (hooks_type, hooks_target, name, env.to_array ());
-                } catch (Error e) {
-                    warning ("Error on executing post hook %s: %s", name, e.message);
-                }
-            }
-        } catch (Error e) {
-            warning ("Error on executing post hooks: %s", e.message);
-        }
+			foreach (var name in yield get_ready_set_proxy ().get_all_hooks (hooks_type, hooks_target)) {
+				try {
+					yield get_ready_set_proxy ().exec_hook (hooks_type, hooks_target, name, env.to_array ());
+				} catch (Error e) {
+					warning ("Error on executing post hook %s: %s", name, e.message);
+				}
+			}
+		} catch (Error e) {
+			warning ("Error on executing post hooks: %s", e.message);
+		}
 
-        i_progress_data.value = 1.0;
-    }
+		i_progress_data.value = 1.0;
+	}
 }

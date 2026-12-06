@@ -21,107 +21,107 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/User/ui/page-root-password.ui")]
 public sealed class User.PageRootPassword : PagePasswordCommon {
 
-    [GtkChild]
-    unowned Gtk.Switch equal_switch_row;
-    [GtkChild]
-    unowned ContextRow root_password_context_row;
-    [GtkChild]
-    unowned Adw.PasswordEntryRow root_password_entry;
-    [GtkChild]
-    unowned PasswordStrength root_password_strength;
-    [GtkChild]
-    unowned ContextRow root_password_repeat_context_row;
-    [GtkChild]
-    unowned Adw.PasswordEntryRow root_password_repeat_entry;
+	[GtkChild]
+	unowned Gtk.Switch equal_switch_row;
+	[GtkChild]
+	unowned ContextRow root_password_context_row;
+	[GtkChild]
+	unowned Adw.PasswordEntryRow root_password_entry;
+	[GtkChild]
+	unowned PasswordStrength root_password_strength;
+	[GtkChild]
+	unowned ContextRow root_password_repeat_context_row;
+	[GtkChild]
+	unowned Adw.PasswordEntryRow root_password_repeat_entry;
 
-    construct {
-        var context = Addin.get_instance ().context;
-        context.bind_context_to_property (
-            "user.with-root",
-            this,
-            "accessible",
-            BindingFlags.SYNC_CREATE
-        );
+	construct {
+		var context = Addin.get_instance ().context;
+		context.bind_context_to_property (
+			"user.with-root",
+			this,
+			"accessible",
+			BindingFlags.SYNC_CREATE
+		);
 
-        Addin.get_instance ().context.bind_context_to_property (
-            "user.root-password",
-            root_password_entry,
-            "text",
-            BindingFlags.BIDIRECTIONAL | BindingFlags.SYNC_CREATE
-        );
+		Addin.get_instance ().context.bind_context_to_property (
+			"user.root-password",
+			root_password_entry,
+			"text",
+			BindingFlags.BIDIRECTIONAL | BindingFlags.SYNC_CREATE
+		);
 
-        update_is_ready ();
-    }
+		update_is_ready ();
+	}
 
-    protected override string get_password () {
-        return root_password_entry.text;
-    }
+	protected override string get_password () {
+		return root_password_entry.text;
+	}
 
-    protected override void update_is_ready () {
-        is_ready = equal_switch_row.active || (!equal_switch_row.active &&
-                   (password_is_ready (root_password_entry.text) &&
-                   root_password_entry.text == root_password_repeat_entry.text));
-    }
+	protected override void update_is_ready () {
+		is_ready = equal_switch_row.active || (!equal_switch_row.active &&
+			(password_is_ready (root_password_entry.text)
+			&& root_password_entry.text == root_password_repeat_entry.text));
+	}
 
-    public override void try_continue () {
-        if (equal_switch_row.active) {
-            next ();
-            return;
-        }
+	public override void try_continue () {
+		if (equal_switch_row.active) {
+			next ();
+			return;
+		}
 
-        base.try_continue ();
-    }
+		base.try_continue ();
+	}
 
-    [GtkCallback]
-    void root_password_changed () {
-        force_true = false;
+	[GtkCallback]
+	void root_password_changed () {
+		force_true = false;
 
-        var strength = Password.strength (
-            root_password_entry.text,
-            null,
-            "root"
-        );
+		var strength = Password.strength (
+			root_password_entry.text,
+			null,
+			"root"
+		);
 
-        root_password_strength.strength_level = strength.level;
-        root_password_strength.strength = strength.value;
-        root_password_strength.label = strength.hint;
-        update_css_by_strength (
-            root_password_entry,
-            root_password_entry.text.length == 0 ? StrengthLevel.FATALBAD : strength.level,
-            Addin.get_instance ().context.get_boolean ("user.enforce-password-quality")
-        );
-        root_password_strength.progress_bar_visible = strength.support_value;
-        root_password_context_row.reveal_context = strength.level != GOOD;
+		root_password_strength.strength_level = strength.level;
+		root_password_strength.strength = strength.value;
+		root_password_strength.label = strength.hint;
+		update_css_by_strength (
+			root_password_entry,
+			root_password_entry.text.length == 0 ? StrengthLevel.FATALBAD : strength.level,
+			Addin.get_instance ().context.get_boolean ("user.enforce-password-quality")
+		);
+		root_password_strength.progress_bar_visible = strength.support_value;
+		root_password_context_row.reveal_context = strength.level != GOOD;
 
-        root_password_repeat_changed ();
-    }
+		root_password_repeat_changed ();
+	}
 
-    [GtkCallback]
-    void root_password_repeat_changed () {
-        var is_correct = root_password_entry.text == root_password_repeat_entry.text;
-        root_password_repeat_context_row.reveal_context = !is_correct;
-        update_correct (root_password_repeat_entry, is_correct);
+	[GtkCallback]
+	void root_password_repeat_changed () {
+		var is_correct = root_password_entry.text == root_password_repeat_entry.text;
+		root_password_repeat_context_row.reveal_context = !is_correct;
+		update_correct (root_password_repeat_entry, is_correct);
 
-        update_is_ready ();
-    }
+		update_is_ready ();
+	}
 
-    [GtkCallback]
-    void switch_changed () {
-        root_password_entry.text = "";
-        root_password_repeat_entry.text = "";
+	[GtkCallback]
+	void switch_changed () {
+		root_password_entry.text = "";
+		root_password_repeat_entry.text = "";
 
-        root_password_entry.remove_css_class ("error");
-        root_password_context_row.reveal_context = false;
-        root_password_repeat_entry.remove_css_class ("error");
-        root_password_repeat_context_row.reveal_context = false;
+		root_password_entry.remove_css_class ("error");
+		root_password_context_row.reveal_context = false;
+		root_password_repeat_entry.remove_css_class ("error");
+		root_password_repeat_context_row.reveal_context = false;
 
-        update_is_ready ();
-    }
+		update_is_ready ();
+	}
 
-    [GtkCallback]
-    void generate_root_password () {
-        var password = Password.generate ();
+	[GtkCallback]
+	void generate_root_password () {
+		var password = Password.generate ();
 
-        root_password_entry.text = password;
-    }
+		root_password_entry.text = password;
+	}
 }

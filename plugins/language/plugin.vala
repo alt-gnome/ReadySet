@@ -20,86 +20,86 @@
 
 public class Language.Addin : ReadySet.StepAddin, ReadySet.Welcome {
 
-    static Addin instance;
+	static Addin instance;
 
-    public string current_locale {
-        owned get {
-            return context.get_string ("language.locale");
-        }
-        set {
-            context.set_string ("language.locale", value);
-        }
-    }
+	public string current_locale {
+		owned get {
+			return context.get_string ("language.locale");
+		}
+		set {
+			context.set_string ("language.locale", value);
+		}
+	}
 
-    public Value get_current_locale_func () {
-        return ReadySet.get_current_lang ();
-    }
+	public Value get_current_locale_func () {
+		return ReadySet.get_current_lang ();
+	}
 
-    public void set_current_locale_func (Value new_value) {
-        ReadySet.set_current_lang (new_value.get_string ());
-    }
+	public void set_current_locale_func (Value new_value) {
+		ReadySet.set_current_lang (new_value.get_string ());
+	}
 
-    protected override string? resource_base_path {
-        get {
-            return "/org/altlinux/ReadySet/Plugin/Language/";
-        }
-    }
+	protected override string? resource_base_path {
+		get {
+			return "/org/altlinux/ReadySet/Plugin/Language/";
+		}
+	}
 
-    static construct {
-        typeof (SelectTitle).ensure ();
-        typeof (Info).ensure ();
-        typeof (Box).ensure ();
-        typeof (Row).ensure ();
-    }
+	static construct {
+		typeof (SelectTitle).ensure ();
+		typeof (Info).ensure ();
+		typeof (Box).ensure ();
+		typeof (Row).ensure ();
+	}
 
-    construct {
-        instance = this;
-    }
+	construct {
+		instance = this;
+	}
 
-    public override HashTable<string, ReadySet.ContextVarInfo> get_context_vars () {
-        var vars = base.get_context_vars ();
+	public override HashTable<string, ReadySet.ContextVarInfo> get_context_vars () {
+		var vars = base.get_context_vars ();
 
-        vars["locale"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING) {
-            getter_func = get_current_locale_func,
-            setter_func = set_current_locale_func,
-        };
+		vars["locale"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING) {
+			getter_func = get_current_locale_func,
+			setter_func = set_current_locale_func,
+		};
 
-        return vars;
-    }
+		return vars;
+	}
 
-    public async override ReadySet.BasePage[] build_pages () {
-        return {
-            new Language.Page ()
-        };
-    }
+	public async override ReadySet.BasePage[] build_pages () {
+		return {
+			new Language.Page ()
+		};
+	}
 
-    internal static Addin get_instance () {
-        return instance;
-    }
+	internal static Addin get_instance () {
+		return instance;
+	}
 
-    public override void init () {
-        if (!context.sandbox && context.mode == INITIAL_SETUP) {
-            try {
-                enabled = new Polkit.Permission.sync ("org.freedesktop.locale1.set-locale", null, null).allowed &&
-                    context.get_boolean ("steps.language.enabled");
-            } catch (Error e) {
-                error (e.message);
-            }
-        }
-    }
+	public override void init () {
+		if (!context.sandbox && context.mode == INITIAL_SETUP) {
+			try {
+				enabled = new Polkit.Permission.sync ("org.freedesktop.locale1.set-locale", null, null).allowed
+					&& context.get_boolean ("steps.language.enabled");
+			} catch (Error e) {
+				error (e.message);
+			}
+		}
+	}
 
-    public async override void apply (ReadySet.InitialSetupProgressData progress_data) throws ReadySet.ApplyError {
-        try {
-            var proxy = yield get_locale_proxy ();
+	public async override void apply (ReadySet.InitialSetupProgressData progress_data) throws ReadySet.ApplyError {
+		try {
+			var proxy = yield get_locale_proxy ();
 
-            yield proxy.set_locale ({ @"LANG=$(Addin.get_instance ().current_locale)" }, true);
-        } catch (Error e) {
-            throw ReadySet.ApplyError.build_error (_("Error when setting language"), e.message);
-        }
-    }
+			yield proxy.set_locale ({ @"LANG=$(Addin.get_instance ().current_locale)" }, true);
+		} catch (Error e) {
+			throw ReadySet.ApplyError.build_error (_("Error when setting language"), e.message);
+		}
+	}
 }
 
 public void peas_register_types (TypeModule module) {
-    var obj = (Peas.ObjectModule) module;
-    obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (Language.Addin));
+	var obj = (Peas.ObjectModule) module;
+	obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (Language.Addin));
 }

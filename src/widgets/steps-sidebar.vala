@@ -21,76 +21,76 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/ui/steps-sidebar.ui")]
 public sealed class ReadySet.StepsSidebar : Adw.Bin {
 
-    [GtkChild]
-    unowned Gtk.ListBox menu_list_box;
+	[GtkChild]
+	unowned Gtk.ListBox menu_list_box;
 
-    PagesModel? _model;
-    public PagesModel? model {
-        get {
-            return _model;
-        }
-        set {
-            if (_model != null) {
-                model.selection_changed.disconnect (update_selection);
-            }
+	PagesModel? _model;
+	public PagesModel? model {
+		get {
+			return _model;
+		}
+		set {
+			if (_model != null) {
+				model.selection_changed.disconnect (update_selection);
+			}
 
-            menu_list_box.bind_model (null, box_create_func);
+			menu_list_box.bind_model (null, box_create_func);
 
-            _model = value;
+			_model = value;
 
-            menu_list_box.bind_model (_model, box_create_func);
+			menu_list_box.bind_model (_model, box_create_func);
 
-            if (_model != null) {
-                model.selection_changed.connect (update_selection);
-                update_selection ();
-            }
-        }
-    }
+			if (_model != null) {
+				model.selection_changed.connect (update_selection);
+				update_selection ();
+			}
+		}
+	}
 
-    public signal void request_close ();
+	public signal void request_close ();
 
-    static Gtk.Widget box_create_func (Object item) {
-        var page = (PageInfo) item;
+	static Gtk.Widget box_create_func (Object item) {
+		var page = (PageInfo) item;
 
-        var row = new StepRow (
-            page.title_header,
-            page.title_icon_name
-        );
+		var row = new StepRow (
+			page.title_header,
+			page.title_icon_name
+		);
 
-        page.bind_property (
-            "passed",
-            row,
-            "sensitive",
-            BindingFlags.SYNC_CREATE
-        );
+		page.bind_property (
+			"passed",
+			row,
+			"sensitive",
+			BindingFlags.SYNC_CREATE
+		);
 
-        return row;
-    }
+		return row;
+	}
 
-    [GtkCallback]
-    void selected_rows_changed () {
-        if (menu_list_box == null || in_destruction ()) {
-            return;
-        }
+	[GtkCallback]
+	void selected_rows_changed () {
+		if (menu_list_box == null || in_destruction ()) {
+			return;
+		}
 
-        var row = menu_list_box.get_selected_row ();
-        if (row != null) {
-            model.select_item (row.get_index (), true);
-        }
-        update_selection ();
-    }
+		var row = menu_list_box.get_selected_row ();
+		if (row != null) {
+			model.select_item (row.get_index (), true);
+		}
+		update_selection ();
+	}
 
-    void update_selection () {
-        menu_list_box.select_row (menu_list_box.get_row_at_index ((int) model.get_selected ()));
-    }
+	void update_selection () {
+		menu_list_box.select_row (menu_list_box.get_row_at_index ((int) model.get_selected ()));
+	}
 
-    [GtkCallback]
-    void request_close_sidebar () {
-        request_close ();
-    }
+	[GtkCallback]
+	void request_close_sidebar () {
+		request_close ();
+	}
 
-    [GtkCallback]
-    void on_row_activated () {
-        request_close ();
-    }
+	[GtkCallback]
+	void on_row_activated () {
+		request_close ();
+	}
 }

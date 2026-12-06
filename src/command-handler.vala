@@ -20,75 +20,75 @@
 
 public sealed class ReadySet.CommandHandler : Object {
 
-    public const string BASH_COMP = "generate-bash-completion";
-    public const string NTD = "nothing-to-do";
+	public const string BASH_COMP = "generate-bash-completion";
+	public const string NTD = "nothing-to-do";
 
-    public const string[] ALL = {
-        BASH_COMP,
-        NTD,
-    };
+	public const string[] ALL = {
+		BASH_COMP,
+		NTD,
+	};
 
-    string[] initial_args;
+	string[] initial_args;
 
-    public string? command { get; private set; default = null; }
+	public string? command { get; private set; default = null; }
 
-    public string[] args { get; private set; }
+	public string[] args { get; private set; }
 
-    public CommandHandler (string[] args) {
-        initial_args = args;
-    }
+	public CommandHandler (string[] args) {
+		initial_args = args;
+	}
 
-    public void parse () {
-        assert (initial_args != null);
-        assert (initial_args.length != 0);
+	public void parse () {
+		assert (initial_args != null);
+		assert (initial_args.length != 0);
 
-        if (initial_args.length == 1) {
-            args = initial_args.copy ();
-            return;
-        }
+		if (initial_args.length == 1) {
+			args = initial_args.copy ();
+			return;
+		}
 
-        var program = initial_args[0];
-        if (!initial_args[1].has_prefix ("-")) {
-            command = initial_args[1];
-        }
+		var program = initial_args[0];
+		if (!initial_args[1].has_prefix ("-")) {
+			command = initial_args[1];
+		}
 
-        if (command != null) {
-            if (!(command in ALL)) {
-                error ("Unknown command: %s", command);
-            }
-        }
+		if (command != null) {
+			if (!(command in ALL)) {
+				error ("Unknown command: %s", command);
+			}
+		}
 
-        var builder = new StrvBuilder ();
-        builder.add (program);
-        builder.addv (initial_args[command == null ? 1 : 2:]);
-        args = builder.end ();
-    }
+		var builder = new StrvBuilder ();
+		builder.add (program);
+		builder.addv (initial_args[command == null ? 1 : 2:]);
+		args = builder.end ();
+	}
 
-    public static string build_summary () {
-        var builder = new StrvBuilder ();
-        builder.add (_("Commands"));
-        foreach (var cmd in ALL) {
-            var line_builder = new StringBuilder ();
-            line_builder.append ("  ");
-            line_builder.append (efill (cmd, 30));
-            line_builder.append ("  ");
-            switch (cmd) {
-                case BASH_COMP:
-                    line_builder.append (_("Generate bash completion script"));
-                    break;
-                case NTD:
-                    line_builder.append (_("Print 0 if nothing to do else 1 to stderr"));
-                    break;
-            }
-            builder.add (line_builder.free_and_steal ());
-        }
-        return string.joinv ("\n", builder.end ());
-    }
+	public static string build_summary () {
+		var builder = new StrvBuilder ();
+		builder.add (_("Commands"));
+		foreach (var cmd in ALL) {
+			var line_builder = new StringBuilder ();
+			line_builder.append ("  ");
+			line_builder.append (efill (cmd, 30));
+			line_builder.append ("  ");
+			switch (cmd) {
+				case BASH_COMP:
+					line_builder.append (_("Generate bash completion script"));
+					break;
+				case NTD:
+					line_builder.append (_("Print 0 if nothing to do else 1 to stderr"));
+					break;
+			}
+			builder.add (line_builder.free_and_steal ());
+		}
+		return string.joinv ("\n", builder.end ());
+	}
 
-    static string efill (string in, int width) {
-        if (in.length >= width) {
-            return in;
-        }
-        return in + string.nfill (width - in.length, ' ');
-    }
+	static string efill (string in, int width) {
+		if (in.length >= width) {
+			return in;
+		}
+		return in + string.nfill (width - in.length, ' ');
+	}
 }

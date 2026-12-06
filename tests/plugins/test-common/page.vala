@@ -21,8 +21,8 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Test/ui/page.ui")]
 public sealed class Test.Page : ReadySet.BasePage {
 
-    [GtkCallback]
-    void test_clicked () {
-        is_ready = true;
-    }
+	[GtkCallback]
+	void test_clicked () {
+		is_ready = true;
+	}
 }

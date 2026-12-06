@@ -20,84 +20,84 @@
 
 public sealed class Keyboard.InputSources : ReadySet.ContextObject {
 
-    public override string string_format {
-        owned get {
-            string[] parts = {};
-            foreach (var info in data) {
-                parts += info.format;
-            }
-            return string.joinv (",", parts);
-        }
-        set {
-            data.clear ();
-            var parts = value.split (",");
-            foreach (var part in parts) {
-                add (new InputInfo.from_format (part));
-            }
-        }
-    }
+	public override string string_format {
+		owned get {
+			string[] parts = {};
+			foreach (var info in data) {
+				parts += info.format;
+			}
+			return string.joinv (",", parts);
+		}
+		set {
+			data.clear ();
+			var parts = value.split (",");
+			foreach (var part in parts) {
+				add (new InputInfo.from_format (part));
+			}
+		}
+	}
 
-    Gee.ArrayList<InputInfo> data = new Gee.ArrayList<InputInfo> (InputInfo.equal);
+	Gee.ArrayList<InputInfo> data = new Gee.ArrayList<InputInfo> (InputInfo.equal);
 
-    public int size {
-        get {
-            return data.size;
-        }
-    }
+	public int size {
+		get {
+			return data.size;
+		}
+	}
 
-    public bool contains (InputInfo item) {
-        return data.contains (item);
-    }
+	public bool contains (InputInfo item) {
+		return data.contains (item);
+	}
 
-    public InputSources.take (owned InputInfo[] input_infos) {
-        this.data.add_all_array (input_infos);
-    }
+	public InputSources.take (owned InputInfo[] input_infos) {
+		this.data.add_all_array (input_infos);
+	}
 
-    public void remove (InputInfo input_info) {
-        data.remove (input_info);
-    }
+	public void remove (InputInfo input_info) {
+		data.remove (input_info);
+	}
 
-    public void add (owned InputInfo input_info) {
-        if (input_info in data) {
-            return;
-        }
-        data.add (input_info);
-    }
+	public void add (owned InputInfo input_info) {
+		if (input_info in data) {
+			return;
+		}
+		data.add (input_info);
+	}
 
-    public void add_many (owned InputInfo[] input_infos) {
-        foreach (var input_info in input_infos) {
-            add (input_info);
-        }
-    }
+	public void add_many (owned InputInfo[] input_infos) {
+		foreach (var input_info in input_infos) {
+			add (input_info);
+		}
+	}
 
-    public InputInfo[] to_array () {
-        return data.to_array ();
-    }
+	public InputInfo[] to_array () {
+		return data.to_array ();
+	}
 
-    public void move (InputInfo what, InputInfo where) {
-        var from = data.index_of (what);
-        var to = data.index_of (where);
-        if (from < 0 || to < 0 || from == to) {
-            return;
-        }
+	public void move (InputInfo what, InputInfo where) {
+		var from = data.index_of (what);
+		var to = data.index_of (where);
+		if (from < 0 || to < 0 || from == to) {
+			return;
+		}
 
-        data.remove_at (from);
-        data.insert (to, what);
-    }
+		data.remove_at (from);
+		data.insert (to, what);
+	}
 
-    public void clear_automatically_added () {
-        var to_remove = new Gee.ArrayList<InputInfo> (InputInfo.equal);
-        to_remove.add_all_iterator (data.filter (automatically_added_filter_func));
-        data.remove_all (to_remove);
-    }
+	public void clear_automatically_added () {
+		var to_remove = new Gee.ArrayList<InputInfo> (InputInfo.equal);
+		to_remove.add_all_iterator (data.filter (automatically_added_filter_func));
+		data.remove_all (to_remove);
+	}
 
-    bool automatically_added_filter_func (InputInfo info) {
-        return info.added_automatically;
-    }
+	bool automatically_added_filter_func (InputInfo info) {
+		return info.added_automatically;
+	}
 
-    public override ReadySet.ContextObject copy () {
-        var new_set = new InputSources ();
-        new_set.add_many (data.to_array ());
-        return new_set;
-    }
+	public override ReadySet.ContextObject copy () {
+		var new_set = new InputSources ();
+		new_set.add_many (data.to_array ());
+		return new_set;
+	}
 }

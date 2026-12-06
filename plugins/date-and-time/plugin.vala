@@ -20,80 +20,80 @@
 
 public class DateAndTime.Addin : ReadySet.StepAddin, ReadySet.ExistingUser {
 
-    static Addin instance;
+	static Addin instance;
 
-    protected override string? resource_base_path {
-        get {
-            return "/org/altlinux/ReadySet/Plugin/DateAndTime/";
-        }
-    }
+	protected override string? resource_base_path {
+		get {
+			return "/org/altlinux/ReadySet/Plugin/DateAndTime/";
+		}
+	}
 
-    construct {
-        instance = this;
-    }
+	construct {
+		instance = this;
+	}
 
-    public async override ReadySet.BasePage[] build_pages () {
-        return {
-            new DateAndTime.Page (),
-        };
-    }
+	public async override ReadySet.BasePage[] build_pages () {
+		return {
+			new DateAndTime.Page (),
+		};
+	}
 
-    internal static Addin get_instance () {
-        return instance;
-    }
+	internal static Addin get_instance () {
+		return instance;
+	}
 
-    public override HashTable<string, ReadySet.ContextVarInfo> get_context_vars () {
-        var vars = base.get_context_vars ();
-        vars["automatic-timezone"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN, true);
-        vars["automatic-datetime"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN, true);
-        vars["timezone"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
-        vars["datetime"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.INT);
-        return vars;
-    }
+	public override HashTable<string, ReadySet.ContextVarInfo> get_context_vars () {
+		var vars = base.get_context_vars ();
+		vars["automatic-timezone"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN, true);
+		vars["automatic-datetime"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.BOOLEAN, true);
+		vars["timezone"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.STRING);
+		vars["datetime"] = new ReadySet.ContextVarInfo (ReadySet.ContextType.INT);
+		return vars;
+	}
 
-    public async override void apply (ReadySet.InitialSetupProgressData progress_data) throws ReadySet.ApplyError {
-        DateAndTime.Timedate1 proxy;
-        try {
-            proxy = get_timedate_proxy ();
-        } catch (Error e) {
-            throw ReadySet.ApplyError.build_error (_("Failed to connect to timedate service"), e.message);
-        }
+	public async override void apply (ReadySet.InitialSetupProgressData progress_data) throws ReadySet.ApplyError {
+		DateAndTime.Timedate1 proxy;
+		try {
+			proxy = get_timedate_proxy ();
+		} catch (Error e) {
+			throw ReadySet.ApplyError.build_error (_("Failed to connect to timedate service"), e.message);
+		}
 
-        var automatic_timezone = context.get_boolean ("date-and-time.automatic-timezone");
-        var automatic_datetime = context.get_boolean ("date-and-time.automatic-datetime");
+		var automatic_timezone = context.get_boolean ("date-and-time.automatic-timezone");
+		var automatic_datetime = context.get_boolean ("date-and-time.automatic-datetime");
 
-        Settings datetime_settings = new Settings ("org.gnome.desktop.datetime");
-        datetime_settings.set_boolean ("automatic-timezone", automatic_timezone);
+		Settings datetime_settings = new Settings ("org.gnome.desktop.datetime");
+		datetime_settings.set_boolean ("automatic-timezone", automatic_timezone);
 
-        if (!automatic_timezone) {
-            try {
-                var timezone = context.get_string ("date-and-time.timezone");
-                yield proxy.set_timezone (timezone);
-            } catch (Error e) {
-                throw ReadySet.ApplyError.build_error (_("Error when setting timezone"), e.message);
-            }
-        }
+		if (!automatic_timezone) {
+			try {
+				var timezone = context.get_string ("date-and-time.timezone");
+				yield proxy.set_timezone (timezone);
+			} catch (Error e) {
+				throw ReadySet.ApplyError.build_error (_("Error when setting timezone"), e.message);
+			}
+		}
 
-        if (proxy.can_ntp) {
-            try {
-                yield proxy.set_ntp (automatic_datetime);
-            } catch (Error e) {
-                throw ReadySet.ApplyError.build_error (_("Error when setting NTP"), e.message);
-            }
-        }
+		if (proxy.can_ntp) {
+			try {
+				yield proxy.set_ntp (automatic_datetime);
+			} catch (Error e) {
+				throw ReadySet.ApplyError.build_error (_("Error when setting NTP"), e.message);
+			}
+		}
 
-        if (!automatic_datetime || !proxy.can_ntp) {
-            try {
-                var datetime = context.get_int ("date-and-time.datetime");
-                yield proxy.set_time ((int64) datetime * 1000000);
-            } catch (Error e) {
-                throw ReadySet.ApplyError.build_error (_("Error when setting time"), e.message);
-            }
-        }
-    }
+		if (!automatic_datetime || !proxy.can_ntp) {
+			try {
+				var datetime = context.get_int ("date-and-time.datetime");
+				yield proxy.set_time ((int64) datetime * 1000000);
+			} catch (Error e) {
+				throw ReadySet.ApplyError.build_error (_("Error when setting time"), e.message);
+			}
+		}
+	}
 }
 
 public void peas_register_types (TypeModule module) {
-    var obj = (Peas.ObjectModule) module;
-    obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (DateAndTime.Addin));
+	var obj = (Peas.ObjectModule) module;
+	obj.register_extension_type (typeof (ReadySet.StepAddin), typeof (DateAndTime.Addin));
 }

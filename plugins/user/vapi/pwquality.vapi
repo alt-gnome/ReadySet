@@ -83,7 +83,7 @@ namespace PasswordQuality {
 			*retp = GLib.malloc (PasswordQuality.MAX_ERROR_MESSAGE_LEN);
 			void* res = this.strerror (*retp, PasswordQuality.MAX_ERROR_MESSAGE_LEN, auxerror);
 
-			if ( res != *retp ) {
+			if (res != *retp) {
 				GLib.Memory.copy (*retp, res, ((string) res).length + 1);
 			}
 
@@ -98,7 +98,8 @@ namespace PasswordQuality {
 	[CCode (cname = "PWQ_MAX_ERROR_MESSAGE_LEN")]
 	public const int MAX_ERROR_MESSAGE_LEN;
 
-	[Compact, CCode (cname = "pwquality_settings_t", lower_case_cprefix = "pwquality_", free_function = "pwquality_free_settings")]
+	[Compact, CCode (cname = "pwquality_settings_t", lower_case_cprefix = "pwquality_",
+		free_function = "pwquality_free_settings")]
 	public class Settings {
 		[CCode (cname = "pwquality_default_settings")]
 		public Settings ();

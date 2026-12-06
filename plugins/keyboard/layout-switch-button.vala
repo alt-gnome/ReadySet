@@ -20,91 +20,91 @@
 
 public sealed class Keyboard.LayoutSwitchRow : Case.ComboRow {
 
-    public LayoutSwitchRow () {
-        Object ();
-    }
+	public LayoutSwitchRow () {
+		Object ();
+	}
 
-    public string selected_grp {
-        owned get {
-            var s = (AdditionalLayoutSwitch) ((Adw.EnumListItem) selected_item).value;
-            return s.to_string ();
-        }
-        set {
-            set_selected (AdditionalLayoutSwitch.from_string (value));
-        }
-    }
+	public string selected_grp {
+		owned get {
+			var s = (AdditionalLayoutSwitch) ((Adw.EnumListItem) selected_item).value;
+			return s.to_string ();
+		}
+		set {
+			set_selected (AdditionalLayoutSwitch.from_string (value));
+		}
+	}
 
-    construct {
-        sheet_title = _("Additinal layout switch");
+	construct {
+		sheet_title = _("Additinal layout switch");
 
-        notify["selected-item"].connect (on_item_selected);
-        var sfactory = new Gtk.SignalListItemFactory ();
-        factory = sfactory;
+		notify["selected-item"].connect (on_item_selected);
+		var sfactory = new Gtk.SignalListItemFactory ();
+		factory = sfactory;
 
-        sfactory.bind.connect (on_bind);
+		sfactory.bind.connect (on_bind);
 
-        var sheet_sfactory = new Gtk.SignalListItemFactory ();
-        sheet_factory = sheet_sfactory;
+		var sheet_sfactory = new Gtk.SignalListItemFactory ();
+		sheet_factory = sheet_sfactory;
 
-        sheet_sfactory.bind.connect (on_bind);
+		sheet_sfactory.bind.connect (on_bind);
 
-        model = new Adw.EnumListModel (typeof (AdditionalLayoutSwitch));
+		model = new Adw.EnumListModel (typeof (AdditionalLayoutSwitch));
 
-        var settings = get_input_sources_settings ();
-        var current_options = new Gee.ArrayList<string>.wrap (settings.get_strv ("xkb-options"));
+		var settings = get_input_sources_settings ();
+		var current_options = new Gee.ArrayList<string>.wrap (settings.get_strv ("xkb-options"));
 
-        for (int i = 0; i < model.get_n_items (); i++) {
-            var s = (AdditionalLayoutSwitch) ((Adw.EnumListItem) model.get_item (i)).value;
+		for (int i = 0; i < model.get_n_items (); i++) {
+			var s = (AdditionalLayoutSwitch) ((Adw.EnumListItem) model.get_item (i)).value;
 
-            if (s == NONE) {
-                continue;
-            }
+			if (s == NONE) {
+				continue;
+			}
 
-            if (s.to_string () in current_options) {
-                set_selected (i);
-            }
-        }
-    }
+			if (s.to_string () in current_options) {
+				set_selected (i);
+			}
+		}
+	}
 
-    void on_bind (Gtk.SignalListItemFactory factory, Object object) {
-        var list_item = (Gtk.ListItem) object;
-        var item = (Adw.EnumListItem) list_item.item;
+	void on_bind (Gtk.SignalListItemFactory factory, Object object) {
+		var list_item = (Gtk.ListItem) object;
+		var item = (Adw.EnumListItem) list_item.item;
 
-        var box = new Gtk.Box (HORIZONTAL, 6);
-        list_item.child = box;
+		var box = new Gtk.Box (HORIZONTAL, 6);
+		list_item.child = box;
 
-        var ls = ((AdditionalLayoutSwitch) item.value);
+		var ls = ((AdditionalLayoutSwitch) item.value);
 
-        if (ls == NONE) {
-            box.append (new Gtk.Label (_("None")));
+		if (ls == NONE) {
+			box.append (new Gtk.Label (_("None")));
 
-        } else {
-            foreach (var b in ls.to_buttons ()) {
-                box.append (new Gtk.Label (b) {
-                    css_classes = { "keycap" }
-                });
-            }
-        }
-    }
+		} else {
+			foreach (var b in ls.to_buttons ()) {
+				box.append (new Gtk.Label (b) {
+					css_classes = { "keycap" }
+				});
+			}
+		}
+	}
 
-    void on_item_selected (Object item, ParamSpec param) {
-        var settings = get_input_sources_settings ();
-        var current_options = new Gee.ArrayList<string>.wrap (settings.get_strv ("xkb-options"));
+	void on_item_selected (Object item, ParamSpec param) {
+		var settings = get_input_sources_settings ();
+		var current_options = new Gee.ArrayList<string>.wrap (settings.get_strv ("xkb-options"));
 
-        var s = (AdditionalLayoutSwitch) ((Adw.EnumListItem) selected_item).value;
+		var s = (AdditionalLayoutSwitch) ((Adw.EnumListItem) selected_item).value;
 
-        var current_options_filtered = new Gee.ArrayList<string> ();
-        current_options_filtered.add_all_iterator (current_options.filter ((el) => {
-            return !el.has_prefix ("grp:");
-        }));
+		var current_options_filtered = new Gee.ArrayList<string> ();
+		current_options_filtered.add_all_iterator (current_options.filter ((el) => {
+			return !el.has_prefix ("grp:");
+		}));
 
-        if (s != NONE) {
-            current_options_filtered.add (s.to_string ());
-            settings.set_strv ("xkb-options", current_options_filtered.to_array ().copy ());
-        } else {
-            settings.set_strv ("xkb-options", current_options_filtered.to_array ().copy ());
-        }
+		if (s != NONE) {
+			current_options_filtered.add (s.to_string ());
+			settings.set_strv ("xkb-options", current_options_filtered.to_array ().copy ());
+		} else {
+			settings.set_strv ("xkb-options", current_options_filtered.to_array ().copy ());
+		}
 
-        notify_property ("selected-grp");
-    }
+		notify_property ("selected-grp");
+	}
 }

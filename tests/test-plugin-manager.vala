@@ -19,53 +19,53 @@
  */
 
 void test_blank_init () {
-    var ctx = new ReadySet.Context (true);
-    var manager = new ReadySet.PluginManager (ctx);
+	var ctx = new ReadySet.Context (true);
+	var manager = new ReadySet.PluginManager (ctx);
 
-    manager.blank_init ();
-    var steps = manager.get_available_steps ();
-    var installers = manager.get_available_installers ();
+	manager.blank_init ();
+	var steps = manager.get_available_steps ();
+	var installers = manager.get_available_installers ();
 
-    if (steps.length != 2) {
-        Test.fail_printf ("Expected 2 step, got %d", steps.length);
-    }
-    if (!("tests" in steps)) {
-        Test.fail_printf ("Expected 'tests' in steps");
-    }
-    if (!("installer.disks" in steps)) {
-        Test.fail_printf ("Expected 'installer.disks' in steps");
-    }
+	if (steps.length != 2) {
+		Test.fail_printf ("Expected 2 step, got %d", steps.length);
+	}
+	if (!("tests" in steps)) {
+		Test.fail_printf ("Expected 'tests' in steps");
+	}
+	if (!("installer.disks" in steps)) {
+		Test.fail_printf ("Expected 'installer.disks' in steps");
+	}
 
-    if (installers.length != 1) {
-        Test.fail_printf ("Expected 1 installer, got %d", installers.length);
-    }
-    if (!("test-installer" in installers)) {
-        Test.fail_printf ("Expected 'test-installer' in installers");
-    }
+	if (installers.length != 1) {
+		Test.fail_printf ("Expected 1 installer, got %d", installers.length);
+	}
+	if (!("test-installer" in installers)) {
+		Test.fail_printf ("Expected 'test-installer' in installers");
+	}
 }
 
 void test_installer_only_steps () {
-    var ctx = new ReadySet.Context (true);
-    var manager = new ReadySet.PluginManager (ctx);
-    string[] steps = { "installer.disks" };
+	var ctx = new ReadySet.Context (true);
+	var manager = new ReadySet.PluginManager (ctx);
+	string[] steps = { "installer.disks" };
 
-    manager.init ("test-installer", steps);
-    assert (manager.get_step_addin ("tests") == null);
-    assert (manager.has_step ("installer.disks"));
+	manager.init ("test-installer", steps);
+	assert (manager.get_step_addin ("tests") == null);
+	assert (manager.has_step ("installer.disks"));
 
-    manager.check_steps (steps);
-    manager.check_installers ();
+	manager.check_steps (steps);
+	manager.check_installers ();
 
-    assert (manager.steps.length == 1);
-    assert (manager.steps[0] == "installer.disks");
-    assert (manager.get_installer_plugin ().context == ctx);
+	assert (manager.steps.length == 1);
+	assert (manager.steps[0] == "installer.disks");
+	assert (manager.get_installer_plugin ().context == ctx);
 }
 
 public static int main (string[] args) {
-    Test.init (ref args);
+	Test.init (ref args);
 
-    Test.add_func ("/plugin-manager/blank-init", test_blank_init);
-    Test.add_func ("/plugin-manager/installer-only-steps", test_installer_only_steps);
+	Test.add_func ("/plugin-manager/blank-init", test_blank_init);
+	Test.add_func ("/plugin-manager/installer-only-steps", test_installer_only_steps);
 
-    return Test.run ();
+	return Test.run ();
 }

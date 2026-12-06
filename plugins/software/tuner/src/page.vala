@@ -20,58 +20,58 @@
 
 public sealed class ReadySetSoftware.Page : Tuner.Page {
 
-    construct {
-        title = _("Third-party Repositories");
-        id = "ready-set-software";
-        icon_name = "gis-software-symbolic";
+	construct {
+		title = _("Third-party Repositories");
+		id = "ready-set-software";
+		icon_name = "gis-software-symbolic";
 
-        var sources_dir = Path.build_filename (
-            Config.READYSET_DATADIR,
-            "software",
-            "sources.d"
-        );
-        var sources = Software.get_sources (sources_dir);
+		var sources_dir = Path.build_filename (
+			Config.READYSET_DATADIR,
+			"software",
+			"sources.d"
+		);
+		var sources = Software.get_sources (sources_dir);
 
-        var groups = sources.get_groups_ids ();
-        groups += null;
-        foreach (var gid in groups) {
-            Software.Source[] group_sources;
-            Software.Group? group;
-            sources.get_group_sources (gid, out group_sources, out group);
+		var groups = sources.get_groups_ids ();
+		groups += null;
+		foreach (var gid in groups) {
+			Software.Source[] group_sources;
+			Software.Group? group;
+			sources.get_group_sources (gid, out group_sources, out group);
 
-            if (group_sources.length == 0) {
-                continue;
-            }
+			if (group_sources.length == 0) {
+				continue;
+			}
 
-            var pref_group = new Tuner.Group ();
-            if (group != null) {
-                if (group.name != null) {
-                    pref_group.title = dgettext (group.gettext_domain, group.name);
-                }
-                if (group.description != null) {
-                    pref_group.description = dgettext (group.gettext_domain, group.description);
-                }
-            } else {
-                if (groups.length == 1) {
-                    pref_group.title = _("Software sources");
-                } else {
-                    pref_group.title = _("Other software sources");
-                }
-            }
+			var pref_group = new Tuner.Group ();
+			if (group != null) {
+				if (group.name != null) {
+					pref_group.title = dgettext (group.gettext_domain, group.name);
+				}
+				if (group.description != null) {
+					pref_group.description = dgettext (group.gettext_domain, group.description);
+				}
+			} else {
+				if (groups.length == 1) {
+					pref_group.title = _("Software sources");
+				} else {
+					pref_group.title = _("Other software sources");
+				}
+			}
 
-            foreach (var s in group_sources) {
-                var binding = new SourceBinding (s);
-                var sw = new Tuner.Switch () {
-                    title = dgettext (s.gettext_domain, s.name),
-                    subtitle = dgettext (s.gettext_domain, s.description),
-                    binding = binding
-                };
+			foreach (var s in group_sources) {
+				var binding = new SourceBinding (s);
+				var sw = new Tuner.Switch () {
+					title = dgettext (s.gettext_domain, s.name),
+					subtitle = dgettext (s.gettext_domain, s.description),
+					binding = binding
+				};
 
-                binding.dialog_parent = sw.native_widget;
-                pref_group.add (sw);
-            }
+				binding.dialog_parent = sw.native_widget;
+				pref_group.add (sw);
+			}
 
-            add_group (pref_group);
-        }
-    }
+			add_group (pref_group);
+		}
+	}
 }

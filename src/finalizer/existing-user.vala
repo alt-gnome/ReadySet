@@ -20,28 +20,28 @@
 
 public sealed class ReadySet.ExistingUserFinalizer : Finalizer {
 
-    public override async void run (ProgressData progress_data = new ProgressData ()) throws ApplyError {
-        Gee.ArrayList<StepAddin> steps_addins_arr = new Gee.ArrayList<StepAddin> ();
+	public override async void run (ProgressData progress_data = new ProgressData ()) throws ApplyError {
+		Gee.ArrayList<StepAddin> steps_addins_arr = new Gee.ArrayList<StepAddin> ();
 
-        for (int i = 0; i < model.get_n_items (); i++) {
-            var page_info = (PageInfo) model.get_item (i);
+		for (int i = 0; i < model.get_n_items (); i++) {
+			var page_info = (PageInfo) model.get_item (i);
 
-            if (page_info.plugin == null) {
-                continue;
-            }
+			if (page_info.plugin == null) {
+				continue;
+			}
 
-            if (!(page_info.plugin in steps_addins_arr) &&
-                page_info.plugin.enabled) {
-                steps_addins_arr.add (page_info.plugin);
-            }
-        }
+			if (!(page_info.plugin in steps_addins_arr)
+				&& page_info.plugin.enabled) {
+				steps_addins_arr.add (page_info.plugin);
+			}
+		}
 
-        string[] passed_plugins = {};
+		string[] passed_plugins = {};
 
-        foreach (var step_addin in steps_addins_arr) {
-            passed_plugins += step_addin.plugin_info.module_name;
-        }
+		foreach (var step_addin in steps_addins_arr) {
+			passed_plugins += step_addin.plugin_info.module_name;
+		}
 
-        update_performed_steps (passed_plugins);
-    }
+		update_performed_steps (passed_plugins);
+	}
 }

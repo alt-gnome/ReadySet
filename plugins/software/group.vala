@@ -20,15 +20,15 @@
 
 public class Software.Group : Deser.DataObject {
 
-    public string name { get; set; }
+	public string name { get; set; }
 
-    public string description { get; set; }
+	public string description { get; set; }
 
-    public string gettext_domain { get; set; }
+	public string gettext_domain { get; set; }
 
-    public string id { get; set; }
+	public string id { get; set; }
 
-    public bool required { get; set; }
+	public bool required { get; set; }
 
-    public int64 priority { get; set; }
+	public int64 priority { get; set; }
 }

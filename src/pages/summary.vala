@@ -21,75 +21,75 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/ui/summary-page.ui")]
 public sealed class ReadySet.SummaryPage : ReadySet.BasePage {
 
-    [GtkChild]
-    unowned Gtk.ListBox list_box;
+	[GtkChild]
+	unowned Gtk.ListBox list_box;
 
-    weak PagesModel _model;
-    public PagesModel model {
-        get {
-            return _model;
-        }
-        set {
-            if (_model != null) {
-                _model.items_changed.disconnect (update);
-            }
+	weak PagesModel _model;
+	public PagesModel model {
+		get {
+			return _model;
+		}
+		set {
+			if (_model != null) {
+				_model.items_changed.disconnect (update);
+			}
 
-            _model = value;
+			_model = value;
 
-            if (_model != null) {
-                _model.items_changed.connect (update);
-                update ();
-            }
-        }
-    }
+			if (_model != null) {
+				_model.items_changed.connect (update);
+				update ();
+			}
+		}
+	}
 
-    public Context context { get; construct; }
+	public Context context { get; construct; }
 
-    public weak ApplicationService app_service { get; construct; }
+	public weak ApplicationService app_service { get; construct; }
 
-    public SummaryPage (Context context, ApplicationService app_service) {
-        Object (context: context, app_service: app_service);
-    }
+	public SummaryPage (Context context, ApplicationService app_service) {
+		Object (context: context, app_service: app_service);
+	}
 
-    construct {
-        app_service.bind_property (
-            "model",
-            this,
-            "model",
-            SYNC_CREATE
-        );
-        context.data_changed.connect (update);
-    }
+	construct {
+		app_service.bind_property (
+			"model",
+			this,
+			"model",
+			SYNC_CREATE
+		);
+		context.data_changed.connect (update);
+	}
 
-    void update () {
-        list_box.remove_all ();
+	void update () {
+		list_box.remove_all ();
 
-        for (int i = 0; i < model.get_n_items (); i++) {
-            var page_info = (PageInfo) model.get_item (i);
+		for (int i = 0; i < model.get_n_items (); i++) {
+			var page_info = (PageInfo) model.get_item (i);
 
-            if (page_info.page is HasWidgetRepr || page_info.page is HasStringRepr) {
-                list_box.append (
-                    new PageStateRow (page_info) {
-                        activatable = true
-                    }
-                );
-            }
-        }
+			if (page_info.page is HasWidgetRepr || page_info.page is HasStringRepr) {
+				list_box.append (
+					new PageStateRow (page_info) {
+						activatable = true
+					}
+				);
+			}
+		}
 
-        accessible = list_box.get_first_child () != null;
-    }
+		accessible = list_box.get_first_child () != null;
+	}
 
-    [GtkCallback]
-    void on_listbox_row_activated (Gtk.ListBoxRow? row) {
-        if (row == null) {
-            return;
-        }
+	[GtkCallback]
+	void on_listbox_row_activated (Gtk.ListBoxRow? row) {
+		if (row == null) {
+			return;
+		}
 
-        var state_row = row as PageStateRow;
-        if (state_row == null) {
-            return;
-        }
+		var state_row = row as PageStateRow;
+		if (state_row == null) {
+			return;
+		}
 
-        model.select (state_row.info);
-    }
+		model.select (state_row.info);
+	}
 }

@@ -20,67 +20,67 @@
 
 public partial class ReadySet.Context {
 
-    internal void load_from_keyfile (KeyFile keyfile, string group_name, bool with_lock = false) throws Error {
-        if (!keyfile.has_group (group_name)) {
-            debug ("Keyfile doesn't have group '%s'", group_name);
-            return;
-        }
+	internal void load_from_keyfile (KeyFile keyfile, string group_name, bool with_lock = false) throws Error {
+		if (!keyfile.has_group (group_name)) {
+			debug ("Keyfile doesn't have group '%s'", group_name);
+			return;
+		}
 
-        foreach (var key in keyfile.get_keys (group_name)) {
-            if (!data.has_key (key)) {
-                warning ("Key %s not found in context, it will be ignored", key);
-                continue;
-            }
+		foreach (var key in keyfile.get_keys (group_name)) {
+			if (!data.has_key (key)) {
+				warning ("Key %s not found in context, it will be ignored", key);
+				continue;
+			}
 
-            Value val;
+			Value val;
 
-            if (data[key].value_type == OBJECT) {
-                val = Object.new (
-                    data[key].object_type,
-                    "string-format", keyfile.get_string (group_name, key) ?? ""
-                );
+			if (data[key].value_type == OBJECT) {
+				val = Object.new (
+					data[key].object_type,
+					"string-format", keyfile.get_string (group_name, key) ?? ""
+				);
 
-            } else {
-                val = kf_value_to_value (
-                    keyfile,
-                    group_name,
-                    key,
-                    data[key].value_type.to_gtype ()
-                );
-            }
+			} else {
+				val = kf_value_to_value (
+					keyfile,
+					group_name,
+					key,
+					data[key].value_type.to_gtype ()
+				);
+			}
 
-            set_value (key, val);
-            if (with_lock) {
-                data[key].lock_setting ();
-            }
-        }
-    }
+			set_value (key, val);
+			if (with_lock) {
+				data[key].lock_setting ();
+			}
+		}
+	}
 }
 
 namespace ReadySet {
-    internal Value kf_value_to_value (KeyFile keyfile, string group_name, string key, Type value_type) throws Error {
-        if (value_type == Type.BOOLEAN) {
-            return keyfile.get_boolean (group_name, key);
-        } else if (value_type == Type.STRING) {
-            return keyfile.get_string (group_name, key);
-        } else if (value_type == typeof (string[])) {
-            return keyfile.get_string_list (group_name, key);
-        } else if (value_type == Type.INT || value_type == Type.INT64) {
-            return keyfile.get_int64 (group_name, key);
-        } else if (value_type == Type.DOUBLE) {
-            return keyfile.get_double (group_name, key);
-        } else {
-            error ("Unknown keyfile desired type %s for key %s", value_type.name (), key);
-        }
-    }
+	internal Value kf_value_to_value (KeyFile keyfile, string group_name, string key, Type value_type) throws Error {
+		if (value_type == Type.BOOLEAN) {
+			return keyfile.get_boolean (group_name, key);
+		} else if (value_type == Type.STRING) {
+			return keyfile.get_string (group_name, key);
+		} else if (value_type == typeof (string[])) {
+			return keyfile.get_string_list (group_name, key);
+		} else if (value_type == Type.INT || value_type == Type.INT64) {
+			return keyfile.get_int64 (group_name, key);
+		} else if (value_type == Type.DOUBLE) {
+			return keyfile.get_double (group_name, key);
+		} else {
+			error ("Unknown keyfile desired type %s for key %s", value_type.name (), key);
+		}
+	}
 }
 
 
 internal partial class ReadySet.ValueObject {
 
-    public void lock_setting () {
-        if (setting) {
-            locked = true;
-        }
-    }
+	public void lock_setting () {
+		if (setting) {
+			locked = true;
+		}
+	}
 }

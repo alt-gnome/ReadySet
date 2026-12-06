@@ -20,12 +20,13 @@
 
 [CCode (cprefix = "Net", lower_case_cprefix = "net_")]
 namespace Net {
-    [CCode (cheader_filename = "net-connection-editor.h", type_id = "net_connection_editor_get_type ()")]
-    public class ConnectionEditor : Adw.Window, Gtk.Accessible, Gtk.Buildable, Gtk.ConstraintTarget, Gtk.Native, Gtk.Root, Gtk.ShortcutManager {
-        [CCode (has_construct_function = false)]
-        public ConnectionEditor (NM.Connection? connection, NM.Device? device, NM.AccessPoint? ap, NM.Client client);
-        public void forget ();
-        public void set_title (string title);
-        public signal void done (bool object);
-    }
+	[CCode (cheader_filename = "net-connection-editor.h", type_id = "net_connection_editor_get_type ()")]
+	public class ConnectionEditor : Adw.Window, Gtk.Accessible, Gtk.Buildable, Gtk.ConstraintTarget,
+		Gtk.Native, Gtk.Root, Gtk.ShortcutManager {
+		[CCode (has_construct_function = false)]
+		public ConnectionEditor (NM.Connection? connection, NM.Device? device, NM.AccessPoint? ap, NM.Client client);
+		public void forget ();
+		public void set_title (string title);
+		public signal void done (bool object);
+	}
 }

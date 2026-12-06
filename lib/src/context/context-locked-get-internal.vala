@@ -20,7 +20,7 @@
 
 public partial class ReadySet.Context {
 
-    internal bool get_locked (string key) {
-        return data[key].locked;
-    }
+	internal bool get_locked (string key) {
+		return data[key].locked;
+	}
 }

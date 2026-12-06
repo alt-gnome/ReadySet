@@ -19,20 +19,20 @@
  */
 
 int main (string[] args) {
-    Log.set_writer_func ((log_level, fields) => {
-        if (Config.NIGHTLY) {
-            Log.writer_journald (log_level, fields);
-        }
-        return Log.writer_default (log_level, fields);
-    });
+	Log.set_writer_func ((log_level, fields) => {
+		if (Config.NIGHTLY) {
+			Log.writer_journald (log_level, fields);
+		}
+		return Log.writer_default (log_level, fields);
+	});
 
-    Intl.bindtextdomain (Config.GETTEXT_PACKAGE, Config.GNOMELOCALEDIR);
-    Intl.bind_textdomain_codeset (Config.GETTEXT_PACKAGE, "UTF-8");
-    Intl.textdomain (Config.GETTEXT_PACKAGE);
+	Intl.bindtextdomain (Config.GETTEXT_PACKAGE, Config.GNOMELOCALEDIR);
+	Intl.bind_textdomain_codeset (Config.GETTEXT_PACKAGE, "UTF-8");
+	Intl.textdomain (Config.GETTEXT_PACKAGE);
 
-    var cmd_handler = new ReadySet.CommandHandler (args);
-    cmd_handler.parse ();
+	var cmd_handler = new ReadySet.CommandHandler (args);
+	cmd_handler.parse ();
 
-    var app = new ReadySet.Application (cmd_handler.command);
-    return app.run (cmd_handler.args);
+	var app = new ReadySet.Application (cmd_handler.command);
+	return app.run (cmd_handler.args);
 }

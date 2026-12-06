@@ -20,35 +20,35 @@
 
 public partial class ReadySet.Context {
 
-    internal void register_vars (string module_name, HashTable<string, ContextVarInfo> vars) {
-        vars.foreach ((key, info) => {
-            var module_key = "%s.%s".printf (module_name, key);
+	internal void register_vars (string module_name, HashTable<string, ContextVarInfo> vars) {
+		vars.foreach ((key, info) => {
+			var module_key = "%s.%s".printf (module_name, key);
 
-            if (data.has_key (module_key)) {
-                warning ("Key %s already exists in context, it will be overwriting", module_key);
-            }
-            debug ("Registering key %s with type %s", module_key, info.value_type.to_string ());
-            data[module_key] = new ValueObject (info);
-            data[module_key].data_key = module_key;
+			if (data.has_key (module_key)) {
+				warning ("Key %s already exists in context, it will be overwriting", module_key);
+			}
+			debug ("Registering key %s with type %s", module_key, info.value_type.to_string ());
+			data[module_key] = new ValueObject (info);
+			data[module_key].data_key = module_key;
 
-            if (info.getter_func != null || info.setter_func != null) {
-                data[module_key].set_gsetters (info.getter_func, info.setter_func);
-            }
-            data[module_key].notify["real-value"].connect ((caller, param) => {
-                data_changed (((ValueObject) caller).data_key);
-            });
-        });
-    }
+			if (info.getter_func != null || info.setter_func != null) {
+				data[module_key].set_gsetters (info.getter_func, info.setter_func);
+			}
+			data[module_key].notify["real-value"].connect ((caller, param) => {
+				data_changed (((ValueObject) caller).data_key);
+			});
+		});
+	}
 }
 
 internal partial class ReadySet.ValueObject {
 
-    public string data_key;
+	public string data_key;
 
-    public void set_gsetters (ContextGetterFunc getter_func, ContextSetterFunc setter_func) {
-        assert (getter_func != null && setter_func != null);
+	public void set_gsetters (ContextGetterFunc getter_func, ContextSetterFunc setter_func) {
+		assert (getter_func != null && setter_func != null);
 
-        this.getter_func = getter_func;
-        this.setter_func = setter_func;
-    }
+		this.getter_func = getter_func;
+		this.setter_func = setter_func;
+	}
 }

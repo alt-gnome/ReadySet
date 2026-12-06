@@ -21,5 +21,5 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/User/ui/margin-label.ui")]
 public sealed class User.MarginLabel : Adw.Bin {
 
-    public string label { get; set; }
+	public string label { get; set; }
 }

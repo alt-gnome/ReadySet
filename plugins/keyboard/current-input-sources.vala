@@ -21,58 +21,58 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Keyboard/ui/current-input-sources.ui")]
 public sealed class Keyboard.CurrentInputSources : Gtk.Box {
 
-    [GtkChild]
-    unowned Gtk.Stack current_input_list_stack;
-    [GtkChild]
-    unowned Gtk.ListBox current_input_list;
+	[GtkChild]
+	unowned Gtk.Stack current_input_list_stack;
+	[GtkChild]
+	unowned Gtk.ListBox current_input_list;
 
-    static construct {
-        typeof (LayoutSwitchRow).ensure ();
-    }
+	static construct {
+		typeof (LayoutSwitchRow).ensure ();
+	}
 
-    construct {
-        Addin.get_instance ().context.data_changed.connect (on_context_data_changed);
-        update_current ();
-    }
+	construct {
+		Addin.get_instance ().context.data_changed.connect (on_context_data_changed);
+		update_current ();
+	}
 
-    void on_context_data_changed (string key) {
-        if (key == "keyboard.input-sources") {
-            update_current ();
-        }
-    }
+	void on_context_data_changed (string key) {
+		if (key == "keyboard.input-sources") {
+			update_current ();
+		}
+	}
 
-    void update_current () {
-        current_input_list.remove_all ();
+	void update_current () {
+		current_input_list.remove_all ();
 
-        var current_inputs = get_current_inputs ();
+		var current_inputs = get_current_inputs ();
 
-        if (current_inputs.size == 0) {
-            current_input_list_stack.visible_child_name = "nothing-selected";
-        } else {
-            current_input_list_stack.visible_child_name = "sources";
-        }
+		if (current_inputs.size == 0) {
+			current_input_list_stack.visible_child_name = "nothing-selected";
+		} else {
+			current_input_list_stack.visible_child_name = "sources";
+		}
 
-        foreach (var info in current_inputs.to_array ()) {
-            current_input_list.append (new CurrentInputRow (info));
-        }
-    }
+		foreach (var info in current_inputs.to_array ()) {
+			current_input_list.append (new CurrentInputRow (info));
+		}
+	}
 
-    [GtkCallback]
-    void row_activated (Gtk.ListBox list_box, Gtk.ListBoxRow row) {
-        if (row == null) {
-            return;
-        }
+	[GtkCallback]
+	void row_activated (Gtk.ListBox list_box, Gtk.ListBoxRow row) {
+		if (row == null) {
+			return;
+		}
 
-        var inputs = get_current_inputs ();
+		var inputs = get_current_inputs ();
 
-        var input_row = (CurrentInputRow) row;
-        inputs.remove (input_row.input_info);
+		var input_row = (CurrentInputRow) row;
+		inputs.remove (input_row.input_info);
 
-        set_current_inputs (inputs);
-    }
+		set_current_inputs (inputs);
+	}
 
-    [GtkCallback]
-    void on_buttonrow_activated () {
-        new InputSourcesDialog ().present (this);
-    }
+	[GtkCallback]
+	void on_buttonrow_activated () {
+		new InputSourcesDialog ().present (this);
+	}
 }

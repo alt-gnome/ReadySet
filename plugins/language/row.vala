@@ -20,20 +20,20 @@
 
 public sealed class Language.Row : Adw.ActionRow {
 
-    LocaleData _locale_data;
-    public LocaleData locale_data {
-        get {
-            return _locale_data;
-        }
-        construct set {
-            _locale_data = value;
-            title = _locale_data.country_loc;
-            subtitle = _locale_data.country_cur;
-            activatable = true;
-        }
-    }
+	LocaleData _locale_data;
+	public LocaleData locale_data {
+		get {
+			return _locale_data;
+		}
+		construct set {
+			_locale_data = value;
+			title = _locale_data.country_loc;
+			subtitle = _locale_data.country_cur;
+			activatable = true;
+		}
+	}
 
-    public Row (LocaleData locale_data) {
-        Object (locale_data: locale_data);
-    }
+	public Row (LocaleData locale_data) {
+		Object (locale_data: locale_data);
+	}
 }

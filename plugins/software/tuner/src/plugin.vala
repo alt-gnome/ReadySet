@@ -20,32 +20,32 @@
 
 public class ReadySetSoftware.Addin : Tuner.Addin {
 
-    construct {
-        load_css ();
+	construct {
+		load_css ();
 
-        var sources_dir = Path.build_filename (
-            Config.READYSET_DATADIR,
-            "software",
-            "sources.d"
-        );
+		var sources_dir = Path.build_filename (
+			Config.READYSET_DATADIR,
+			"software",
+			"sources.d"
+		);
 
-        if (Software.get_sources (sources_dir).size > 0) {
-            add_page (new Page ());
-        }
-    }
+		if (Software.get_sources (sources_dir).size > 0) {
+			add_page (new Page ());
+		}
+	}
 
-    public void load_css () {
-        var provider = new Gtk.CssProvider ();
-        provider.load_from_resource ("/org/altlinux/ReadySetSoftware/TunerPlugin/style.css");
-        Gtk.StyleContext.add_provider_for_display (
-            Gdk.Display.get_default (),
-            provider,
-            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-        );
-    }
+	public void load_css () {
+		var provider = new Gtk.CssProvider ();
+		provider.load_from_resource ("/org/altlinux/ReadySetSoftware/TunerPlugin/style.css");
+		Gtk.StyleContext.add_provider_for_display (
+			Gdk.Display.get_default (),
+			provider,
+			Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+		);
+	}
 }
 
 public void peas_register_types (TypeModule module) {
-    var obj = (Peas.ObjectModule) module;
-    obj.register_extension_type (typeof (Tuner.Addin), typeof (ReadySetSoftware.Addin));
+	var obj = (Peas.ObjectModule) module;
+	obj.register_extension_type (typeof (Tuner.Addin), typeof (ReadySetSoftware.Addin));
 }

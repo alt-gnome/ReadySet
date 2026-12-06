@@ -20,25 +20,25 @@
 
 public sealed class Keyboard.SteviaLayoutData : Deser.DataObject {
 
-    [Description (nick = "type")]
-    public string type_ { get; set; }
+	[Description (nick = "type")]
+	public string type_ { get; set; }
 
-    public string layout_id { get; set; }
+	public string layout_id { get; set; }
 
-    public string name { get; set; }
+	public string name { get; set; }
 
-    public string language { get; set; }
+	public string language { get; set; }
 
-    public string flavor { get; set; }
+	public string flavor { get; set; }
 }
 
 public sealed class Keyboard.SteviaLayoutsData : Deser.DataObject {
-    public GLib.GenericArray<SteviaLayoutData> layouts { get; set; }
+	public GLib.GenericArray<SteviaLayoutData> layouts { get; set; }
 
-    public override Deser.ValueCodec get_property_codec (GLib.ParamSpec property)
-        throws Deser.Error {
-        if (property.name == "layouts")
-            return Deser.create_codec_for_array<SteviaLayoutData> ();
-        return base.get_property_codec (property);
-    }
+	public override Deser.ValueCodec get_property_codec (GLib.ParamSpec property)
+		throws Deser.Error {
+		if (property.name == "layouts")
+			return Deser.create_codec_for_array<SteviaLayoutData> ();
+		return base.get_property_codec (property);
+	}
 }

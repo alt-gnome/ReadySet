@@ -21,7 +21,7 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Test/ui/error-page.ui")]
 public sealed class Test.ErrorPage : ReadySet.BasePage {
 
-    construct {
-        is_ready = true;
-    }
+	construct {
+		is_ready = true;
+	}
 }

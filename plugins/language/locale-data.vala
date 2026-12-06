@@ -20,17 +20,17 @@
 
 public sealed class Language.LocaleData : Object {
 
-    public string locale { get; construct set; }
+	public string locale { get; construct set; }
 
-    public string country_loc { get; construct set; }
+	public string country_loc { get; construct set; }
 
-    public string country_cur { get; construct set; }
+	public string country_cur { get; construct set; }
 
-    public LocaleData (string locale) {
-        Object (
-            locale: locale,
-            country_loc: Gnome.Languages.get_country_from_locale (locale, locale),
-            country_cur: Gnome.Languages.get_country_from_locale (locale, Addin.get_instance ().current_locale)
-        );
-    }
+	public LocaleData (string locale) {
+		Object (
+			locale: locale,
+			country_loc: Gnome.Languages.get_country_from_locale (locale, locale),
+			country_cur: Gnome.Languages.get_country_from_locale (locale, Addin.get_instance ().current_locale)
+		);
+	}
 }

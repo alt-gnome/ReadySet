@@ -26,7 +26,7 @@
  */
 public interface ReadySet.ExistingUser : StepAddin {
 
-    /**
+	/**
      * Returns the policy for showing this step in existing-user mode.
      *
      * The default implementation returns
@@ -35,7 +35,7 @@ public interface ReadySet.ExistingUser : StepAddin {
      *
      * @return the existing-user availability policy
      */
-    public virtual ExistingUserStatus get_existing_user () {
-        return IF_NOT_PASSED;
-    }
+	public virtual ExistingUserStatus get_existing_user () {
+		return IF_NOT_PASSED;
+	}
 }

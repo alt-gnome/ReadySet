@@ -20,82 +20,82 @@
 
 public partial class Software.Source {
 
-    public async virtual void undo () throws Error {}
+	public async virtual void undo () throws Error {}
 }
 
 public partial sealed class Software.SourceFlatpak {
 
-    public async override void undo () throws Error {
-        try {
-            var proxy = yield get_proxy ();
-            yield proxy.remove_flatpak_repo (body.repo_url);
+	public async override void undo () throws Error {
+		try {
+			var proxy = yield get_proxy ();
+			yield proxy.remove_flatpak_repo (body.repo_url);
 
-        } catch (Error e) {
-            throw source_error_from_error (
-                e,
-                _("Failed to disable '%s' flatpak remote: %s").printf (
-                    body.repo_url,
-                    e.message
-                )
-            );
-        }
-    }
+		} catch (Error e) {
+			throw source_error_from_error (
+				e,
+				_("Failed to disable '%s' flatpak remote: %s").printf (
+					body.repo_url,
+					e.message
+				)
+			);
+		}
+	}
 }
 
 public partial sealed class Software.SourceStplr {
 
-    public async override void undo () throws Error {
-        try {
-            var proxy = yield get_proxy ();
-            yield proxy.remove_stplr_repo (body.remote_name);
+	public async override void undo () throws Error {
+		try {
+			var proxy = yield get_proxy ();
+			yield proxy.remove_stplr_repo (body.remote_name);
 
-        } catch (Error e) {
-            throw source_error_from_error (
-                e,
-                _("Failed to remove '%s' stplr repository with name %s: %s").printf (
-                    body.url,
-                    body.remote_name,
-                    e.message
-                )
-            );
-        }
-    }
+		} catch (Error e) {
+			throw source_error_from_error (
+				e,
+				_("Failed to remove '%s' stplr repository with name %s: %s").printf (
+					body.url,
+					body.remote_name,
+					e.message
+				)
+			);
+		}
+	}
 }
 
 public partial class Software.SourceAltRepo {
 
-    public async override void undo () throws Error {
-        try {
-            var proxy = yield get_proxy ();
-            yield proxy.remove_alt_repos (arched_repos);
+	public async override void undo () throws Error {
+		try {
+			var proxy = yield get_proxy ();
+			yield proxy.remove_alt_repos (arched_repos);
 
-        } catch (Error e) {
-            throw source_error_from_error (
-                e,
-                _("Failed to remove apt repository with repos: %s: %s").printf (
-                    string.joinv (", ", body.repos),
-                    e.message
-                )
-            );
-        }
-    }
+		} catch (Error e) {
+			throw source_error_from_error (
+				e,
+				_("Failed to remove apt repository with repos: %s: %s").printf (
+					string.joinv (", ", body.repos),
+					e.message
+				)
+			);
+		}
+	}
 }
 
 public partial class Software.SourceCustom {
 
-    public async override void undo () throws Error {
-        try {
-            var proxy = yield get_proxy ();
-            yield proxy.exec_custom (body.cmd_undo);
+	public async override void undo () throws Error {
+		try {
+			var proxy = yield get_proxy ();
+			yield proxy.exec_custom (body.cmd_undo);
 
-        } catch (Error e) {
-            throw source_error_from_error (
-                e,
-                _("Failed to exec: %s: %s").printf (
-                    body.cmd_undo,
-                    e.message
-                )
-            );
-        }
-    }
+		} catch (Error e) {
+			throw source_error_from_error (
+				e,
+				_("Failed to exec: %s: %s").printf (
+					body.cmd_undo,
+					e.message
+				)
+			);
+		}
+	}
 }

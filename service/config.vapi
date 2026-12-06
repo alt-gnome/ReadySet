@@ -20,10 +20,10 @@
 
 [CCode (cprefix = "", lower_case_cprefix = "", cheader_filename = "config.h")]
 namespace Config {
-    public const string NAME;
-    public const string LIBDIR;
-    public const string DATADIR;
-    public const string SYSCONFDIR;
-    public const string LIBEXECDIR;
-    public const string SERVICE_PLUGINS_DIR;
+	public const string NAME;
+	public const string LIBDIR;
+	public const string DATADIR;
+	public const string SYSCONFDIR;
+	public const string LIBEXECDIR;
+	public const string SERVICE_PLUGINS_DIR;
 }

@@ -21,57 +21,57 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/ui/window-content.ui")]
 public sealed class ReadySet.WindowContent : Adw.BreakpointBin {
 
-    [GtkChild]
-    unowned Adw.OverlaySplitView split_view;
-    [GtkChild]
-    unowned Adw.NavigationPage main_page;
+	[GtkChild]
+	unowned Adw.OverlaySplitView split_view;
+	[GtkChild]
+	unowned Adw.NavigationPage main_page;
 
-    public bool show_steps_sidebar { get; construct; }
+	public bool show_steps_sidebar { get; construct; }
 
-    public PagesModel model { get; construct; }
+	public PagesModel model { get; construct; }
 
-    public EndPageFactory end_page_factory { get; construct; }
+	public EndPageFactory end_page_factory { get; construct; }
 
-    public string? force_layout { get; construct; }
+	public string? force_layout { get; construct; }
 
-    public bool sandbox { get; construct; }
+	public bool sandbox { get; construct; }
 
-    public bool show_sidebar { get; set; }
+	public bool show_sidebar { get; set; }
 
-    public WindowContent (
-        bool show_steps_sidebar,
-        PagesModel model,
-        EndPageFactory end_page_factory,
-        string? force_layout,
-        bool sandbox
-    ) {
-        Object (
-            show_steps_sidebar: show_steps_sidebar,
-            model: model,
-            end_page_factory: end_page_factory,
-            force_layout: force_layout,
-            sandbox: sandbox
-        );
-    }
+	public WindowContent (
+		bool show_steps_sidebar,
+		PagesModel model,
+		EndPageFactory end_page_factory,
+		string? force_layout,
+		bool sandbox
+	) {
+		Object (
+			show_steps_sidebar: show_steps_sidebar,
+			model: model,
+			end_page_factory: end_page_factory,
+			force_layout: force_layout,
+			sandbox: sandbox
+		);
+	}
 
-    static construct {
-        install_property_action ("wincon.show-sidebar", "show-sidebar");
-    }
+	static construct {
+		install_property_action ("wincon.show-sidebar", "show-sidebar");
+	}
 
-    construct {
-        split_view.enable_show_gesture = show_steps_sidebar;
-        action_set_enabled ("wincon.show-sidebar", show_steps_sidebar);
+	construct {
+		split_view.enable_show_gesture = show_steps_sidebar;
+		action_set_enabled ("wincon.show-sidebar", show_steps_sidebar);
 
-        main_page.child = new StepsMainPage (
-            model,
-            end_page_factory,
-            force_layout,
-            sandbox
-        );
-    }
+		main_page.child = new StepsMainPage (
+			model,
+			end_page_factory,
+			force_layout,
+			sandbox
+		);
+	}
 
-    [GtkCallback]
-    void close_sidebar () {
-        split_view.show_sidebar = false;
-    }
+	[GtkCallback]
+	void close_sidebar () {
+		split_view.show_sidebar = false;
+	}
 }

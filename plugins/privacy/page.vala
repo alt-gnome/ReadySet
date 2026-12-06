@@ -21,14 +21,14 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Privacy/ui/page.ui")]
 public sealed class Privacy.Page : ReadySet.BasePage {
 
-    [GtkChild]
-    unowned Adw.SwitchRow location_row;
+	[GtkChild]
+	unowned Adw.SwitchRow location_row;
 
-    Settings location_settings = new Settings ("org.gnome.system.location");
+	Settings location_settings = new Settings ("org.gnome.system.location");
 
-    construct {
-        if (!Addin.get_instance ().context.sandbox) {
-            location_settings.bind ("enabled", location_row, "active", DEFAULT);
-        }
-    }
+	construct {
+		if (!Addin.get_instance ().context.sandbox) {
+			location_settings.bind ("enabled", location_row, "active", DEFAULT);
+		}
+	}
 }

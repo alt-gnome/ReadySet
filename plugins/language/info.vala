@@ -20,32 +20,32 @@
 
 public sealed class Language.Info : Gtk.Box {
 
-    ReadySet.StatusPage icon = new ReadySet.StatusPage () {
-        icon_name = "language-symbolic"
-    };
+	ReadySet.StatusPage icon = new ReadySet.StatusPage () {
+		icon_name = "language-symbolic"
+	};
 
-    Language.SelectTitle desc = new Language.SelectTitle ();
+	Language.SelectTitle desc = new Language.SelectTitle ();
 
-    static construct {
-        set_css_name ("langinfo");
-    }
+	static construct {
+		set_css_name ("langinfo");
+	}
 
-    construct {
-        notify["css-classes"].connect (css_classes_changed);
+	construct {
+		notify["css-classes"].connect (css_classes_changed);
 
-        orientation = VERTICAL;
-        spacing = 36;
-        append (icon);
-        append (desc);
-    }
+		orientation = VERTICAL;
+		spacing = 36;
+		append (icon);
+		append (desc);
+	}
 
-    void css_classes_changed () {
-        if (has_css_class ("compact")) {
-            icon.add_css_class ("compact");
-            desc.add_css_class ("compact");
-        } else {
-            icon.remove_css_class ("compact");
-            desc.remove_css_class ("compact");
-        }
-    }
+	void css_classes_changed () {
+		if (has_css_class ("compact")) {
+			icon.add_css_class ("compact");
+			desc.add_css_class ("compact");
+		} else {
+			icon.remove_css_class ("compact");
+			desc.remove_css_class ("compact");
+		}
+	}
 }

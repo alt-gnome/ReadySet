@@ -20,87 +20,87 @@
 
 namespace ReadySet {
 
-    [DBus (name = "org.altlinux.ReadySet")]
-    public interface Service : Object {
+	[DBus (name = "org.altlinux.ReadySet")]
+	public interface Service : Object {
 
-        public abstract async string[] get_all_hooks (
-            string type_,
-            string target
-        ) throws Error;
+		public abstract async string[] get_all_hooks (
+			string type_,
+			string target
+		) throws Error;
 
-        public abstract async bool exec_hook (
-            string type_,
-            string target,
-            string name,
-            string[] env = {}
-        ) throws Error;
+		public abstract async bool exec_hook (
+			string type_,
+			string target,
+			string name,
+			string[] env = {}
+		) throws Error;
 
-        public abstract async void copy_to_user (
-            string src,
-            string dest,
-            string username
-        ) throws Error;
-    }
+		public abstract async void copy_to_user (
+			string src,
+			string dest,
+			string username
+		) throws Error;
+	}
 
-    [DBus (name = "org.altlinux.ReadySet")]
-    public interface ServiceSync : Object {
+	[DBus (name = "org.altlinux.ReadySet")]
+	public interface ServiceSync : Object {
 
-        public abstract string[] get_all_hooks (
-            string type_,
-            string target
-        ) throws Error;
+		public abstract string[] get_all_hooks (
+			string type_,
+			string target
+		) throws Error;
 
-        public abstract bool exec_hook (
-            string type_,
-            string target,
-            string name,
-            string[] env = {}
-        ) throws Error;
+		public abstract bool exec_hook (
+			string type_,
+			string target,
+			string name,
+			string[] env = {}
+		) throws Error;
 
-        public abstract void copy_to_user (
-            string src,
-            string dest,
-            string username
-        ) throws Error;
-    }
+		public abstract void copy_to_user (
+			string src,
+			string dest,
+			string username
+		) throws Error;
+	}
 
-    Service ready_set_proxy;
+	Service ready_set_proxy;
 
-    public Service get_ready_set_proxy () throws Error {
-        if (ready_set_proxy == null) {
-            var con = Bus.get_sync (BusType.SYSTEM);
+	public Service get_ready_set_proxy () throws Error {
+		if (ready_set_proxy == null) {
+			var con = Bus.get_sync (BusType.SYSTEM);
 
-            if (con == null) {
-                error ("Failed to connect to bus");
-            }
+			if (con == null) {
+				error ("Failed to connect to bus");
+			}
 
-            ready_set_proxy = con.get_proxy_sync<Service> (
-                "org.altlinux.ReadySet",
-                "/org/altlinux/ReadySet",
-                DBusProxyFlags.NONE
-            );
-        }
+			ready_set_proxy = con.get_proxy_sync<Service> (
+				"org.altlinux.ReadySet",
+				"/org/altlinux/ReadySet",
+				DBusProxyFlags.NONE
+			);
+		}
 
-        return ready_set_proxy;
-    }
+		return ready_set_proxy;
+	}
 
-    ServiceSync ready_set_proxy_sync;
+	ServiceSync ready_set_proxy_sync;
 
-    public ServiceSync get_ready_set_proxy_sync () throws Error {
-        if (ready_set_proxy_sync == null) {
-            var con = Bus.get_sync (BusType.SYSTEM);
+	public ServiceSync get_ready_set_proxy_sync () throws Error {
+		if (ready_set_proxy_sync == null) {
+			var con = Bus.get_sync (BusType.SYSTEM);
 
-            if (con == null) {
-                error ("Failed to connect to bus");
-            }
+			if (con == null) {
+				error ("Failed to connect to bus");
+			}
 
-            ready_set_proxy_sync = con.get_proxy_sync<ServiceSync> (
-                "org.altlinux.ReadySet",
-                "/org/altlinux/ReadySet",
-                DBusProxyFlags.NONE
-            );
-        }
+			ready_set_proxy_sync = con.get_proxy_sync<ServiceSync> (
+				"org.altlinux.ReadySet",
+				"/org/altlinux/ReadySet",
+				DBusProxyFlags.NONE
+			);
+		}
 
-        return ready_set_proxy_sync;
-    }
+		return ready_set_proxy_sync;
+	}
 }

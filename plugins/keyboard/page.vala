@@ -21,70 +21,70 @@
 [GtkTemplate (ui = "/org/altlinux/ReadySet/Plugin/Keyboard/ui/page.ui")]
 public sealed class Keyboard.Page : ReadySet.BasePage, ReadySet.HasStringRepr {
 
-    [GtkChild]
-    unowned Adw.Banner select_at_least_one_banner;
-    [GtkChild]
-    unowned Gtk.ListBox switch_box;
-    [GtkChild]
-    unowned LayoutSwitchRow switch_row;
+	[GtkChild]
+	unowned Adw.Banner select_at_least_one_banner;
+	[GtkChild]
+	unowned Gtk.ListBox switch_box;
+	[GtkChild]
+	unowned LayoutSwitchRow switch_row;
 
-    bool has_hw_keybaord = try_to_detect_hw_keyboatd ();
+	bool has_hw_keybaord = try_to_detect_hw_keyboatd ();
 
-    construct {
-        Addin.get_instance ().context.data_changed.connect (on_context_data_changed);
-        update_is_ready ();
-        update_has_hw ();
+	construct {
+		Addin.get_instance ().context.data_changed.connect (on_context_data_changed);
+		update_is_ready ();
+		update_has_hw ();
 
-        Addin.get_instance ().is_manager.init.begin ();
+		Addin.get_instance ().is_manager.init.begin ();
 
-        if (!Addin.get_instance ().context.sandbox) {
-            BindingFlags flags = BIDIRECTIONAL;
+		if (!Addin.get_instance ().context.sandbox) {
+			BindingFlags flags = BIDIRECTIONAL;
 
-            if (Addin.get_instance ().context.get_string ("keyboard.additinal-layout-grp") != "") {
-                flags |= SYNC_CREATE;
-            }
+			if (Addin.get_instance ().context.get_string ("keyboard.additinal-layout-grp") != "") {
+				flags |= SYNC_CREATE;
+			}
 
-            Addin.get_instance ().context.bind_context_to_property (
-                "keyboard.additinal-layout-grp",
-                switch_row,
-                "selected-grp",
-                flags
-            );
-        }
-    }
+			Addin.get_instance ().context.bind_context_to_property (
+				"keyboard.additinal-layout-grp",
+				switch_row,
+				"selected-grp",
+				flags
+			);
+		}
+	}
 
-    async void on_context_data_changed (string key) {
-        if (key == "keyboard.input-sources") {
-            update_is_ready ();
-            update_has_hw ();
-        }
-    }
+	async void on_context_data_changed (string key) {
+		if (key == "keyboard.input-sources") {
+			update_is_ready ();
+			update_has_hw ();
+		}
+	}
 
-    void update_is_ready () {
-        bool has_latin_is = false;
-        foreach (var i in get_current_inputs ().to_array ()) {
-            if (i.is_latin ()) {
-                has_latin_is = true;
-                break;
-            }
-        }
-        is_ready = has_latin_is;
-        select_at_least_one_banner.revealed = !has_latin_is;
-    }
+	void update_is_ready () {
+		bool has_latin_is = false;
+		foreach (var i in get_current_inputs ().to_array ()) {
+			if (i.is_latin ()) {
+				has_latin_is = true;
+				break;
+			}
+		}
+		is_ready = has_latin_is;
+		select_at_least_one_banner.revealed = !has_latin_is;
+	}
 
-    void update_has_hw () {
-        var current_inputs = get_current_inputs ();
+	void update_has_hw () {
+		var current_inputs = get_current_inputs ();
 
-        switch_box.visible = current_inputs.size > 1 && has_hw_keybaord;
-    }
+		switch_box.visible = current_inputs.size > 1 && has_hw_keybaord;
+	}
 
-    public string get_string_repr () {
-        var inputs = get_current_inputs ();
+	public string get_string_repr () {
+		var inputs = get_current_inputs ();
 
-        string[] simple_inputs = {};
-        foreach (var i in inputs.to_array ()) {
-            simple_inputs += i.id;
-        }
-        return string.joinv (", ", simple_inputs);
-    }
+		string[] simple_inputs = {};
+		foreach (var i in inputs.to_array ()) {
+			simple_inputs += i.id;
+		}
+		return string.joinv (", ", simple_inputs);
+	}
 }

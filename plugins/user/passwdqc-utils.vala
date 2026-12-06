@@ -20,58 +20,58 @@
 
 namespace User.Password {
 
-    static PasswdQC.Params? _passwdqc_params = null;
+	static PasswdQC.Params? _passwdqc_params = null;
 
-    unowned PasswdQC.Params get_pwqc () {
-        if (_passwdqc_params == null) {
-            _passwdqc_params = PasswdQC.Params ();
-            var passwdqc_conf_path = Addin.get_instance ().context.get_string ("user.passwd-conf-path");
-            if (passwdqc_conf_path == "") {
-                passwdqc_conf_path = "/etc/passwdqc.conf";
-            }
-            weak string? reason;
-            _passwdqc_params.params_load (out reason, passwdqc_conf_path);
-            if (reason != null) {
-                error (reason);
-            }
-        }
+	unowned PasswdQC.Params get_pwqc () {
+		if (_passwdqc_params == null) {
+			_passwdqc_params = PasswdQC.Params ();
+			var passwdqc_conf_path = Addin.get_instance ().context.get_string ("user.passwd-conf-path");
+			if (passwdqc_conf_path == "") {
+				passwdqc_conf_path = "/etc/passwdqc.conf";
+			}
+			weak string? reason;
+			_passwdqc_params.params_load (out reason, passwdqc_conf_path);
+			if (reason != null) {
+				error (reason);
+			}
+		}
 
-        return _passwdqc_params;
-    }
+		return _passwdqc_params;
+	}
 
-    public string? generate () {
-        var prms = get_pwqc ();
-        var res = prms.qc.random ();
+	public string? generate () {
+		var prms = get_pwqc ();
+		var res = prms.qc.random ();
 
-        if (res == null) {
-            debug ("Failed to generate password, generation will be disabled");
-        }
+		if (res == null) {
+			debug ("Failed to generate password, generation will be disabled");
+		}
 
-        return res;
-    }
+		return res;
+	}
 
-    public Strength strength (
-        string password,
-        string? old_password = null,
-        string? username = null
-    ) {
-        var prms = get_pwqc ();
-        var res = prms.qc.check (password, old_password);
+	public Strength strength (
+		string password,
+		string? old_password = null,
+		string? username = null
+	) {
+		var prms = get_pwqc ();
+		var res = prms.qc.check (password, old_password);
 
-        if (res == null) {
-            return {
-                hint: "",
-                strength_level: GOOD,
-                value: 0.0,
-                support_value: false
-            };
-        } else {
-            return {
-                hint: capital (res),
-                strength_level: BAD,
-                value: 0.0,
-                support_value: false
-            };
-        }
-    }
+		if (res == null) {
+			return {
+				hint: "",
+				strength_level: GOOD,
+				value: 0.0,
+				support_value: false
+			};
+		} else {
+			return {
+				hint: capital (res),
+				strength_level: BAD,
+				value: 0.0,
+				support_value: false
+			};
+		}
+	}
 }

@@ -20,9 +20,9 @@
 
 public partial class ReadySet.Context {
 
-    internal void lock_all_settings () {
-        foreach (var val_obj in data.values) {
-            val_obj.lock_setting ();
-        }
-    }
+	internal void lock_all_settings () {
+		foreach (var val_obj in data.values) {
+			val_obj.lock_setting ();
+		}
+	}
 }

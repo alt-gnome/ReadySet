@@ -23,10 +23,10 @@
  */
 public interface ReadySet.HasStringRepr : BasePage {
 
-    /**
+	/**
      * Returns a textual representation of this page.
      *
      * @return the page representation
      */
-    public abstract string get_string_repr ();
+	public abstract string get_string_repr ();
 }
