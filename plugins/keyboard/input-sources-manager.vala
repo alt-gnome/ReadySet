@@ -261,9 +261,9 @@ public sealed class Keyboard.InputSourcesManager : Object {
 
 	void maybe_start_ibus () {
 		/* IBus doesn't export API in the session bus. The only thing
-         * we have there is a well known name which we can use as a
-         * sure-fire way to activate it.
-         */
+		 * we have there is a well known name which we can use as a
+		 * sure-fire way to activate it.
+		 */
 		Bus.unwatch_name (Bus.watch_name (BusType.SESSION, IBus.SERVICE_IBUS, BusNameWatcherFlags.AUTO_START));
 	}
 #endif

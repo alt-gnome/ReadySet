@@ -33,13 +33,13 @@ public abstract class ReadySet.ServiceAddin : Peas.ExtensionBase {
 	}
 
 	/**
-     * Object path. Prefix `/org/altlinux/ReadySet` will be added.
-     * Must be started from `/`.
-     */
+	 * Object path. Prefix `/org/altlinux/ReadySet` will be added.
+	 * Must be started from `/`.
+	 */
 	public abstract string get_object_path ();
 
 	/**
-     * Must be a valid DBus class.
-     */
+	 * Must be a valid DBus class.
+	 */
 	public abstract void register_service (DBusConnection conn, string path) throws GLib.IOError;
 }

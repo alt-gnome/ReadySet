@@ -27,14 +27,14 @@
 public interface ReadySet.ExistingUser : StepAddin {
 
 	/**
-     * Returns the policy for showing this step in existing-user mode.
-     *
-     * The default implementation returns
-     * {@link ReadySet.ExistingUserStatus.IF_NOT_PASSED}, so the step is shown
-     * only when it is absent from the performed-steps list.
-     *
-     * @return the existing-user availability policy
-     */
+	 * Returns the policy for showing this step in existing-user mode.
+	 *
+	 * The default implementation returns
+	 * {@link ReadySet.ExistingUserStatus.IF_NOT_PASSED}, so the step is shown
+	 * only when it is absent from the performed-steps list.
+	 *
+	 * @return the existing-user availability policy
+	 */
 	public virtual ExistingUserStatus get_existing_user () {
 		return IF_NOT_PASSED;
 	}

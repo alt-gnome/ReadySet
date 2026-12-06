@@ -29,10 +29,10 @@ public sealed class ReadySet.Service : Object {
 	}
 
 	/**
-     * type_ - "pre" or "post"
-     * target - "initial-setup" or "installer"
-     * name - hook name
-     */
+	 * type_ - "pre" or "post"
+	 * target - "initial-setup" or "installer"
+	 * name - hook name
+	 */
 	public bool exec_hook (string type_, string target, string name, string[] env, BusName sender) throws Error {
 		check_type_target (type_, target);
 		ReadySet.polkit_check (sender, "org.altlinux.ReadySet.ExecHook");

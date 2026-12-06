@@ -24,9 +24,9 @@
 public interface ReadySet.HasWidgetRepr : BasePage {
 
 	/**
-     * Returns a widget representing this page.
-     *
-     * @return the page representation widget
-     */
+	 * Returns a widget representing this page.
+	 *
+	 * @return the page representation widget
+	 */
 	public abstract Gtk.Widget get_widget_repr ();
 }

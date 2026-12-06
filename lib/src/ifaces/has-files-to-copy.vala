@@ -25,11 +25,11 @@
 public interface ReadySet.HasFilesToCopy : StepAddin {
 
 	/**
-     * Returns files to copy for the newly created user.
-     *
-     * Each path is relative to the user's home directory.
-     *
-     * @return the relative paths to copy
-     */
+	 * Returns files to copy for the newly created user.
+	 *
+	 * Each path is relative to the user's home directory.
+	 *
+	 * @return the relative paths to copy
+	 */
 	public abstract string[] get_files_to_copy ();
 }

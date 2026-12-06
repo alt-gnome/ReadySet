@@ -21,8 +21,8 @@
 namespace ReadySet {
 
 	/**
-     * Policy returned by {@link ReadySet.ExistingUser.get_existing_user}.
-     */
+	 * Policy returned by {@link ReadySet.ExistingUser.get_existing_user}.
+	 */
 	public enum ExistingUserStatus {
 		/** Show the step only when it is absent from `performed-steps`. */
 		IF_NOT_PASSED,
@@ -33,23 +33,23 @@ namespace ReadySet {
 	}
 
 	/**
-     * Status flags that post-act plugins can return.
-     */
+	 * Status flags that post-act plugins can return.
+	 */
 	[Flags]
 	public enum PostActStatusFlags {
 		/**
-         * Application window should stay opened. (e.g. gdm needs it)
-         */
+		 * Application window should stay opened. (e.g. gdm needs it)
+		 */
 		STAY_OPEN;
 	}
 
 	/**
-     * Responsive layout state reported to {@link ReadySet.BasePage}.
-     *
-     * `VERTICAL` describe the content arrangement, while
-     * `BIG` and `SMALL` describe the available window size. Consumers should
-     * handle the values relevant to the breakpoint they observe.
-     */
+	 * Responsive layout state reported to {@link ReadySet.BasePage}.
+	 *
+	 * `VERTICAL` describe the content arrangement, while
+	 * `BIG` and `SMALL` describe the available window size. Consumers should
+	 * handle the values relevant to the breakpoint they observe.
+	 */
 	public enum LayoutMode {
 		/** Widgets are arranged vertically. */
 		VERTICAL,
@@ -60,8 +60,8 @@ namespace ReadySet {
 	}
 
 	/**
-     * Operating mode of the ReadySet application.
-     */
+	 * Operating mode of the ReadySet application.
+	 */
 	public enum Mode {
 		/** Configure a newly created system or user session. */
 		INITIAL_SETUP,
@@ -71,14 +71,14 @@ namespace ReadySet {
 		EXISTING_USER;
 
 		/**
-         * Parses a mode identifier.
-         *
-         * Accepted values are `initial-setup`, `installer`, and
-         * `existing-user`. Any other value causes a fatal error.
-         *
-         * @param str the mode identifier
-         * @return the parsed mode
-         */
+		 * Parses a mode identifier.
+		 *
+		 * Accepted values are `initial-setup`, `installer`, and
+		 * `existing-user`. Any other value causes a fatal error.
+		 *
+		 * @param str the mode identifier
+		 * @return the parsed mode
+		 */
 		public static Mode from_string (string str) {
 			switch (str) {
 				case "initial-setup":
@@ -93,10 +93,10 @@ namespace ReadySet {
 		}
 
 		/**
-         * Returns this mode's stable identifier.
-         *
-         * @return `initial-setup`, `installer`, or `existing-user`
-         */
+		 * Returns this mode's stable identifier.
+		 *
+		 * @return `initial-setup`, `installer`, or `existing-user`
+		 */
 		public string to_string () {
 			switch (this) {
 				case INITIAL_SETUP:
@@ -112,28 +112,28 @@ namespace ReadySet {
 	}
 
 	/**
-     * Data that handles {@link StepAddin.apply} error data.
-     *
-     * @see ApplyError
-     */
+	 * Data that handles {@link StepAddin.apply} error data.
+	 *
+	 * @see ApplyError
+	 */
 	public class ApplyErrorData : Deser.DataObject {
 
 		/**
-         * Error message. Will be used as title on error page.
-         */
+		 * Error message. Will be used as title on error page.
+		 */
 		public string message { get; set; }
 
 		/**
-         * Error description. Will be used as body on error page.
-         */
+		 * Error description. Will be used as body on error page.
+		 */
 		public string description { get; set; }
 
 		/**
-         * Creates structured error data.
-         *
-         * @param message the short error title
-         * @param description the detailed error description
-         */
+		 * Creates structured error data.
+		 *
+		 * @param message the short error title
+		 * @param description the detailed error description
+		 */
 		public ApplyErrorData (string message, string description) {
 			this.message = message;
 			this.description = description;
@@ -141,29 +141,29 @@ namespace ReadySet {
 	}
 
 	/**
-     * Mutable progress information for long-running apply and install
-     * operations.
-     *
-     * A newly created instance starts with {@link ProgressData.value} set to
-     * `0.0`. Implementations update the same instance while
-     * {@link InstallerAddin.install} or {@link StepAddin.apply} is running.
-     */
+	 * Mutable progress information for long-running apply and install
+	 * operations.
+	 *
+	 * A newly created instance starts with {@link ProgressData.value} set to
+	 * `0.0`. Implementations update the same instance while
+	 * {@link InstallerAddin.install} or {@link StepAddin.apply} is running.
+	 */
 	public class ProgressData : Object {
 
 		public bool visibility { get; set; }
 
 		/**
-         * Calls {@link Gtk.ProgressBar.pulse} property.
-         * Also set {@link visibility} to true.
-         */
+		 * Calls {@link Gtk.ProgressBar.pulse} property.
+		 * Also set {@link visibility} to true.
+		 */
 		public signal void pulse () {
 			visibility = true;
 		}
 
 		double _value = 0.0;
 		/**
-         * Progress value from 0.0 to 1.0.
-         */
+		 * Progress value from 0.0 to 1.0.
+		 */
 		public double value {
 			get {
 				return _value;
@@ -175,13 +175,13 @@ namespace ReadySet {
 		}
 
 		/**
-         * Binds with {@link Gtk.ProgressBar.pulse_step} property.
-         */
+		 * Binds with {@link Gtk.ProgressBar.pulse_step} property.
+		 */
 		public double pulse_step { get; set; }
 
 		/**
-         * Description that will be presented as current step.
-         */
+		 * Description that will be presented as current step.
+		 */
 		public string description { get; set; }
 	}
 
@@ -194,21 +194,21 @@ namespace ReadySet {
 	public sealed class InstallerStage : Object {
 
 		/**
-         * Id of stage. Stage can be marked as passed via {@link InstallerProgressData.pass_stage}.
-         * Stage next to it will be marked as {@link InstallerStageState.CURRENT}
-         */
+		 * Id of stage. Stage can be marked as passed via {@link InstallerProgressData.pass_stage}.
+		 * Stage next to it will be marked as {@link InstallerStageState.CURRENT}
+		 */
 		public string id { get; construct; }
 
 		/**
-         * Human readable name. It well be shown at stage list with it state in UI.
-         */
+		 * Human readable name. It well be shown at stage list with it state in UI.
+		 */
 		public string name { get; construct; }
 
 		/**
-         * The step size is relative to global progress. It can be from 0 to 1. The
-         * remaining progress will be divided between stages, where size is -1. It is
-         * advisable to leave at least one stage with the value -1.
-         */
+		 * The step size is relative to global progress. It can be from 0 to 1. The
+		 * remaining progress will be divided between stages, where size is -1. It is
+		 * advisable to leave at least one stage with the value -1.
+		 */
 		public double size { get; internal set construct; }
 
 		internal bool is_current {
@@ -237,10 +237,10 @@ namespace ReadySet {
 		}
 
 		/**
-         * @see InstallerStage.id
-         * @see InstallerStage.name
-         * @see InstallerStage.size
-         */
+		 * @see InstallerStage.id
+		 * @see InstallerStage.name
+		 * @see InstallerStage.size
+		 */
 		public InstallerStage (string id, string name, double size = -1) {
 			Object (id: id, name: name, size: size);
 		}
@@ -251,25 +251,25 @@ namespace ReadySet {
 		ListStore stages_store = new ListStore (typeof (InstallerStage));
 
 		/**
-         * Push logs to detailed information. It supports terminal codes.
-         */
+		 * Push logs to detailed information. It supports terminal codes.
+		 */
 		public signal void push_log (string log_part);
 
 		/**
-         * Paintable which will be bind to end page icon.
-         */
+		 * Paintable which will be bind to end page icon.
+		 */
 		public Gdk.Paintable? paintable { get; set; }
 
 		/**
-         * Icon name which will be bind to end page icon.
-         */
+		 * Icon name which will be bind to end page icon.
+		 */
 		public string? icon_name { get; set; }
 
 		/**
-         * Mark stage as passed.
-         *
-         * @see InstallerStage
-         */
+		 * Mark stage as passed.
+		 *
+		 * @see InstallerStage
+		 */
 		public signal void pass_stage (string id) {
 			int passed_index = -1;
 
@@ -308,43 +308,43 @@ namespace ReadySet {
 	}
 
 	/**
-     * Can hold either json string or something else.
-     *
-     * You can build both with
-     * {{{
-     *   throw new ApplyError.BASE ("Message");
-     * }}}
-     * and
-     * {{{
-     *   throw ApplyError.build_error ("Title", "Body");
-     * }}}
-     *
-     * If you creating error manually, "Something went wrong" will be
-     * used as title.
-     */
+	 * Can hold either json string or something else.
+	 *
+	 * You can build both with
+	 * {{{
+	 *   throw new ApplyError.BASE ("Message");
+	 * }}}
+	 * and
+	 * {{{
+	 *   throw ApplyError.build_error ("Title", "Body");
+	 * }}}
+	 *
+	 * If you creating error manually, "Something went wrong" will be
+	 * used as title.
+	 */
 	public errordomain ApplyError {
 
 		/**
-         * Base error.
-         */
+		 * Base error.
+		 */
 		BASE,
 
 		/**
-         * Should be thrown when not enough permission.
-         */
+		 * Should be thrown when not enough permission.
+		 */
 		NO_PERMISSION;
 
 		/**
-         * Builds an error containing serialized structured error data.
-         *
-         * The returned error has code {@link ApplyError.BASE}; its message is
-         * the JSON representation of {@link ApplyErrorData}.
-         *
-         * @param message the short error title
-         * @param description the detailed error description
-         * @return a new structured apply error
-         * @see ApplyErrorData
-         */
+		 * Builds an error containing serialized structured error data.
+		 *
+		 * The returned error has code {@link ApplyError.BASE}; its message is
+		 * the JSON representation of {@link ApplyErrorData}.
+		 *
+		 * @param message the short error title
+		 * @param description the detailed error description
+		 * @return a new structured apply error
+		 * @see ApplyErrorData
+		 */
 		public static ApplyError build_error (string message, string description) {
 			try {
 				return new ApplyError.BASE (Deser.JsonWorker.serialize (
@@ -358,32 +358,32 @@ namespace ReadySet {
 	}
 
 	/**
-     * Reads the current value of an externally backed context variable.
-     *
-     * @return the current value
-     * @see ReadySet.ContextVarInfo
-     */
+	 * Reads the current value of an externally backed context variable.
+	 *
+	 * @return the current value
+	 * @see ReadySet.ContextVarInfo
+	 */
 	public delegate Value ContextGetterFunc ();
 
 	/**
-     * Writes an externally backed context variable.
-     *
-     * @param new_value the value to store
-     * @see ReadySet.ContextVarInfo
-     */
+	 * Writes an externally backed context variable.
+	 *
+	 * @param new_value the value to store
+	 * @see ReadySet.ContextVarInfo
+	 */
 	public delegate void ContextSetterFunc (Value new_value);
 
 	string locale;
 
 	/**
-     * Returns the current locale identifier.
-     *
-     * On the first call, the function selects the first valid entry reported
-     * by {@link GLib.Intl.get_language_names} and caches it. It returns `C`
-     * when no valid locale can be found.
-     *
-     * @return the cached locale identifier
-     */
+	 * Returns the current locale identifier.
+	 *
+	 * On the first call, the function selects the first valid entry reported
+	 * by {@link GLib.Intl.get_language_names} and caches it. It returns `C`
+	 * when no valid locale can be found.
+	 *
+	 * @return the cached locale identifier
+	 */
 	public string get_current_lang () {
 		if (locale == null) {
 			locale = "";
@@ -406,14 +406,14 @@ namespace ReadySet {
 	}
 
 	/**
-     * Changes the process locale and requests a window reload.
-     *
-     * The locale is applied to all categories with
-     * {@link GLib.Intl.setlocale}. If a default application exists, its
-     * `reload-window` action is activated so the UI can reflect the change.
-     *
-     * @param new_lang the locale identifier to apply
-     */
+	 * Changes the process locale and requests a window reload.
+	 *
+	 * The locale is applied to all categories with
+	 * {@link GLib.Intl.setlocale}. If a default application exists, its
+	 * `reload-window` action is activated so the UI can reflect the change.
+	 *
+	 * @param new_lang the locale identifier to apply
+	 */
 	public void set_current_lang (string new_lang) {
 		locale = new_lang;
 		Intl.setlocale (LocaleCategory.ALL, new_lang);
@@ -441,15 +441,15 @@ namespace ReadySet {
 	}
 
 	/**
-     * Check polkit access for org.altlinux.ReadySet.Plugins action.
-     */
+	 * Check polkit access for org.altlinux.ReadySet.Plugins action.
+	 */
 	public void polkit_check_plugin (BusName sender) throws DBusError {
 		polkit_check (sender, "org.altlinux.ReadySet.Plugins");
 	}
 
 	/**
-     * Check polkit acces for "action_id".
-     */
+	 * Check polkit acces for "action_id".
+	 */
 	public void polkit_check (BusName sender, string action_id) throws DBusError {
 		Polkit.AuthorizationResult result;
 
